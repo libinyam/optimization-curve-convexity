@@ -1,0 +1,44 @@
+fact	hash	status	title	path
+F001	d568ae4220ed1677	revoked	Finite one-dimensional GD-orbit interpolation by monotone 1-Lipschitz gradients (revoked)	proofs/revoked/F001-d568ae4220ed1677.md
+F002	5a5fee71dd7f13ce	verified	Explicit convex 1-smooth GD example with infinitely many isolated convexity violations	proofs/F002-5a5fee71dd7f13ce.md
+F003	42748f12d21da226	verified	Correct finite one-dimensional GD-orbit interpolation theorem	proofs/F003-42748f12d21da226.md
+F004	867812c793bba2ee	verified	One-dimensional C2 convex 1-smooth GD has only finitely many violations	proofs/F004-867812c793bba2ee.md
+F005	047d47c52556548c	verified	Exact classification of the continuous single-breakpoint GD subclass	proofs/F005-047d47c52556548c.md
+F006	c540d11a3ff59d63	verified	Explicit C2 mollification preserves finite strict GD violations	proofs/F006-c540d11a3ff59d63.md
+F007	1556b05ee90c93fa	verified	One-dimensional affine and one-sided differentiable tails: finite prefixes and parity classification	proofs/F007-1556b05ee90c93fa.md
+F008	41b110479c0d4d6a	verified	One-dimensional secant identities and impossibility of consecutive convexity violations	proofs/F008-41b110479c0d4d6a.md
+F009	2a8a9fc614624324	verified	One-dimensional GD decreases satisfy a two-step monotonicity inequality	proofs/F009-2a8a9fc614624324.md
+F010	5fbde66024250a7a	verified	No consecutive concave blocks for one-dimensional convex 1-smooth GD	proofs/F010-5fbde66024250a7a.md
+F011	4b6eac1217131abe	verified	Geometric smoothing thresholds at C001 crossings and C-infinity finite-pattern variants	proofs/F011-4b6eac1217131abe.md
+F012	cd6f658701401ab5	verified	No consecutive concave block for separable C001-type sums	proofs/F012-cd6f658701401ab5.md
+F013	be3a4ffd3a8c7ac2	verified	Orbit-point quadratic affinity: finite prefixes and exact parity without tail differentiability	proofs/F013-be3a4ffd3a8c7ac2.md
+F014	05d4439db786adf8	verified	Exact branch and violation-parity classification for a two-breakpoint 1D GD subclass	proofs/F014-05d4439db786adf8.md
+F015	f4f3e62cd4c8f35b	verified	Explicit two-dimensional convex 1-smooth GD example with a consecutive concave block	proofs/F015-f4f3e62cd4c8f35b.md
+F016	3f720070a9c2b2e4	verified	Multivariate C2 mollification preserves finite strict GD margins	proofs/F016-3f720070a9c2b2e4.md
+F017	c77508d866173d7e	verified	Explicit C2 mollification of the coupled F015 example preserves its consecutive block	proofs/F017-c77508d866173d7e.md
+F018	9ddc6499bb7b560c	verified	Explicit C2 mollification of the two-dimensional consecutive-block example	proofs/F018-9ddc6499bb7b560c.md
+F019	912bf52174b2cdfc	revoked	C-infinity mollification of the two-dimensional consecutive-block example (revoked)	proofs/revoked/F019-912bf52174b2cdfc.md
+F020	93964f23f35122ec	verified	Explicit C-infinity mollification of the 2D consecutive-block example	proofs/F020-93964f23f35122ec.md
+F021	0a7a27a995bbf08b	verified	Explicit C2 smoothing of the F015 two-dimensional consecutive block with N=2	proofs/F021-0a7a27a995bbf08b.md
+F022	aef24a3f173db2b2	verified	Coordinate-padding embeddings of the F015 and F020 consecutive-block examples in every dimension	proofs/F022-aef24a3f173db2b2.md
+F023	2081ead43d520f14	verified	F015 unsmoothed orbit has exactly two initial consecutive violations	proofs/F023-2081ead43d520f14.md
+F024	f1f725f5ab0ac9b5	verified	Exact full-interpolation datum for a coupled length-three GD concave block	proofs/F024-f1f725f5ab0ac9b5.md
+F025	ef9080c528b69dee	verified	Explicit squared-distance-to-triangle GD example with three consecutive violations	proofs/F025-ef9080c528b69dee.md
+F026	8e9b2c7b20d3b682	verified	Explicit coupled 2D convex 1-smooth GD example with a length-three concave block	proofs/F026-8e9b2c7b20d3b682.md
+F027	fc48a393e1b963c1	verified	Coupled triangle-distance example with six strictly increasing GD decreases	proofs/F027-fc48a393e1b963c1.md
+F028	abd737c82bf950ca	verified	Explicit coupled triangle-distance example with a length-three consecutive concave block	proofs/F028-abd737c82bf950ca.md
+F029	8a8a10f68ad16f60	verified	Different coupled triangle distance example with a length-three GD concave block	proofs/F029-8a8a10f68ad16f60.md
+F030	e51f6d5cc7b3e210	verified	Normal-cone partition and exact finite-region certificates for polytope-distance GD	proofs/F030-e51f6d5cc7b3e210.md
+F031	7bd179fd06972ead	verified	Length-five consecutive concave block for the same explicit coupled triangle-distance function	proofs/F031-7bd179fd06972ead.md
+F032	2b96e6a28a4839f0	verified	C-infinity mollification of the distinct F029 coupled length-three example	proofs/F032-2b96e6a28a4839f0.md
+F033	f2b6e6c7a4b7664e	verified	C2 mollification preserves the F027 five-step coupled concave block	proofs/F033-f2b6e6c7a4b7664e.md
+F034	92493e090dc078f3	verified	Conditional C2 mollification of the C004 length-three interpolation datum	proofs/F034-92493e090dc078f3.md
+F035	6fad32dd3acc6b92	verified	C-infinity mollification of the coupled length-five GD example	proofs/F035-6fad32dd3acc6b92.md
+F036	ea45bb885e710297	verified	C-infinity mollification of the F027 length-five coupled GD block	proofs/F036-ea45bb885e710297.md
+F037	56d9b9a6f006fb7a	verified	C-infinity mollification preserves the F027 five-step coupled concave block	proofs/F037-56d9b9a6f006fb7a.md
+F038	710ff5ebf5890dc6	verified	Coupled quadrilateral-distance example with a length-three GD concave block	proofs/F038-710ff5ebf5890dc6.md
+F039	3584b6f0c75ab9c5	verified	Smooth convex log-sum-exp family with explicit Hessian and 1-smoothness criterion	proofs/F039-3584b6f0c75ab9c5.md
+F040	20030e3b0a31f28b	verified	C004 exact rational interpolation datum for a coupled length-three GD block	proofs/F040-20030e3b0a31f28b.md
+F041	ce30e61e8788b9ad	verified	C-infinity mollification of the coupled quadrilateral-distance length-three example	proofs/F041-ce30e61e8788b9ad.md
+F042	a056aba1f6dbb663	verified	Conditional C-infinity smoothing of the exact C005 tetrahedron-distance orbit	proofs/F042-a056aba1f6dbb663.md
+F043	bcac9572aba338ea	verified	Explicit C-infinity strongly convex log-sum-exp GD example with a length-two block	proofs/F043-bcac9572aba338ea.md
