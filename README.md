@@ -61,7 +61,7 @@ $$
 
 ## 模型与费用
 
-模型为 step-5（阶跃星辰 StepThesis 科研助力计划）。本项研究的官方增量费用为 **612.8037 元**（2837 次调用）：开始前已用 152.2114 元（2026-12-06 23:55:02，Asia/Shanghai），整理时官方已用 765.0151 元。用量接口可能有短暂延迟。
+模型为 step-5（阶跃星辰 StepThesis 科研助力计划），本项研究费用 612.8037 元（2837 次调用）。
 
 ## 引用
 
@@ -116,7 +116,7 @@ The proofs were produced by HyProver (model step-5) and checked by an automated 
 
 ## Model and cost
 
-The model is step-5, via StepFun's StepThesis program (阶跃科研助力计划 / 阶跃星辰). The official incremental cost of this research is **612.8037 CNY** (2837 calls): official used 152.2114 CNY at the start (2026-12-06 23:55:02 Asia/Shanghai) and 765.0151 CNY when these notes were prepared. The usage API may have a short delay.
+The model is step-5, via StepFun's StepThesis program (阶跃科研助力计划 / 阶跃星辰). This research cost 612.8037 CNY (2837 calls).
 
 ## Citation
 
