@@ -5,3 +5,10 @@ https://arxiv.org/abs/2503.10138
 
 Notes on the two discussion questions, compiled December 2026.
 https://github.com/libinyam/optimization-curve-convexity
+
+Exact-line-search Newton notes, compiled December 2026.
+The tail, length-at-least-2, arbitrary-length, and fixed-dimension
+arguments passed HyProver controller full-proof revalidation with
+formal_certificate: false. The isolated-failure argument was accepted
+by the independent verifier and has no passing completion report.
+https://github.com/libinyam/optimization-curve-convexity

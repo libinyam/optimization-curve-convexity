@@ -1,4 +1,8 @@
-# 梯度下降优化曲线的凸性
+# 优化曲线的凸性
+
+梯度下降的结论：一维可以有无穷多个孤立违背，但没有连续凹块；维数至少为 2 时已经写出长度 2、3 与 5 的连续凹块，长度 5 不是已证上界。精确线搜索 Newton 的结论：步长被取到且减量不超过 $`1/4`$ 之后下降量非增，但整条曲线不必为凸；固定的可分对数可以有任意多个孤立失败；每个长度 $`L\ge 2`$ 的连续凹块都存在，而且每个固定维数 $`d\ge 2`$ 都没有有限上界 $`L(d)`$ 。笔记整理于 2026 年 12 月。
+
+## 梯度下降
 
 本仓库记录对 Guy Barzilai、Ohad Shamir 与 Moslem Zamani, *Are Convex Optimization Curves Convex?*（[arXiv:2503.10138](https://arxiv.org/abs/2503.10138)，v3，2025-06-28）中两个公开问题的回答。笔记整理于 2026 年 12 月。
 
@@ -67,9 +71,37 @@ $$
 
 Guy Barzilai, Ohad Shamir, Moslem Zamani, *Are Convex Optimization Curves Convex?*, arXiv:2503.10138, v3, 28 June 2025. <https://arxiv.org/abs/2503.10138>
 
+## 精确线搜索 Newton
+
+设 $`f`$ 是开凸域上的标准自协调函数，Hessian 处处正定，最小值被取到。Newton 方向为 $`d(x)=-\nabla^2 f(x)^{-1}\nabla f(x)`$ ，减量为 $`\lambda(x)=\sqrt{\nabla f(x)^\top\nabla^2 f(x)^{-1}\nabla f(x)}`$ 。精确线搜索在可行射线上取到最小值，下降量记为 $`\delta_k=f(x_k)-f(x_{k+1})`$ 。长度为 $`L`$ 的连续凹块是 $`L`$ 次相继严格上升，即 $`\delta_n\lt \delta_{n+1}\lt \cdots\lt \delta_{n+L}`$ 。以下 F 编号按项目分开，与梯度下降的 F001–F043 不是同一批事实。
+
+- **尾部凸性，`newton-tail` F010。** 若每一步的线搜索最小值都被取到，且 $`\lambda_N\le 1/4`$ ，则对所有 $`k\ge N`$ 有 $`\delta_{k+1}\le\delta_k`$ 。 $`1/4`$ 是显式保守阈值，不是最优常数。这只约束尾部。整条优化曲线不必为凸：可分对数 $`f(x,y)=x-\log x+y-\log y`$ 从 $`(2,1/10)`$ 出发满足 $`\delta_0\lt \delta_1`$ 且 $`\delta_1\gt \delta_2`$ ，其中 $`\delta_0\approx 0.661494`$ ， $`\delta_1\approx 0.907354`$ 。这是孤立上升，不是长度 2 的连续凹块。同一项目的 F007 证明，即使 $`\lambda\lt 1/4`$ ，线搜索最小值也不必被取到，所以“被取到”不能从假设里删去。F011 说明，射线走到端点时函数值趋于 $`+\infty`$ ，最小值就被取到。
+- **孤立失败无上界，`newton-isolated` F019。** 对上面这个固定的 $`f`$ ，线搜索步长被取到，因此一旦减量降到 $`1/4`$ ，尾部定理就排除之后的失败。F019 证明的是，当初值变动时孤立失败的个数没有上界。有效闭包是 F019，以及 F016、F015、F005、F001、F002。这些事实已被独立验证器接受。归档里没有通过的控制器全文复验：一次完成复验因后来撤销的 F008 记为 `fact_defect` ，另一次因引用已撤销的 F017 记为 `stale` 。F007、F008、F010、F011、F013、F014、F017、F018 已撤销，不是定理。
+- **长度至少为 2 的连续凹块，`newton-concave` F002。** 取 $`D=(0,\infty)^3`$ ， $`a=(1600,1/25000,32)`$ ， $`f(x)=\sum_i(a_i x_i-\log x_i)`$ ， $`z_0=(17/10000,\,3/4,\,23/500)`$ 。有理区间为 $`\delta_0\in[1.11173337,\,1.11173338]`$ ， $`\delta_1\in[1.19718056,\,1.19718175]`$ ， $`\delta_2\in[1.28611926,\,1.28615442]`$ ，故 $`\delta_0\lt \delta_1\lt \delta_2`$ 。二维例子 F006 与 F007 也给出长度至少 2 的块。它们由独立验证器接受，不在只复验 F002 的完成链里。
+- **任意长度，`newton-concave-length` F015。** 对每个整数 $`L\ge 2`$ ，令 $`M=L+1`$ 。在整个 $`\mathbb R^M`$ 上有 $`C^\infty`$ 标准自协调函数，Hessian 正定，最小值被取到，精确线搜索下降量为 $`\delta_k=S(1+k/M)`$ ，其中 $`S`$ 充分大。于是 $`\delta_0\lt \cdots\lt \delta_L`$ 。可分对数路线 F019 独立地得到每个 $`L\ge 2`$ ，维数也随 $`L`$ 增长。F019 由独立验证器接受，不在只复验 F015 的完成链里。
+- **固定维数没有有限上界，`newton-concave-dimension` F019。** 对每个固定的 $`d\ge 2`$ 和每个 $`L\ge 2`$ ，整个 $`\mathbb R^d`$ 上都存在标准自协调函数，Hessian 正定，最小值被取到，且 $`\Delta_0\lt \cdots\lt \Delta_L`$ 。因此不存在只依赖于 $`d`$ 的有限上界 $`L(d)`$ 。完成链是 F003、F013、F015、F017、F019：先在平面上做出任意长度，再添上欧氏二次坐标升到 $`\mathbb R^d`$ 。
+
+F021 与 F025 是独立验证器接受的二维固定函数结果，不在上面这条五事实完成链里。F021 取开单纯形上 $`x\gt 0`$ ， $`y\gt 0`$ 且 $`x+y\lt 1`$ 的函数 $`f(x,y)=-24y-\log x-\log y-\log(1-x-y)`$ ，对每个 $`L\ge 2`$ 都有长度 $`L`$ 的连续凹块。F025 把竖直项推广为 $`f_B(x,y)=-By-\log x-\log y-\log(1-x-y)`$ ，对所有 $`B\gt \tfrac{15}{4}(\sqrt{3}-1)`$ 同样成立。
+
+| 项目 | 结论 | 复验 |
+| --- | --- | --- |
+| `newton-tail` F010 | 减量不超过 $`1/4`$ 则尾部下降量非增 | 控制器全文复验，5 个事实 |
+| `newton-isolated` F019 | 固定可分对数上孤立失败次数无上界 | 仅独立验证器；无通过的完成复验 |
+| `newton-concave` F002 | 三维可分对数， $`\delta_0\lt \delta_1\lt \delta_2`$ | 控制器全文复验，1 个事实 |
+| `newton-concave-length` F015 | 每个 $`L\ge 2`$ ，定义在 $`\mathbb R^{L+1}`$ | 控制器全文复验，1 个事实 |
+| `newton-concave-dimension` F019 | 每个固定 $`d\ge 2`$ 都没有有限 $`L(d)`$ | 控制器全文复验，5 个事实 |
+
+独立校验：`python3 checks/check_newton_concave_f002.py` ，`python3 checks/check_newton_f015_quadratics.py` ，`python3 checks/check_newton_simplex.py` ，`python3 checks/check_newton_tail.py` 。
+
+这些证明由 HyProver 生成，模型为 step-5 ，并经独立验证器检查。上表中四个已完成项目的目标链通过了控制器全文复验，完成记录均为 `formal_certificate: false` ，目前没有 Lean 形式化证书。`newton-isolated` 没有通过的完成复验，也没有形式化证书。陈述见 [`notes/newton/statements.md`](notes/newton/statements.md) ，索引见 [`notes/newton/fact-manifest.tsv`](notes/newton/fact-manifest.tsv) ，证明见 [`proofs/newton/`](proofs/newton/) 。已撤销的记录只放在 [`proofs/newton/revoked/`](proofs/newton/revoked/) ，说明见 [`notes/newton/revoked.md`](notes/newton/revoked.md) 。
+
 ---
 
-# Convexity of Gradient-Descent Optimization Curves
+# Convexity of Optimization Curves
+
+Gradient descent: one dimension can have infinitely many isolated violations and no consecutive concave block; in dimension at least 2 there are explicit blocks of lengths 2, 3, and 5, and length 5 is not a proved upper bound. Exact-line-search Newton: once an attained step has Newton decrement at most $`1/4`$ , later decreases are nonincreasing, but the whole curve need not be convex; one fixed separable logarithm has arbitrarily many isolated failures; every length $`L\ge 2`$ occurs, and no finite bound $`L(d)`$ exists in any fixed dimension $`d\ge 2`$ . Compiled in December 2026.
+
+## Gradient descent
 
 Notes on two open questions in Guy Barzilai, Ohad Shamir, and Moslem Zamani, *Are Convex Optimization Curves Convex?* ([arXiv:2503.10138](https://arxiv.org/abs/2503.10138), v3, 28 June 2025). Compiled in December 2026.
 
@@ -121,3 +153,27 @@ The model is step-5, via StepFun's StepThesis program (阶跃科研助力计划 
 ## Citation
 
 Guy Barzilai, Ohad Shamir, Moslem Zamani, *Are Convex Optimization Curves Convex?*, arXiv:2503.10138, v3, 28 June 2025. <https://arxiv.org/abs/2503.10138>
+
+## Exact-line-search Newton
+
+Let $`f`$ be standard self-concordant on an open convex domain, with positive definite Hessian and an attained minimum. The Newton direction is $`d(x)=-\nabla^2 f(x)^{-1}\nabla f(x)`$ , the Newton decrement is $`\lambda(x)=\sqrt{\nabla f(x)^\top\nabla^2 f(x)^{-1}\nabla f(x)}`$ , and exact line search attains the minimum of $`f`$ along the feasible ray. Write $`\delta_k=f(x_k)-f(x_{k+1})`$ . A consecutive concave block of length $`L`$ is $`L`$ successive strict increases, $`\delta_n\lt \delta_{n+1}\lt \cdots\lt \delta_{n+L}`$ . Fact numbers restart in each Newton project and are not the gradient-descent facts F001–F043.
+
+- **Tail convexity, `newton-tail` F010.** If every exact-line-search minimum is attained and $`\lambda_N\le 1/4`$ , then $`\delta_{k+1}\le\delta_k`$ for every $`k\ge N`$ . The threshold $`1/4`$ is an explicit conservative constant, not an optimal one. It controls only the tail. The whole optimization curve need not be convex: for $`f(x,y)=x-\log x+y-\log y`$ started at $`(2,1/10)`$ , one has $`\delta_0\lt \delta_1`$ and $`\delta_1\gt \delta_2`$ , with $`\delta_0\approx 0.661494`$ and $`\delta_1\approx 0.907354`$ . That increase is isolated, not a block of length 2. F007 in the same project shows that the line-search minimum need not be attained even when $`\lambda\lt 1/4`$ , so attainment stays an explicit hypothesis. F011 shows that a ray whose values tend to $`+\infty`$ at the endpoint does attain its minimum.
+- **Unbounded isolated failures, `newton-isolated` F019.** For this fixed $`f`$ , line search is attained, so the tail theorem rules out later failures once the decrement drops to $`1/4`$ . F019 shows that the number of isolated failures is unbounded as the initial point varies. The active closure is F019 together with F016, F015, F005, F001, and F002. Those facts were accepted by the independent verifier. The archive contains no passing controller full-proof revalidation. One completion attempt is recorded as `fact_defect` on the later-revoked F008, and a later attempt is recorded as `stale` because it cited the revoked F017. Revoked F007, F008, F010, F011, F013, F014, F017, and F018 are not theorems.
+- **A consecutive block of length at least 2, `newton-concave` F002.** On $`D=(0,\infty)^3`$ , with $`a=(1600,1/25000,32)`$ , $`f(x)=\sum_i(a_i x_i-\log x_i)`$ , and $`z_0=(17/10000,\,3/4,\,23/500)`$ , the certified rational intervals are $`\delta_0\in[1.11173337,\,1.11173338]`$ , $`\delta_1\in[1.19718056,\,1.19718175]`$ , and $`\delta_2\in[1.28611926,\,1.28615442]`$ , so $`\delta_0\lt \delta_1\lt \delta_2`$ . The two-dimensional examples F006 and F007 also give a block of length at least 2. They were accepted by the independent verifier and are outside the completion chain, which revalidated F002 only.
+- **Arbitrary length, `newton-concave-length` F015.** For every integer $`L\ge 2`$ , put $`M=L+1`$ . There is a $`C^\infty`$ standard self-concordant function on all of $`\mathbb R^M`$ , with positive definite Hessian and an attained minimum, whose exact-line-search decreases are $`\delta_k=S(1+k/M)`$ for a sufficiently large $`S`$ . Thus $`\delta_0\lt \cdots\lt \delta_L`$ . The separable-log route F019 independently gives every $`L\ge 2`$ , again with dimension growing in $`L`$ . F019 was accepted by the independent verifier and is outside the completion chain, which revalidated F015 only.
+- **No finite bound in fixed dimension, `newton-concave-dimension` F019.** For every fixed $`d\ge 2`$ and every $`L\ge 2`$ , some standard self-concordant function on all of $`\mathbb R^d`$ , with positive definite Hessian and an attained minimum, satisfies $`\Delta_0\lt \cdots\lt \Delta_L`$ . No finite bound $`L(d)`$ exists. The completion chain is F003, F013, F015, F017, and F019: arbitrary length is built in the plane, then Euclidean quadratic coordinates raise the construction to $`\mathbb R^d`$ .
+
+F021 and F025 were accepted by the independent verifier and lie outside that five-fact completion chain. F021 takes $`f(x,y)=-24y-\log x-\log y-\log(1-x-y)`$ on the open simplex $`x\gt 0`$ , $`y\gt 0`$ , $`x+y\lt 1`$ , and produces a block of every length $`L\ge 2`$ . F025 extends the vertical tilt to $`f_B(x,y)=-By-\log x-\log y-\log(1-x-y)`$ for every $`B\gt \tfrac{15}{4}(\sqrt{3}-1)`$ .
+
+| Project | Conclusion | Revalidation |
+| --- | --- | --- |
+| `newton-tail` F010 | decreases are nonincreasing once the decrement is at most $`1/4`$ | controller full-proof revalidation, 5 facts |
+| `newton-isolated` F019 | isolated failures of one separable logarithm are unbounded over initial points | independent verifier only; no passing completion |
+| `newton-concave` F002 | a 3D separable logarithm with $`\delta_0\lt \delta_1\lt \delta_2`$ | controller full-proof revalidation, 1 fact |
+| `newton-concave-length` F015 | every $`L\ge 2`$ , on $`\mathbb R^{L+1}`$ | controller full-proof revalidation, 1 fact |
+| `newton-concave-dimension` F019 | no finite $`L(d)`$ for any fixed $`d\ge 2`$ | controller full-proof revalidation, 5 facts |
+
+Checks: `python3 checks/check_newton_concave_f002.py`, `python3 checks/check_newton_f015_quadratics.py`, `python3 checks/check_newton_simplex.py`, and `python3 checks/check_newton_tail.py`.
+
+The proofs were produced by HyProver, model step-5, and checked by an independent verifier. For the four completed projects in the table, the target chain passed controller full-proof revalidation with `formal_certificate: false`. There is no Lean formal certificate. `newton-isolated` has neither a passing completion revalidation nor a formal certificate. Statements: [`notes/newton/statements.md`](notes/newton/statements.md). Index: [`notes/newton/fact-manifest.tsv`](notes/newton/fact-manifest.tsv). Proofs: [`proofs/newton/`](proofs/newton/). Revoked records are kept only under [`proofs/newton/revoked/`](proofs/newton/revoked/); see [`notes/newton/revoked.md`](notes/newton/revoked.md).
