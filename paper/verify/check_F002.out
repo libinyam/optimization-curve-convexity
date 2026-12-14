@@ -1,0 +1,6 @@
+k=0: t_k in [0.399767631556397834240959, 0.399767631556397834240959] (inside claimed bracket: True); delta_k in [1.1117333702014261765, 1.1117333702014261765] (inside claimed enclosure: True)
+k=1: t_k in [2.973192469269119117772191, 2.973192469269119117772191] (inside claimed bracket: True); delta_k in [1.1971811552477564066, 1.1971811552477564066] (inside claimed enclosure: True)
+k=2: t_k in [2.50268822013500146945632, 2.50268822013500146945632] (inside claimed bracket: True); delta_k in [1.2861368411300533322, 1.2861368411300533322] (inside claimed enclosure: True)
+certified delta_0<delta_1<delta_2: True
+later decreases delta_3..delta_5: ['1.528989094', '0.8984976128', '1.573444504']
+equivalent start for sum(u_i - log u_i): ['2.72', '3.0e-5', '1.472']

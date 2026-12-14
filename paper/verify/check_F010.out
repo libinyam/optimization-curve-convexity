@@ -1,0 +1,21 @@
+[exact] (3-2l)(1-l)^2(1-2l)-6l^2 - p = 0
+[exact] p(1/4-x) = 4*x**4 + 12*x**3 + 13*x**2/2 + 33*x/4 + 21/64
+[exact] p(1/4) = 21/64  p'(1/4) = -33/4
+[exact] real roots of p: [0.290998167672, 2.92649720406]
+[grid N=20000] min over (0,1/4] of (omega(l)-2R(l))/l^2 = 0.216201593524 (>0 required)
+[interval] 2R(l) < omega(l) certified on [1e-3,1/4] with 2491 subintervals: True; on [0,1e-3] the exact polynomial reduction applies
+[invariance] R(1/4) = 0.00667192454527234  omega(1/4) = 0.0268564486857902  1/72 = 0.01388888889  1/40 = 0.025
+[info] 2R(l)=omega(l) first crossing at l = (0.29834888827 - 9.74625840425e-59j) ; largest l with R(l)<=omega(l) (invariance argument): (0.346562394552 - 3.3854900974e-59j)
+
+[2D example] f=x-log x+y-log y, z0=(2,0.1)
+  k=0: lambda_k=1.345362405  t_k=0.5991511079  delta_k=0.661494053267
+  k=1: lambda_k=0.8690046283  t_k=4.305420476  delta_k=0.907354224747
+  k=2: lambda_k=0.5637357824  t_k=0.7318116148  delta_k=0.129452775923
+  k=3: lambda_k=0.1426386836  t_k=1.14550939  delta_k=0.0111273884491
+  k=4: lambda_k=0.004357136292  t_k=0.9964789044  delta_k=9.47002101096e-6
+  k=5: lambda_k=7.411353509e-6  t_k=1.000006526  delta_k=2.74641999062e-11
+  k=6: lambda_k=1.047551171e-11  t_k=1.0  delta_k=5.48681727619e-23
+  k=7: lambda_k=4.27686509e-23  t_k=1.0  delta_k=9.14577319558e-46
+  indices k with delta_{k+1}>delta_k: [0] ; first N with lambda_N<=1/4: 3 ; tail monotone from N: True
+
+[stress] trajectories reaching lambda<=1/4: 800; tail-convexity violations: 0

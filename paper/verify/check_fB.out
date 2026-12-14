@@ -1,0 +1,36 @@
+B_* = 2.7451905283832898507
+max rel err closed-form Newton direction vs direct solve: 1.5954e-78
+B=24.0: T(alpha,0)-t0=1.56e-81, X(alpha,0)-beta=0.0, X(beta,0)-alpha=1.58e-81, Delta-log r=-2.11e-81,4.22e-81, Psi_t-(9-5sqrt3)=8.96e-81
+B=5.0: T(alpha,0)-t0=1.56e-81, X(alpha,0)-beta=0.0, X(beta,0)-alpha=1.58e-81, Delta-log r=-2.11e-81,4.22e-81, Psi_t-(9-5sqrt3)=8.96e-81
+B=2.7451905: T(alpha,0)-t0=1.56e-81, X(alpha,0)-beta=0.0, X(beta,0)-alpha=1.58e-81, Delta-log r=-2.11e-81,4.22e-81, Psi_t-(9-5sqrt3)=8.96e-81
+B=1.0: T(alpha,0)-t0=1.56e-81, X(alpha,0)-beta=0.0, X(beta,0)-alpha=1.58e-81, Delta-log r=-2.11e-81,4.22e-81, Psi_t-(9-5sqrt3)=8.96e-81
+B=0.0: T(alpha,0)-t0=1.56e-81, X(alpha,0)-beta=0.0, X(beta,0)-alpha=1.58e-81, Delta-log r=-2.11e-81,4.22e-81, Psi_t-(9-5sqrt3)=8.96e-81
+
+B | p(formula) | p(from X_y) | X_x-lam | Y_y-r | A(numeric) | r(B-B*) 
+24.0 -2.69735901986458 -2.69735901986458 0.0 0.0 79.3240288532698 79.3240288532698 79.3240288532698  graph-resid -8.43e-81 1.69e-80
+10.0 -1.10777559638708 -1.10777559638708 0.0 0.0 27.0753175473055 27.0753175473055 27.0753175473055  graph-resid -3.69e-81 0.0
+3.0 -0.312983884648335 -0.312983884648335 0.0 0.0 0.950961894323342 0.950961894323342 0.950961894323342  graph-resid -4.22e-81 -2.11e-81
+2.7451905 -0.284052390917837 -0.284052390917837 0.0 0.0 1.05421979432305e-80 1.26506375318766e-80 0.0  graph-resid 0.0 -2.11e-81
+2.0 -0.1994422115428 -0.1994422115428 0.0 0.0 -2.78108891324554 -2.78108891324554 -2.78108891324554  graph-resid 0.0 -3.16e-81
+0.0 0.0276411346682714 0.0276411346682714 0.0 0.0 -10.2451905283833 -10.2451905283833 -10.2451905283833  graph-resid 0.0 -3.56e-81
+-1.0 0.141182807773807 0.141182807773807 0.0 0.0 -13.9772413359522 -13.9772413359522 -13.9772413359522  graph-resid 8.43e-81 -5.27e-81
+
+Long blocks from z0=(alpha+p*y0, y0); y0 = 1e-4 * r^(-L)
+B=24.0 L= 5: strictly increasing delta_0..delta_L: True; min diff=2.993e-5, delta_0=1.31696885334, delta_L=1.32491658536, y_L=0.0001, lambda range=[1.126,1.1283]
+B=24.0 L=10: strictly increasing delta_0..delta_L: True; min diff=4.134e-8, delta_0=1.31695791206, delta_L=1.32491659801, y_L=0.0001, lambda range=[1.126,1.1283]
+B=24.0 L=20: strictly increasing delta_0..delta_L: True; min diff=7.888e-14, delta_0=1.31695789692, delta_L=1.32491659803, y_L=0.0001, lambda range=[1.126,1.1283]
+B=10.0 L= 5: strictly increasing delta_0..delta_L: True; min diff=1.022e-5, delta_0=1.31696163662, delta_L=1.31966767058, y_L=0.0001, lambda range=[1.126,1.1269]
+B=10.0 L=10: strictly increasing delta_0..delta_L: True; min diff=1.411e-8, delta_0=1.31695790209, delta_L=1.31966767185, y_L=0.0001, lambda range=[1.126,1.1269]
+B=10.0 L=20: strictly increasing delta_0..delta_L: True; min diff=2.692e-14, delta_0=1.31695789692, delta_L=1.31966767185, y_L=0.0001, lambda range=[1.126,1.1269]
+B= 5.0 L= 5: strictly increasing delta_0..delta_L: True; min diff=3.175e-6, delta_0=1.31695905923, delta_L=1.31779922068, y_L=0.0001, lambda range=[1.126,1.1263]
+B= 5.0 L=10: strictly increasing delta_0..delta_L: True; min diff=4.386e-9, delta_0=1.31695789853, delta_L=1.31779922074, y_L=0.0001, lambda range=[1.126,1.1263]
+B= 5.0 L=20: strictly increasing delta_0..delta_L: True; min diff=8.367e-15, delta_0=1.31695789692, delta_L=1.31779922074, y_L=0.0001, lambda range=[1.126,1.1263]
+B= 3.0 L= 5: strictly increasing delta_0..delta_L: True; min diff=3.588e-7, delta_0=1.31695802827, delta_L=1.31705274649, y_L=0.0001, lambda range=[1.126,1.1261]
+B= 3.0 L=10: strictly increasing delta_0..delta_L: True; min diff=4.957e-10, delta_0=1.31695789711, delta_L=1.31705274648, y_L=0.0001, lambda range=[1.126,1.1261]
+B= 3.0 L=20: strictly increasing delta_0..delta_L: True; min diff=9.456e-16, delta_0=1.31695789692, delta_L=1.31705274648, y_L=0.0001, lambda range=[1.126,1.1261]
+B= 2.8 L= 5: strictly increasing delta_0..delta_L: True; min diff=7.718e-8, delta_0=1.31695792518, delta_L=1.31697812751, y_L=0.0001, lambda range=[1.126,1.1261]
+B= 2.8 L=10: strictly increasing delta_0..delta_L: True; min diff=1.066e-10, delta_0=1.31695789696, delta_L=1.3169781275, y_L=0.0001, lambda range=[1.126,1.1261]
+B= 2.8 L=20: strictly increasing delta_0..delta_L: True; min diff=2.034e-16, delta_0=1.31695789692, delta_L=1.3169781275, y_L=0.0001, lambda range=[1.126,1.1261]
+
+B=24,L=10 continued 40 steps: longest block (15, 0) ; first k with lambda_k<=1/4: 17
+delta sequence: ['1.31696', '1.31696', '1.31696', '1.31696', '1.31696', '1.31697', '1.317', '1.31711', '1.31753', '1.31909', '1.32492', '1.34693', '1.43267', '1.8069', '4.10529', '13.5195', '2.78049', '0.00402021', '8.78415e-11', '1.97977e-25']

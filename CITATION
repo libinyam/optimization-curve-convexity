@@ -12,3 +12,7 @@ arguments passed HyProver controller full-proof revalidation with
 formal_certificate: false. The isolated-failure argument was accepted
 by the independent verifier and has no passing completion report.
 https://github.com/libinyam/optimization-curve-convexity
+
+Draft, author line still a placeholder:
+Convexity of Optimization Curves for Newton's Method with Exact Line Search, and for Damped Newton.
+paper/main.tex and paper/main.pdf in this repository.

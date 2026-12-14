@@ -94,3 +94,14 @@ Reason: The proof rotates an orthonormal eigenbasis of A_k=mu*I+w_k*w_k^T/alpha_
 Fact id `024be913194e1d88`. Predecessors at revocation: F003. File: [`proofs/newton/revoked/concave-dimension/F014-024be913194e1d88.md`](../../proofs/newton/revoked/concave-dimension/F014-024be913194e1d88.md).
 
 Reason: F014 repeats the material eigenbasis-rotation defect already identified in revoked F004. In the paragraph beginning 'It remains to add the prescribed positive-definite Hessian increments B_k', it writes B_k=sum c_{k,l}u_{k,l}u_{k,l}^T with an orthonormal eigenbasis and then rotates that basis to avoid finitely many directions while still using the same eigenvalues. If B_k has distinct eigenvalues, such a rotated b...
+
+## damped-newton-curve
+
+These four records were withdrawn. They are not premises. They are not the exact-line-search or gradient-descent facts that use the same labels. Files: [`proofs/newton/damped/revoked/`](../../proofs/newton/damped/revoked/).
+
+- F008 (`ee548175a2fafcee`): Damped Newton tail convexity with universal threshold 1/3.
+- F013 (`30da5e7497482b40`): Damped Newton tail convexity with universal threshold 1/3 (corrected proof).
+- F014 (`8b1860c94083f962`): Dikin ellipsoid feasibility of the standard damped Newton step.
+- F019 (`614a809ca43106fe`): Boundary blow-up gives unit Dikin containment and global damped feasibility.
+
+The active tail statement for an existing trajectory is F020. The active boundary-blow-up statement is F021.

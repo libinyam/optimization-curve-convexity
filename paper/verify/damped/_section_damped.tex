@@ -1,0 +1,138 @@
+\section{Damped Newton}\label{sec:damped}
+
+Throughout this section the update is the standard damped step
+\begin{equation}\label{eq:damped}
+x_{k+1}=x_k+\frac{1}{1+\lambda(x_k)}\,d(x_k),
+\qquad
+\delta_k=f(x_k)-f(x_{k+1}),
+\end{equation}
+with no line search. Exact-line-search results from the preceding sections are \emph{not} premises here: the step length, the decreases, and the relevant scalar comparisons all change. We keep the standing hypotheses that $f$ is standard self-concordant (including closedness), $\nabla^2f\succ0$, and $f$ attains its minimum, except in Subsection~\ref{subsec:literal}, where closedness is deliberately dropped.
+
+\subsection{Global non-convexity, including dimension one}
+
+\begin{theorem}[damped global non-convexity]\label{thm:damped-global}
+For every integer $d\ge1$ there exist a standard self-concordant $f$ on an open convex domain in $\R^d$ (with $\nabla^2f\succ0$ and an attained minimum) and a starting point whose damped Newton trajectory is globally feasible and satisfies $\delta_0<\delta_1$.
+\end{theorem}
+
+\begin{example}[explicit one-dimensional certificate]\label{ex:damped-1d}
+Let $f(x)=-\log x-\log(1-x)+4x$ on $(0,1)$ and $x_0=4/5$. Then $f$ is standard self-concordant (the identity $(a^2+c^2)^3-(c^3-a^3)^2=a^2c^2(3a^2+2ac+3c^2)$ with $a=1/x$, $c=1/(1-x)$ gives $|f'''|\le2(f'')^{3/2}$), $\nabla^2f=f''>0$, and the unique minimizer is $x_*=(3-\sqrt5)/4$. Exact rational outward interval arithmetic (Appendix~\ref{app:verify}, \texttt{verify/damped/check\_F016.py}) yields
+\[
+\begin{aligned}
+x_1&=\frac{11747-961\sqrt{17}}{11390}\in[0.683467558716543302161687895382,\,0.683467558716543302161687895383],\\
+\lambda_0&=\frac{31}{5\sqrt{17}}\in[1.503720875225264435817220065119,\,1.503720875225264435817220065120],\\
+\delta_0&\in[0.767805598920098847490509060899,\,0.767805598920098847490509060900],\\
+\delta_1&\in[0.857562897248240904775418946718,\,0.857562897248240904775418946719],
+\end{aligned}
+\]
+with $\delta_1-\delta_0\ge0.089757298328142057284909885818>0$. Thus $\delta_0<\delta_1$ already in dimension one. (By contrast, for exact line search the one-dimensional Newton step lands at the minimizer; Remark~\ref{rem:1d}.)
+\end{example}
+
+\begin{proof}[Proof of Theorem~\ref{thm:damped-global}]
+For $d=1$, Example~\ref{ex:damped-1d} suffices. Alternatively, let $f_2(x)=-\log x-\log(1-x)+2x$ on $(0,1)$. The same self-concordance argument as above applies, the unique critical point $1-1/\sqrt2$ is the attained minimizer, and a finite-horizon expansion of the residual $e=1-x$ near the right endpoint shows: for every integer $L\ge1$ there is $\varepsilon>0$ such that the damped trajectory from $x_0=1-\varepsilon$ stays in $(0,1)$ and satisfies $\delta_0<\delta_1<\dots<\delta_L$ (the leading term of the decrease is $\log(3/2)+(2/3)e+O(e^2)$; see also the explicit bound $\varepsilon\le2^{-(L+7)}$ checked numerically in \texttt{check\_F004\_numeric.py}). For $d\ge2$, form
+\[
+F(u,v)=f_2(u)+\tfrac12|v|^2
+\quad\text{on }(0,1)\times\R^{d-1}.
+\]
+Lemma~\ref{lem:product} (whose proof is step-rule independent: at $(u,0)$ the Newton direction is $(d_{f_2}(u),0)$ and the decrement equals $\lambda_{f_2}(u)$) lifts any damped trajectory of $f_2$ from $x_0$ to the trajectory $(x_k,0)$ of $F$ with identical decreases. Taking $L=1$ gives $\delta_0<\delta_1$ in every dimension.
+\end{proof}
+
+\begin{remark}[wording of Question~1]
+The question ``is $(\delta_k)$ always nonincreasing?'' therefore has a negative answer in every $d\ge1$. Equivalently, the existence question ``does there exist an example with $\delta_0<\delta_1$?'' has an affirmative answer already for $d=1$. The two phrasings describe the same mathematics.
+\end{remark}
+
+\subsection{Arbitrarily long blocks in fixed dimension}
+
+\begin{theorem}[damped unbounded blocks]\label{thm:damped-blocks}
+For every integer $d\ge2$ and every integer $L\ge2$ there exist a standard self-concordant $f$ on a domain in $\R^d$ (with $\nabla^2f\succ0$ and an attained minimum) and a starting point whose damped Newton trajectory is globally feasible and satisfies
+\[
+\delta_0<\delta_1<\dots<\delta_L.
+\]
+In particular there is no finite upper bound $L(d)$, depending only on $d$, on the length of consecutive concave blocks for damped Newton in dimension $d$.
+\end{theorem}
+
+\begin{proof}
+Apply the finite-horizon construction for $f_2$ recalled in the proof of Theorem~\ref{thm:damped-global} with the given $L$, then lift by Lemma~\ref{lem:product} to dimension $d$. The scalar trajectory remains in $(0,1)$ (the local norm step is strictly shorter than the distance to $\{0,1\}$), so the lifted trajectory remains in $(0,1)\times\R^{d-1}$.
+\end{proof}
+
+\subsection{Tail convexity on an existing trajectory}
+
+Write $\omega(t)=t-\log(1+t)$ for $t\ge0$ and $\omega_*(s)=-s-\log(1-s)$ for $0\le s<1$.
+
+\begin{lemma}[scalar comparison at $1/3$]\label{lem:damped-scalar}
+Let $0\le\lambda\le1/3$ and $0\le\lambda_+<1$, and suppose real numbers $r,\delta,r_+,\delta_+$ satisfy
+\[
+0\le r\le\omega_*(\lambda),\qquad
+\delta\ge\frac{\lambda^2}{2(1+\lambda)},\qquad
+r_+=r-\delta\ge0,\qquad
+\omega(\lambda_+)\le r_+,\qquad
+0\le\delta_+\le r_+.
+\]
+Then $r_+\le r/2$, $\lambda_+<1/3$, and $\delta_+\le\delta$. The case $\lambda=0$ forces $r=\delta=r_+=\delta_+=\lambda_+=0$.
+\end{lemma}
+
+\begin{proof}
+The series $\omega_*(s)=\sum_{n\ge2}s^n/n$ yields $\omega_*(s)\le s^2\big/(2(1-s))$ for $0\le s<1$. Combined with the lower bound on $\delta$ and $r\le\omega_*(\lambda)$,
+\[
+\delta\ge\frac{\lambda^2}{2(1+\lambda)}\ge\frac{1-\lambda}{1+\lambda}\,r.
+\]
+For $\lambda\le1/3$ one has $(1-\lambda)/(1+\lambda)\ge1/2$, so $\delta\ge r/2$ and $r_+\le r/2$. Also $\omega_*(1/3)/2<\omega(1/3)$ because $\omega(1/3)-\omega_*(1/3)/2=(1-\log(8/3))/2$ and $e>65/24>8/3$. Hence $\omega(\lambda_+)\le r_+\le\omega_*(1/3)/2<\omega(1/3)$; since $\omega$ is strictly increasing on $[0,\infty)$, $\lambda_+<1/3$. Finally $\delta_+\le r_+\le r/2\le\delta$.
+\end{proof}
+
+\begin{theorem}[damped tail convexity for an existing trajectory]\label{thm:damped-tail}
+Let $f$ be standard self-concordant on an open convex $D\subseteq\R^d$ with $\nabla^2f\succ0$ and an attained minimum, and let $(x_k)_{k\ge0}$ be a sequence in $D$ obeying \eqref{eq:damped}. If $\lambda(x_N)\le1/3$, then $\delta_{k+1}\le\delta_k$ for every $k\ge N$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The argument is the standard residual comparison for self-concordant functions, adapted to the damped step; we record the inequalities that feed Lemma~\ref{lem:damped-scalar}. Along the Newton direction, the Hessian comparison from self-concordance and Taylor with integral remainder give, for $0\le t\le1/(1+\lambda)$ with $\lambda=\lambda(x)$,
+\[
+f\big(x+td\big)\le f(x)-t\lambda^2+\omega_*(t\lambda),
+\]
+hence at the damped step
+\[
+\delta\ge\frac{\lambda^2}{2(1+\lambda)},\qquad
+\omega(\lambda)\le r(x).
+\]
+If $\lambda<1$, the same comparison toward a minimizer yields the matching upper bound $r(x)\le\omega_*(\lambda)$. Thus for $0<\lambda_k\le1/3$ the residuals and decreases at $x_k$ and $x_{k+1}$ satisfy the hypotheses of Lemma~\ref{lem:damped-scalar} (after checking $\lambda_{k+1}<1$ from $r(x_{k+1})\le r(x_k)/2\le1/24<\omega(1)$), and one obtains $\lambda_{k+1}<1/3$ together with $\delta_{k+1}\le\delta_k$. Induction gives the claim for all $k\ge N$. If $\lambda_N=0$ then $x_N$ is the minimizer and all later decreases vanish.
+\end{proof}
+
+\begin{corollary}[closed domains]\label{cor:damped-closed}
+Under the standing closedness hypothesis of this paper, the open unit Dikin ellipsoid $\{y:\|y-x\|_x<1\}$ is contained in the domain for every $x$, the damped successor always exists in the domain, every damped trajectory is globally feasible, and Theorem~\ref{thm:damped-tail} applies from every start: $\lambda_N\le1/3$ forces $\delta_{k+1}\le\delta_k$ for all $k\ge N$. Moreover $\sum_k\delta_k\le r(x_0)$ and $\delta_k\ge\omega(\lambda_k)$ imply $\lambda_k\to0$, so every damped trajectory is eventually convex.
+\end{corollary}
+
+\begin{proof}
+Closedness (properness at the boundary) plus self-concordance imply unit Dikin containment by the standard line-wise argument: if $|h'(t)|\le1$ for $h(t)=\|v\|_{x+tv}^{-1}$ and a finite boundary point were closer than $1/\|v\|_x$, then $f$ would remain bounded along the ray, a contradiction. The damped step has local length $\lambda/(1+\lambda)<1$, so it stays in the domain. The rest is Theorem~\ref{thm:damped-tail} together with the decrease lower bound of Lemma~\ref{lem:std}(b), which continues to hold for the damped step under closedness.
+\end{proof}
+
+\subsection{Literal open domains without closedness}\label{subsec:literal}
+
+The background claim that the unit Dikin ellipsoid always lies in an arbitrary open convex domain is false for restrictions of self-concordant functions. The following family shows that no positive universal threshold can guarantee feasibility of the damped successor under the literal hypotheses ``open convex domain, standard self-concordance, positive definite Hessian, attained minimum,'' without closedness.
+
+\begin{theorem}[feasibility obstruction]\label{thm:damped-obstruction}
+For every $a\in(0,1/2]$, let
+\[
+D_a=\bigl\{(u,v):|u|<1,\ |v|<1,\ |v-u|<a^3/1000\bigr\},
+\qquad
+x_a=(a,a),
+\]
+and let $f_a$ be the restriction to $D_a$ of $F(u,v)=u^2/2+v^2/2+v^4/4$. Then $D_a$ is open and convex, $f_a$ is standard self-concordant with $\nabla^2f_a\succ0$, and $f_a$ attains its unique minimum at $(0,0)\in D_a$. The Newton decrement at $x_a$ satisfies
+\[
+\lambda(a)=a\sqrt{\frac{2+5a^2+a^4}{1+3a^2}}\to0
+\quad(a\downarrow0),
+\]
+but the damped successor leaves $D_a$:
+\[
+v_a^+-u_a^+=\frac{2a^3}{(1+3a^2)\bigl(1+\lambda(a)\bigr)}
+>\frac{4a^3}{7}
+>\frac{a^3}{1000}.
+\]
+Consequently there is no $\lambda_*>0$ such that $\lambda(z)\le\lambda_*$ alone forces the damped successor of $z$ to lie in the domain, under these literal hypotheses. This obstructs unconditional trajectory existence; it is not a counterexample in which later decreases are defined and increase.
+\end{theorem}
+
+\begin{proof}
+Self-concordance of $F$ follows from $D^3F[w,w,w]=6v\,w_v^3$ and $(1+3v^2)^3-9v^2=1+27v^4+27v^6\ge0$. The formulae for $\lambda(a)$ and for the gap $v_a^+-u_a^+$ are direct algebra; for $a\le1/2$ one has $\lambda(a)<1$ and $(1+3a^2)(1+\lambda(a))<7/2$, which yields the displayed lower bound on the gap. Symbolic verification of the identities and a high-precision check of the bound appear in \texttt{verify/damped/check\_F018.py}.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:damped-tail} is unaffected: its quantifiers run only over trajectories that already exist in $D$. Corollary~\ref{cor:damped-closed} restores a clean affirmative answer to the tail question once closedness is restored. We do \emph{not} claim an unconditional positive answer to the tail question under the literal open-domain hypotheses alone.
+\end{remark}
+

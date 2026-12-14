@@ -1,6 +1,6 @@
 # 优化曲线的凸性
 
-梯度下降的结论：一维可以有无穷多个孤立违背，但没有连续凹块；维数至少为 2 时已经写出长度 2、3 与 5 的连续凹块，长度 5 不是已证上界。精确线搜索 Newton 的结论：步长被取到且减量不超过 $`1/4`$ 之后下降量非增，但整条曲线不必为凸；固定的可分对数可以有任意多个孤立失败；每个长度 $`L\ge 2`$ 的连续凹块都存在，而且每个固定维数 $`d\ge 2`$ 都没有有限上界 $`L(d)`$ 。笔记整理于 2026 年 12 月。
+梯度下降的结论：一维可以有无穷多个孤立违背，但没有连续凹块；维数至少为 2 时已经写出长度 2、3 与 5 的连续凹块，长度 5 不是已证上界。精确线搜索 Newton 的结论：步长被取到且减量不超过 $`1/4`$ 之后下降量非增，但整条曲线不必为凸；固定的可分对数可以有任意多个孤立失败；每个长度 $`L\ge 2`$ 的连续凹块都存在，而且每个固定维数 $`d\ge 2`$ 都没有有限上界 $`L(d)`$ 。阻尼 Newton 不做线搜索，步长为 $`1/(1+\lambda_k)`$ 。下降量从一维起就不必非增；每个固定维数 $`d\ge 2`$ 都有任意有限长度的连续严格上升块；只假定开域时，没有正的统一阈值能保证下一步仍在域内；轨道已经存在时， $`\lambda_N\le 1/3`$ 之后下降量非增，而函数在每个有限边界点趋于 $`+\infty`$ 时，同一阈值从任意起点适用。笔记整理于 2026 年 12 月。
 
 ## 梯度下降
 
@@ -95,11 +95,29 @@ F021 与 F025 是独立验证器接受的二维固定函数结果，不在上面
 
 这些证明由 HyProver 生成，模型为 step-5 ，并经独立验证器检查。上表中四个已完成项目的目标链通过了控制器全文复验，完成记录均为 `formal_certificate: false` ，目前没有 Lean 形式化证书。`newton-isolated` 没有通过的完成复验，也没有形式化证书。陈述见 [`notes/newton/statements.md`](notes/newton/statements.md) ，索引见 [`notes/newton/fact-manifest.tsv`](notes/newton/fact-manifest.tsv) ，证明见 [`proofs/newton/`](proofs/newton/) 。已撤销的记录只放在 [`proofs/newton/revoked/`](proofs/newton/revoked/) ，说明见 [`notes/newton/revoked.md`](notes/newton/revoked.md) 。
 
+
+## 阻尼 Newton
+
+标准阻尼 Newton 法不做线搜索，更新为 $`z_{k+1}=z_k+d_k/(1+\lambda_k)`$ 。下面的事实编号属于 `damped-newton-curve` ，与精确线搜索各项目、以及梯度下降里同号的事实，不是同一批。
+
+- **下降量不必非增，一维即可。** $`f(x)=-\log x-\log(1-x)+4x`$ 在 $`(0,1)`$ 上，从 $`x_0=4/5`$ 出发，满足 $`\delta_0\lt \delta_1`$ （F016）。
+- **固定维数上的任意长度。** 对每个固定的 $`d\ge 2`$ 和每个有限长度，都有连续严格上升的下降量块。一维函数 $`f_2(x)=-\log x-\log(1-x)+2x`$ 在右端点附近给出任意长度，欧氏二次坐标再把它升到 $`\mathbb R^d`$ （F004、F001、F010）。
+- **开域上没有正的统一可行阈值。** 只假定开凸域、标准自协调、Hessian 正定、最小值被取到，而不假定函数在每个有限边界点趋于 $`+\infty`$ 时，没有任何 $`\lambda_*\gt 0`$ 能单凭 $`\lambda(z)\le\lambda_*`$ 保证阻尼后继点仍在域内。减量可以任意小，而下一步离开域（F018，以及 F015、F017）。这说的是轨道可以不存在，不是一条已经取好的轨道上下降量上升。
+- **已存在轨道的尾部。** 若阻尼轨道已经落在域内，则 $`\lambda_N\le 1/3`$ 推出对所有 $`k\ge N`$ 有 $`\delta_{k+1}\le\delta_k`$ （F020）。草稿 [`paper/main.tex`](paper/main.tex) 把这条尾部定理写成证明纲要。 $`1/3`$ 是显式阈值，不声称最优。
+- **边界趋于无穷时从任意起点可行。** 若 $`f`$ 在每个有限边界点趋于 $`+\infty`$ ，单位 Dikin 椭球含于域内，每条阻尼轨道都可行，上面的 $`1/3`$ 阈值从任意起点适用（F021）。
+
+已撤销、不得当作前提的是 F008、F013、F014、F019 。F008 与 F013 曾把 $`1/3`$ 写成不要求轨道已经存在的普遍阈值。它们与精确线搜索项目里同号的事实无关。
+
+控制器全文复验 V044 的记录是 `accepted: true` ，`outcome: passed` ，`checked_facts: 7` 。这 7 个事实是 F001、F002、F004、F010、F018、F020、F021 。完成记录为 `formal_certificate: false` ，没有 Lean 形式化证书。索引见 [`notes/newton/damped-fact-index.tsv`](notes/newton/damped-fact-index.tsv) ，问题陈述见 [`notes/newton/damped-problem.md`](notes/newton/damped-problem.md) ，证明见 [`proofs/newton/damped/`](proofs/newton/damped/) ，撤销件见 [`proofs/newton/damped/revoked/`](proofs/newton/damped/revoked/) 。
+
+草稿 [`paper/main.tex`](paper/main.tex) 与 [`paper/main.pdf`](paper/main.pdf) 的题目是 *Convexity of Optimization Curves for Newton's Method with Exact Line Search, and for Damped Newton* 。作者行仍是占位，草稿标记保持源文件中的写法。精确线搜索的校验脚本在 [`paper/verify/`](paper/verify/) ，阻尼部分在 [`paper/verify/damped/`](paper/verify/damped/) 。独立审计见 [`notes/newton/damped-audit.md`](notes/newton/damped-audit.md) ，完成记录见 [`notes/newton/damped-completion/`](notes/newton/damped-completion/) 。
+
+
 ---
 
 # Convexity of Optimization Curves
 
-Gradient descent: one dimension can have infinitely many isolated violations and no consecutive concave block; in dimension at least 2 there are explicit blocks of lengths 2, 3, and 5, and length 5 is not a proved upper bound. Exact-line-search Newton: once an attained step has Newton decrement at most $`1/4`$ , later decreases are nonincreasing, but the whole curve need not be convex; one fixed separable logarithm has arbitrarily many isolated failures; every length $`L\ge 2`$ occurs, and no finite bound $`L(d)`$ exists in any fixed dimension $`d\ge 2`$ . Compiled in December 2026.
+Gradient descent: one dimension can have infinitely many isolated violations and no consecutive concave block; in dimension at least 2 there are explicit blocks of lengths 2, 3, and 5, and length 5 is not a proved upper bound. Exact-line-search Newton: once an attained step has Newton decrement at most $`1/4`$ , later decreases are nonincreasing, but the whole curve need not be convex; one fixed separable logarithm has arbitrarily many isolated failures; every length $`L\ge 2`$ occurs, and no finite bound $`L(d)`$ exists in any fixed dimension $`d\ge 2`$ . Damped Newton uses the step $`1/(1+\lambda_k)`$ and no line search. Decreases need not be nonincreasing, already in dimension 1; every fixed dimension $`d\ge 2`$ has consecutive strictly increasing blocks of every finite length; under literal open-domain hypotheses no positive universal threshold keeps the next point in the domain; on an existing trajectory $`\lambda_N\le 1/3`$ makes later decreases nonincreasing, and the same threshold applies from every start when $`f\to+\infty`$ at every finite boundary point. Compiled in December 2026.
 
 ## Gradient descent
 
@@ -177,3 +195,22 @@ F021 and F025 were accepted by the independent verifier and lie outside that fiv
 Checks: `python3 checks/check_newton_concave_f002.py`, `python3 checks/check_newton_f015_quadratics.py`, `python3 checks/check_newton_simplex.py`, and `python3 checks/check_newton_tail.py`.
 
 The proofs were produced by HyProver, model step-5, and checked by an independent verifier. For the four completed projects in the table, the target chain passed controller full-proof revalidation with `formal_certificate: false`. There is no Lean formal certificate. `newton-isolated` has neither a passing completion revalidation nor a formal certificate. Statements: [`notes/newton/statements.md`](notes/newton/statements.md). Index: [`notes/newton/fact-manifest.tsv`](notes/newton/fact-manifest.tsv). Proofs: [`proofs/newton/`](proofs/newton/). Revoked records are kept only under [`proofs/newton/revoked/`](proofs/newton/revoked/); see [`notes/newton/revoked.md`](notes/newton/revoked.md).
+
+## Damped Newton
+
+Standard damped Newton uses no line search:
+$`z_{k+1}=z_k+d_k/(1+\lambda_k)`$ .
+Fact numbers below belong to `damped-newton-curve`. They are not the exact-line-search facts, and they are not the gradient-descent facts with the same labels.
+
+- **Decreases need not be nonincreasing, already in dimension 1.** For $`f(x)=-\log x-\log(1-x)+4x`$ on $`(0,1)`$ and $`x_0=4/5`$ , one has $`\delta_0\lt \delta_1`$ (F016).
+- **Every finite length in every fixed dimension $`d\ge 2`$ .** The scalar barrier $`f_2(x)=-\log x-\log(1-x)+2x`$ produces arbitrarily long strictly increasing decrease blocks near the right endpoint, and a Euclidean quadratic lift carries them to $`\mathbb R^d`$ (F004, F001, F010).
+- **No positive universal feasibility threshold on a literal open domain.** With only an open convex domain, standard self-concordance, a positive definite Hessian, and an attained minimum, no $`\lambda_*\gt 0`$ makes $`\lambda(z)\le\lambda_*`$ alone keep the damped successor inside the domain. The decrement can be arbitrarily small while the next point leaves the domain (F018, and also F015 and F017). This is an obstruction to existence of the trajectory. It is not an example in which later decreases are defined and increase.
+- **Tail convexity for an existing trajectory.** If a damped trajectory already lies in the domain and $`\lambda_N\le 1/3`$ , then $`\delta_{k+1}\le\delta_k`$ for every $`k\ge N`$ (F020). In [`paper/main.tex`](paper/main.tex) this tail theorem is written as a proof sketch. The constant $`1/3`$ is explicit and is not claimed to be optimal.
+- **Boundary blow-up restores feasibility from every start.** If $`f`$ tends to $`+\infty`$ at every finite boundary point, the open unit Dikin ellipsoid lies in the domain, every damped trajectory is feasible, and the same threshold $`1/3`$ applies from every start (F021).
+
+Revoked F008, F013, F014, and F019 are not premises. F008 and F013 stated $`1/3`$ as a universal threshold that did not require the trajectory to exist already. Those four records are unrelated to exact-line-search facts that share the same labels.
+
+Controller full-proof revalidation V044 is recorded as `accepted: true`, `outcome: passed`, and `checked_facts: 7`. The seven facts are F001, F002, F004, F010, F018, F020, and F021. The completion has `formal_certificate: false`. There is no Lean formal certificate. Index: [`notes/newton/damped-fact-index.tsv`](notes/newton/damped-fact-index.tsv). Problem statement: [`notes/newton/damped-problem.md`](notes/newton/damped-problem.md). Proofs: [`proofs/newton/damped/`](proofs/newton/damped/). Revoked records: [`proofs/newton/damped/revoked/`](proofs/newton/damped/revoked/).
+
+The draft in [`paper/main.tex`](paper/main.tex) and [`paper/main.pdf`](paper/main.pdf) is titled *Convexity of Optimization Curves for Newton's Method with Exact Line Search, and for Damped Newton*. The author line is still a placeholder, and the draft marker is the one in the source file. Exact-line-search checks are in [`paper/verify/`](paper/verify/); damped checks are in [`paper/verify/damped/`](paper/verify/damped/). The independent audit is [`notes/newton/damped-audit.md`](notes/newton/damped-audit.md). The completion record is [`notes/newton/damped-completion/`](notes/newton/damped-completion/).
+

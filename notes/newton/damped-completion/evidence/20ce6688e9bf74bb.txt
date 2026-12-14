@@ -1,0 +1,51 @@
+Write q=d-m and identify a point of Omega x R^q as (u,v). The domain Omega x R^q is open and convex. Since f is C^3 and the added term is quadratic, F is C^3. At (u,v),
+\[
+\nabla F(u,v)=(\nabla f(u),v),\qquad
+\nabla^2F(u,v)=\begin{pmatrix}\nabla^2f(u)&0\\0&I_q\end{pmatrix}.
+\]
+Consequently, for w=(a,b) with a in R^m and b in R^q,
+\[
+D^3F(u,v)[w,w,w]=D^3f(u)[a,a,a],\qquad
+D^2F(u,v)[w,w]=a^T\nabla^2f(u)a+b^Tb.
+\]
+Indeed, all derivatives of 1/2 v^Tv of order three vanish, while its Hessian contributes b^Tb. The self-concordance inequality for f and positivity of the square root therefore give
+\[
+\begin{aligned}
+|D^3F(u,v)[w,w,w]|
+&=|D^3f(u)[a,a,a]|\\
+&\le 2(a^T\nabla^2f(u)a)^{3/2}\\
+&\le 2(a^T\nabla^2f(u)a+b^Tb)^{3/2}\\
+&=2(D^2F(u,v)[w,w])^{3/2}.
+\end{aligned}
+\]
+This proves that F is standard self-concordant. Also, \nabla^2f(u) is positive definite by hypothesis and I_q is positive definite, so \nabla^2F(u,v) is positive definite for every (u,v). If x_* in Omega minimizes f, then f(x_*)<=f(u) for all u in Omega, and hence
+\[
+F(x_*,0)=f(x_*)\le f(u)<f(u)+\tfrac12v^Tv=F(u,v)\quad\text{whenever }v\ne0.
+\]
+Thus F attains its minimum at (x_*,0).
+
+If d=m, then q=0, the added coordinate space is R^0={0}, and the formulas above reduce to F(u)=f(u); all asserted identities are literal equalities. This handles the no-added-coordinate case explicitly.
+
+Now consider any damped Newton trajectory z_k of f starting at z_0, with Newton direction d_k=d(z_k), decrement lambda_k=lambda(z_k), and update z_{k+1}=z_k+d_k/(1+lambda_k). At (z_k,0), the inverse Hessian is block diagonal with blocks \nabla^2f(z_k)^{-1} and I_q. Therefore its Newton direction is
+\[
+-\nabla^2F(z_k,0)^{-1}\nabla F(z_k,0)
+=\begin{pmatrix}-\nabla^2f(z_k)^{-1}\nabla f(z_k)\\0\end{pmatrix}
+=(d_k,0).
+\]
+The squared Newton decrement of F at this point is
+\[
+\nabla F(z_k,0)^T\nabla^2F(z_k,0)^{-1}\nabla F(z_k,0)
+=\nabla f(z_k)^T\nabla^2f(z_k)^{-1}\nabla f(z_k)
+=\lambda_k^2,
+\]
+so its decrement is the same nonnegative number lambda_k. Its damped scalar step is thus again 1/(1+lambda_k), and its next iterate is
+\[
+(z_k,0)+\frac{1}{1+\lambda_k}(d_k,0)
+=(z_{k+1},0).
+\]
+Starting from (z_0,0), induction gives that the F-trajectory is (z_k,0) for every k. Since the v-coordinate remains zero, the decrease is
+\[
+F(z_k,0)-F(z_{k+1},0)
+=f(z_k)-f(z_{k+1})=\delta_k.
+\]
+The direction, decrement, scalar step, and decrease therefore all agree with those of f, as claimed.

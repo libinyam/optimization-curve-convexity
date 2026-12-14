@@ -1,0 +1,6 @@
+a,b,c = 0.075 0.26854839 0.029768467
+int f / 2           = 0.0
+int_0^inf t f       = -4.6222e-33
+int |t| g - int |t| f = 5.5586825e-5  (nonzero)
+=> phi(x) = -(1/2)*that = -2.7793413e-5 for every |x| >= d+delta: phi is constant, NOT zero, outside the support of g
+   (phi' is compactly supported; phi'' = g is unaffected.)

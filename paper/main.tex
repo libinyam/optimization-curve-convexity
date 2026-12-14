@@ -1,0 +1,506 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\eps}{\varepsilon}
+
+\title{Convexity of Optimization Curves for Newton's Method\\ with Exact Line Search, and for Damped Newton}
+\author{Draft --- author information to be added}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Barzilai, Shamir and Zamani asked when the optimization curve $k\mapsto f(x_k)$ of a convex optimization method is convex, and answered the question for gradient descent with constant step size. We study the same question for Newton's method with exact line search on standard self-concordant functions. We show: (i) the curve need not be convex, already for the separable function $x-\log x+y-\log y$ on $\R^2_{>0}$; (ii) it is always convex from the first index $N$ with Newton decrement $\lambda_N\le 1/4$ onward, and such an $N$ always exists, so every trajectory is eventually convex; (iii) nevertheless, in every fixed dimension $d\ge2$ there is no uniform bound on the length of a \emph{consecutive concave block} $\delta_n<\delta_{n+1}<\dots<\delta_{n+L}$ of the decreases $\delta_k=f(x_k)-f(x_{k+1})$. For (iii) we give two constructions: a single explicit barrier
+$f_B(x,y)=-By-\log x-\log y-\log(1-x-y)$ on the open unit simplex, which produces blocks of every finite length (by varying only the initial point) whenever $B>B_*=\tfrac{15}{4}(\sqrt3-1)$; and a $C^\infty$ self-concordant function on the whole plane realizing any prescribed number of strictly increasing decreases. Products with a Euclidean quadratic transfer both to $\R^d$.
+
+We also treat the standard damped Newton method $x_{k+1}=x_k+\frac{1}{1+\lambda_k}d(x_k)$ (no line search). Under the same closedness hypotheses as above: the decrease sequence need not be nonincreasing already in dimension one; in every fixed dimension $d\ge2$ consecutive concave blocks of every finite length occur; and the threshold $\lambda_N\le1/3$ forces $\delta_{k+1}\le\delta_k$ for all $k\ge N$. If closedness of the domain is dropped and one retains only an open convex domain, no positive universal threshold can even guarantee that the damped successor remains in the domain.
+\end{abstract}
+
+\section{Introduction}
+
+Given an iterative method producing $x_0,x_1,\dots$ for minimizing $f$, the \emph{optimization curve} is the piecewise-linear interpolation of $\{(k,f(x_k))\}_{k\ge0}$. Barzilai, Shamir and Zamani~\cite{BSZ} observed that convexity of this curve --- equivalently, monotonicity of the decreases $\delta_k=f(x_k)-f(x_{k+1})$ --- is a natural and practically relevant property (it rules out a plateau followed by a sudden drop), and showed that for gradient descent on smooth convex functions the answer depends delicately on the step size. They raised the question for other methods.
+
+In this paper we consider Newton's method with exact line search,
+\begin{equation}\label{eq:newton}
+d(x)=-\nabla^2f(x)^{-1}\nabla f(x),\qquad x_{k+1}=x_k+t_kd(x_k),\qquad t_k\in\arg\min_{t\ge0}f(x_k+t\,d(x_k)),
+\end{equation}
+on standard self-concordant functions, the natural affine-invariant class for Newton's method~\cite{NN94,Nes18}. The curve is convex from index $N$ on iff $\delta_{k+1}\le\delta_k$ for all $k\ge N$. A \emph{consecutive concave block of length $L$} at $n$ is a chain $\delta_n<\delta_{n+1}<\dots<\delta_{n+L}$.
+
+\paragraph{Main results.}
+\begin{enumerate}[label=(\Alph*)]
+\item (Global non-convexity, Proposition~\ref{prop:2d}.) For $f(x,y)=x-\log x+y-\log y$ and $x_0=(2,\tfrac1{10})$ one has $\delta_0<\delta_1$.
+\item (Tail convexity, Theorem~\ref{thm:tail}.) If $\lambda_N\le1/4$, where $\lambda$ is the Newton decrement, then $\delta_{k+1}\le\delta_k$ for all $k\ge N$. Moreover $\lambda_k\to0$, so every trajectory is eventually convex.
+\item (Unbounded blocks in fixed dimension, Theorems~\ref{thm:fB} and~\ref{thm:smooth}, Corollary~\ref{cor:dim}.) For every $d\ge2$ and every $L$ there are a standard self-concordant $f$ on a domain in $\R^d$ (with positive definite Hessian and attained minimum) and $x_0$ with $\delta_0<\delta_1<\dots<\delta_L$. In dimension two a single function suffices: $f_B$ with any fixed $B>B_*$.
+\end{enumerate}
+In dimension one there are no blocks at all for exact line search (Remark~\ref{rem:1d}). Combining (B) and (C): long concave blocks are possible but only while $\lambda_k>1/4$.
+
+\paragraph{Damped Newton.} For the standard damped step $t_k=1/(1+\lambda_k)$ the picture changes in three ways (Section~\ref{sec:damped}). First, already in dimension one the decreases need not be monotone: $f(x)=-\log x-\log(1-x)+4x$ on $(0,1)$ with $x_0=4/5$ has $\delta_0<\delta_1$. Second, the same one-dimensional barrier $f_2(x)=-\log x-\log(1-x)+2x$, started near the right endpoint and lifted by a Euclidean quadratic, produces arbitrarily long consecutive concave blocks in every fixed dimension $d\ge2$. Third, on an \emph{existing} damped trajectory the threshold $\lambda_N\le1/3$ forces tail convexity; under the closedness hypothesis of this paper the unit Dikin ellipsoid lies in the domain, so every damped trajectory exists and the threshold applies from every start. Without closedness, feasibility itself can fail at arbitrarily small positive Newton decrements.
+
+\paragraph{On computer assistance.} Several steps (the polynomial identities behind Theorem~\ref{thm:fB}, the numerical values in Section~\ref{sec:global}) were checked by exact symbolic computation and by outward-rounded interval arithmetic. The scripts are listed in Appendix~\ref{app:verify}; we indicate in the text exactly which statements rely on them.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\begin{definition}
+Let $Q\subseteq\R^d$ be open and convex. A function $f\in C^3(Q)$ is \emph{standard self-concordant} if it is closed (i.e.\ $f(x)\to+\infty$ as $x\to\partial Q$), convex, and
+\[
+|D^3f(x)[h,h,h]|\le 2\big(D^2f(x)[h,h]\big)^{3/2}\qquad(x\in Q,\ h\in\R^d).
+\]
+\end{definition}
+Closedness is part of the standard definition~\cite{NN94,Nes18} and matters below (Remark~\ref{rem:closed}). Throughout, $f$ is standard self-concordant with $\nabla^2f\succ0$ on $Q$ and attains its minimum $f^\star$ at $x^\star$. Write $\|h\|_x=(D^2f(x)[h,h])^{1/2}$,
+\[
+\lambda(x)=\big(\nabla f(x)^\top\nabla^2f(x)^{-1}\nabla f(x)\big)^{1/2}=\|d(x)\|_x,\qquad r(x)=f(x)-f^\star,
+\]
+\[
+\omega(t)=t-\log(1+t)\ (t\ge0),\qquad \omega_*(s)=-s-\log(1-s)\ (0\le s<1),\qquad q(\lambda)=\Big(\frac{\lambda}{1-\lambda}\Big)^2 .
+\]
+We use the following classical facts; see \cite[Chapter~5]{Nes18} and \cite{NN94}.
+
+\begin{lemma}[standard estimates]\label{lem:std}
+For every $x\in Q$:
+\begin{enumerate}[label=(\alph*)]
+\item $\omega(\lambda(x))\le r(x)$;
+\item the damped point $x+\frac{1}{1+\lambda(x)}d(x)$ lies in $Q$ and $f\big(x+\frac{1}{1+\lambda(x)}d(x)\big)\le f(x)-\omega(\lambda(x))$;
+\item if $\lambda(x)<1$, then $r(x)\le\omega_*(\lambda(x))$, the full Newton point $x+d(x)$ lies in $Q$, and $\lambda(x+d(x))\le q(\lambda(x))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[line searches are attained]\label{lem:attain}
+For every $x\ne x^\star$ the function $\varphi(t)=f(x+t\,d(x))$ attains its minimum over $\{t\ge0:\ x+t\,d(x)\in Q\}$ at a unique $t>0$.
+\end{lemma}
+\begin{proof}
+$f$ is closed, proper, strictly convex, and its set of minimizers $\{x^\star\}$ is nonempty and bounded; hence all its sublevel sets are bounded \cite[Section~8]{Roc70}, and closedness makes them compact. So $\varphi$ attains its minimum on the compact set $\{t\ge0:\varphi(t)\le\varphi(0)\}$. Strict convexity gives uniqueness and $\varphi'(0)=-\lambda(x)^2<0$ gives $t>0$.
+\end{proof}
+
+\begin{remark}\label{rem:closed}
+Without closedness Lemma~\ref{lem:attain} fails: restricting a strictly convex self-concordant polynomial to an open half-plane containing its minimizer, one can arrange that the Newton ray leaves the domain while $f$ is still decreasing along it, even with $\lambda(x)<1/16$. Lemma~\ref{lem:std}(c) (feasibility of $x+d(x)$) also fails for such restrictions. All functions in this paper are closed, so exact line search is always well defined.
+\end{remark}
+
+\begin{lemma}[affine invariance]\label{lem:affine}
+If $A$ is invertible and $g(u)=f(Au+b)$, then the exact-line-search Newton trajectories satisfy $x_k=Au_k+b$, with the same step lengths and the same decreases.
+\end{lemma}
+\begin{proof}
+$d_g(u)=A^{-1}d_f(Au+b)$, so the two line-search problems coincide.
+\end{proof}
+
+\begin{lemma}[products with a quadratic]\label{lem:product}
+Let $f$ be as above on $Q\subseteq\R^m$ and let $F(u,v)=f(u)+\frac12|v|^2$ on $Q\times\R^{d-m}$. Then $F$ is standard self-concordant, $\nabla^2F\succ0$, $F$ attains its minimum at $(x^\star,0)$, and the trajectory of $F$ from $(u_0,0)$ is $(u_k,0)$, where $(u_k)$ is the trajectory of $f$ from $u_0$; in particular the decreases coincide.
+\end{lemma}
+\begin{proof}
+$F$ is closed. For $h=(a,b)$, $D^3F[h,h,h]=D^3f[a,a,a]$ and $D^2F[h,h]=D^2f[a,a]+|b|^2\ge D^2f[a,a]$, which gives the self-concordance inequality and positive definiteness. At $(u,0)$ the Newton direction is $(d_f(u),0)$ by block-diagonality, and $F((u,0)+t(d_f(u),0))=f(u+td_f(u))$.
+\end{proof}
+
+\begin{remark}[dimension one]\label{rem:1d}
+If $d=1$, the Newton direction at $x\ne x^\star$ points towards $x^\star$, so the exact line search lands at $x^\star$: $\delta_0=r(x_0)$ and $\delta_k=0$ for $k\ge1$. The curve is convex.
+\end{remark}
+
+\section{Global non-convexity}\label{sec:global}
+
+\begin{proposition}\label{prop:2d}
+Let $f(x,y)=x-\log x+y-\log y$ on $\R^2_{>0}$ and $z_0=(2,\frac1{10})$. Then
+\[
+\delta_0=0.6614940532\ldots<\delta_1=0.9073542247\ldots,
+\]
+with $\lambda_0=1.3454\ldots$, $\lambda_1=0.8690\ldots$, $\lambda_2=0.5637\ldots$, $\lambda_3=0.1426\ldots$, and $\delta_{k+1}\le\delta_k$ for all $k\ge1$.
+\end{proposition}
+\begin{proof}
+$f$ is a sum of two closed standard self-concordant functions, so it is one, with minimizer $(1,1)$. For $u\mapsto u-\log u$ the Newton direction is $u(1-u)$; hence $d(z)=(z_1(1-z_1),z_2(1-z_2))$ and $\lambda(z)^2=(1-z_1)^2+(1-z_2)^2$. Along each Newton line, $\varphi'(t)=0$ is a quadratic equation in $t$, so every $t_k$ is an explicit algebraic number; e.g.\ $d(z_0)=(-2,\frac{9}{100})$ and $t_0\in(0,1)$ is the root of $\varphi'(t)=-2+\frac{2}{2-2t}+\frac{9}{100}-\frac{9}{10+9t}=0$. The displayed values were computed in 50-digit arithmetic and certified with outward-rounded interval arithmetic (\texttt{check\_F010.py}); the margin $\delta_1-\delta_0>0.24$ is very large compared with the enclosure widths. From $k=3$ on, $\lambda_k\le1/4$ and Theorem~\ref{thm:tail} applies; $\delta_1>\delta_2>\delta_3$ is read off the values.
+\end{proof}
+
+\begin{example}[a certified length-$2$ block in dimension $3$]\label{ex:3d}
+For $f(x)=\sum_{i=1}^3(a_ix_i-\log x_i)$ on $\R^3_{>0}$ with $a=(1600,\frac1{25000},32)$ and $z_0=(\frac{17}{10000},\frac34,\frac{23}{500})$ one has $\delta_0<\delta_1<\delta_2$; interval arithmetic gives $\delta_0\in[1.11173337,1.11173338]$, $\delta_1\in[1.19718056,1.19718175]$, $\delta_2\in[1.28611926,1.28615442]$. By Lemma~\ref{lem:affine} with $u_i=a_ix_i$ this is the same trajectory as for $\sum_i(u_i-\log u_i)$ from $u_0=(\frac{68}{25},\frac{3}{100000},\frac{184}{125})$. Theorem~\ref{thm:fB} supersedes this example (it gives blocks of any length already in dimension two), but the example is fully explicit and its certificate is short.
+\end{example}
+
+\section{Tail convexity}\label{sec:tail}
+
+Put $R(\lambda)=\omega_*(q(\lambda))$ for $0\le\lambda<1/2$. Since $1-q(\lambda)=\frac{1-2\lambda}{(1-\lambda)^2}$,
+\[
+R(\lambda)=-\frac{\lambda^2}{(1-\lambda)^2}-\log(1-2\lambda)+2\log(1-\lambda).
+\]
+
+\begin{lemma}\label{lem:scalar}
+$2R(\lambda)\le\omega(\lambda)$ for $\lambda\in[0,1/4]$, and $R(1/4)<\omega(1/4)$.
+\end{lemma}
+\begin{proof}
+From $\omega(t)=\int_0^t\frac{u}{1+u}du$ and $\frac1{1+u}\ge1-u$ we get $\omega(t)\ge\frac{t^2}{2}-\frac{t^3}{3}$ for $t\in[0,1]$. From $\omega_*(s)=\int_0^s\frac{u}{1-u}du\le\frac{1}{1-s}\int_0^su\,du$ we get $\omega_*(s)\le\frac{s^2}{2(1-s)}$. For $0<\lambda\le1/4$ we have $q(\lambda)\le1/9$, hence
+\[
+2R(\lambda)\le\frac{q^2}{1-q}=\frac{\lambda^4}{(1-\lambda)^2(1-2\lambda)},\qquad \omega(\lambda)\ge\frac{\lambda^2(3-2\lambda)}{6}.
+\]
+After multiplying by $6(1-\lambda)^2(1-2\lambda)/\lambda^2>0$, it suffices that $p(\lambda)\ge0$, where
+\[
+p(\lambda)=(3-2\lambda)(1-\lambda)^2(1-2\lambda)-6\lambda^2=4\lambda^4-16\lambda^3+17\lambda^2-14\lambda+3 .
+\]
+With $x=\frac14-\lambda\in[0,\frac14]$,
+\[
+p\big(\tfrac14-x\big)=4x^4+12x^3+\tfrac{13}{2}x^2+\tfrac{33}{4}x+\tfrac{21}{64}>0 .
+\]
+At $\lambda=0$ both sides vanish. Finally $R(1/4)=\log\frac98-\frac19<\frac18-\frac19=\frac1{72}$ and $\omega(1/4)=\int_0^{1/4}\frac{u}{1+u}du\ge\frac45\int_0^{1/4}u\,du=\frac1{40}$.
+\end{proof}
+
+\begin{theorem}[tail convexity]\label{thm:tail}
+Let $f$ be standard self-concordant on $Q$ with $\nabla^2f\succ0$ and an attained minimum, and let $(x_k)$ be the exact-line-search Newton trajectory. If $\lambda_N\le1/4$, then $\lambda_k<1/4$ and $2r_{k+1}\le r_k$ for all $k\ge N$ (for $k>N$ in the first claim), and
+\[
+\delta_{k+1}\le\delta_k\qquad\text{for all }k\ge N.
+\]
+\end{theorem}
+\begin{proof}
+Suppose $\lambda_k\le1/4$. By Lemma~\ref{lem:std}(c) the point $y=x_k+d(x_k)$ lies in $Q$, so $t=1$ competes in the line search and $f(x_{k+1})\le f(y)$. Since $\lambda(y)\le q(\lambda_k)\le1/9<1$ and $\omega_*$ increases,
+\begin{equation}\label{eq:rk1}
+r_{k+1}\le r(y)\le\omega_*(\lambda(y))\le\omega_*(q(\lambda_k))=R(\lambda_k).
+\end{equation}
+\emph{Invariance.} By Lemma~\ref{lem:std}(a), \eqref{eq:rk1}, monotonicity of $R$ on $[0,1/2)$ and Lemma~\ref{lem:scalar}, $\omega(\lambda_{k+1})\le R(\lambda_k)\le R(1/4)<\omega(1/4)$, so $\lambda_{k+1}<1/4$ because $\omega$ is strictly increasing. By induction $\lambda_k\le1/4$ for all $k\ge N$.
+\emph{Contraction.} By \eqref{eq:rk1}, Lemma~\ref{lem:scalar} and Lemma~\ref{lem:std}(a), $2r_{k+1}\le2R(\lambda_k)\le\omega(\lambda_k)\le r_k$.
+\emph{Conclusion.} Since $r_{k+2}\ge0$, $\delta_{k+1}=r_{k+1}-r_{k+2}\le r_{k+1}\le r_k-r_{k+1}=\delta_k$.
+\end{proof}
+
+\begin{corollary}\label{cor:eventual}
+Every exact-line-search Newton trajectory (under the hypotheses of Theorem~\ref{thm:tail}) is eventually convex, and every consecutive concave block $\delta_n<\dots<\delta_{n+L}$ satisfies $\lambda_k>1/4$ for $n\le k\le n+L-1$.
+\end{corollary}
+\begin{proof}
+The damped point of Lemma~\ref{lem:std}(b) is a feasible competitor in the line search, so $\delta_k\ge\omega(\lambda_k)$. Since $\sum_k\delta_k\le r(x_0)<\infty$, $\omega(\lambda_k)\to0$, hence $\lambda_k\to0$ and Theorem~\ref{thm:tail} applies from some $N$ on. The second claim is the contrapositive of Theorem~\ref{thm:tail}.
+\end{proof}
+
+\begin{remark}
+The constant $1/4$ was not optimized. The same proof works for every threshold $c$ with $2R\le\omega$ on $[0,c]$ and $R(c)<\omega(c)$; numerically the first condition holds up to $c\approx0.29835$ (and the second up to $\approx0.34656$). Whether tail convexity holds for larger thresholds is open.
+\end{remark}
+
+\section{Arbitrarily long concave blocks in fixed dimension}\label{sec:blocks}
+
+\subsection{A single explicit function on the simplex}
+
+Let $D=\{(x,y):x>0,\ y>0,\ s:=1-x-y>0\}$ and, for $B\in\R$,
+\[
+f_B(x,y)=-By-\log x-\log y-\log(1-x-y),\qquad B_*=\tfrac{15}{4}(\sqrt3-1)=2.74519\ldots
+\]
+
+\begin{theorem}\label{thm:fB}
+Let $B>B_*$. Then $f_B$ is standard self-concordant on $D$ with positive definite Hessian and attains its minimum, and for every $L\ge1$ there is $z_0\in D$ whose exact-line-search Newton trajectory satisfies $\delta_0<\delta_1<\dots<\delta_L$.
+\end{theorem}
+
+The rest of this subsection proves Theorem~\ref{thm:fB}.
+
+\paragraph{Self-concordance.} With $u_1=|h_1|/x$, $u_2=|h_2|/y$, $u_3=|h_1+h_2|/s$,
+\[
+D^2f_B[h,h]=u_1^2+u_2^2+u_3^2>0\ (h\ne0),\qquad |D^3f_B[h,h,h]|\le2(u_1^3+u_2^3+u_3^3)\le2(u_1^2+u_2^2+u_3^2)^{3/2}.
+\]
+$f_B\to+\infty$ at $\partial D$ and $D$ is bounded, so the minimum is attained; line searches are attained by Lemma~\ref{lem:attain}.
+
+\paragraph{Newton direction and a smooth extension across $y=0$.} Put
+\[
+K=x^2+y^2+s^2,\quad \ell=-\frac{1+By^2}{K},\quad \sigma_1=x+\ell x^2,\quad \sigma_2=y+(\ell+B)y^2,\quad \sigma_3=s+\ell s^2,\quad \rho=1+(\ell+B)y .
+\]
+One checks directly that $\nabla^2f_B\,(\sigma_1,\sigma_2)^\top=-\nabla f_B$, so $d=(\sigma_1,\sigma_2)$; also $\sigma_1+\sigma_2+\sigma_3=0$ and $\sigma_2=y\rho$. Along the Newton line, $\varphi'(t)=\Psi(t,x,y)$ with
+\[
+\Psi(t,x,y)=-B\sigma_2-\frac{\sigma_1}{x+t\sigma_1}-\frac{\rho}{1+t\rho}-\frac{\sigma_3}{s+t\sigma_3},
+\]
+and $\varphi''>0$. The formula for $\Psi$ is real-analytic in a neighbourhood of every point with $y=0$, $0<x<1$ where the denominators are nonzero. Where $\Psi(T,x,y)=0$ with $T$ feasible, set
+\[
+X=x+T\sigma_1,\qquad Y=y+T\sigma_2=y(1+T\rho),\qquad \Delta=B(Y-y)+\log\frac{X(1-X-Y)}{xs}+\log(1+T\rho),
+\]
+so that for $y>0$ the Newton step maps $(x,y)\mapsto(X,Y)$ and $\Delta=f_B(x,y)-f_B(X,Y)$.
+
+\paragraph{The limiting two-cycle.} Let
+\[
+v=\sqrt{\tfrac{2\sqrt3-3}{3}},\quad \alpha=\tfrac{1-v}{2},\quad \beta=\tfrac{1+v}{2},\quad r=2+\sqrt3,\quad \lambda_r=2-\sqrt3=1/r,\quad t_0=1+\sqrt3 .
+\]
+At $y=0$ one has $\ell=-1/(x^2+s^2)$, $\rho=1$ and $\sigma_1=-\sigma_3=xs(s-x)/(x^2+s^2)$; since $\alpha^2+\beta^2=1/\sqrt3$ and $\sqrt3\,\alpha\beta=1/t_0$, $\sigma_1(\alpha,0)=v/t_0=-\sigma_1(\beta,0)$. Hence $X(\alpha,0)=\beta$, $X(\beta,0)=\alpha$, $Y=0$, $T=t_0$, and $\Psi(t_0,\alpha,0)=\Psi(t_0,\beta,0)=0$; moreover $\Delta(\alpha,0)=\Delta(\beta,0)=\log(1+t_0)=\log r$, since $X(1-X)=xs$ there.
+
+\begin{lemma}[first-order data at the cycle]\label{lem:jets}
+At both $(\alpha,0)$ and $(\beta,0)$:
+\[
+\Psi_t=9-5\sqrt3>0,\qquad X_x=\lambda_r,\qquad Y_x=0,\qquad Y_y=r .
+\]
+With $p=-\frac12+\big(\frac98+\frac{3-4B}{24}\sqrt3\big)v$ and $q=-1-p$,
+\[
+X_y(\alpha,0)+\lambda_r p=rq,\qquad X_y(\beta,0)+\lambda_r q=rp,
+\]
+\[
+\Delta_y(\alpha,0)+p\,\Delta_x(\alpha,0)=\Delta_y(\beta,0)+q\,\Delta_x(\beta,0)=A:=r\,(B-B_*).
+\]
+\end{lemma}
+\begin{proof}
+By the implicit function theorem ($\Psi_t\neq0$), $T$ is analytic near the cycle points with $T_i=-\Psi_i/\Psi_t$, and the partial derivatives of $X,Y,\Delta$ follow by the chain rule. Every quantity is a rational function of $B$, $v$ and $\sqrt3=\frac{3v^2+3}{2}$; each identity reduces to the vanishing of a polynomial in $v$ and $B$ modulo the minimal polynomial $3v^4+6v^2-1$ of $v$. All of these identities --- the Newton-direction formula, the two-cycle, $\Psi_t=9-5\sqrt3$, $X_x=2-\sqrt3$, $Y_x=0$, $Y_y=2+\sqrt3$, the two first-order graph identities with the stated $p(B)$, and $A=r(B-B_*)$ at both cycle points --- have been verified in exact arithmetic by reducing the cancelled difference modulo the irreducible minimal polynomial $m(v)=3v^4+6v^2-1$ of $v$ over $\mathbb Q[B]$ (\texttt{check\_fB\_symbolic.py}, \texttt{check\_fB\_remaining.py}). A negative control ($X_x=2+\sqrt3$) is correctly rejected by the same procedure. $Y_x=0$ and $Y_y=1+t_0=r$ also follow directly from $Y=y(1+T\rho)$.
+\end{proof}
+
+The involution $(x,y)\mapsto(1-x-y,y)$ preserves $f_B$, swaps $\alpha$ and $\beta$, and maps the line $x=\alpha+py$ onto $x=\beta+qy$; this explains $q=-1-p$.
+
+\paragraph{Shadowing the unstable direction.} Let $U$ be a neighbourhood of $\{(\alpha,0),(\beta,0)\}$ on which $T,X,Y,\Delta$ are $C^2$ with bounded second derivatives, $T$ is feasible, and $Y=y\,m(x,y)$ with $m=1+T\rho\in[3,5]$ (recall $m=r\approx3.73$ at the cycle). For $y>0$, $T$ is then the unique zero of the strictly increasing function $\varphi'$, i.e.\ the exact line-search step. Write $c_k=\alpha$, $\pi_k=p$ for $k$ even and $c_k=\beta$, $\pi_k=q$ for $k$ odd, and $e_k=x_k-c_k-\pi_ky_k$.
+
+Taylor expansion at the cycle points together with Lemma~\ref{lem:jets} gives a constant $C$ such that, whenever $(x_k,y_k)\in U$ with $y_k>0$,
+\[
+|e_{k+1}|\le(\lambda_r+C(|e_k|+y_k))|e_k|+Cy_k^2,\qquad |\delta_k-\log r-Ay_k|\le C(|e_k|+y_k^2).
+\]
+Indeed, $X(c_k+\pi_ky+e,y)-c_{k+1}-\pi_{k+1}Y=[\lambda_r e+O(e(|e|+y))]+[(X_y+\lambda_r\pi_k-r\pi_{k+1})y+O(y^2)]+\pi_{k+1}O(ey)$, the middle bracket's linear term vanishes by the graph identities, and the last term uses $\partial_xY=y\,\partial_xm$. Similarly $\Delta=\log r+(\Delta_y+\pi_k\Delta_x)y+O(|e|+y^2)$.
+
+Let $K=C/8$. If $|e_k|\le Ky_k^2$ and $y_k\le\eta$ with $\eta$ small enough that $\lambda_r+C(K\eta^2+\eta)\le1$, then $|e_{k+1}|\le(K+C)y_k^2\le9K y_k^2\le Ky_{k+1}^2$, since $y_{k+1}\ge3y_k$. Start at $z_0=(\alpha+py_0,y_0)$ (so $e_0=0$) with $y_0\le5^{-(L+1)}\eta$. Then by induction $(x_k,y_k)\in U$, $|e_k|\le Ky_k^2$ and $3^ky_0\le y_k\le5^ky_0\le\eta$ for $k\le L+1$, and
+\[
+\delta_{k+1}-\delta_k\ge A(y_{k+1}-y_k)-C'y_k^2\ge2Ay_k-C'y_k^2>0
+\]
+for $k\le L-1$, after shrinking $\eta$ so that $C'\eta<2A$; here $A>0$ because $B>B_*$. This proves Theorem~\ref{thm:fB}. \qed
+
+\begin{remark}
+(1) For $B=24$, $A=79.3240\ldots$; this case was obtained first. (2) Along the block the decreases are all close to $\log r=1.3169\ldots$ and the decrement is $\lambda_k\approx1.126>1/4$, as Corollary~\ref{cor:eventual} requires; after leaving $U$ the decreases grow further and then the tail sets in. (3) Interval-certified instances: for $B\in\{3,24\}$ and $L\in\{5,10,20\}$, starting at $(\alpha+p y_0,y_0)$ with $y_0=10^{-4}r^{-(L+1)}$ (rounded to a 120-digit rational), the chain $\delta_0<\dots<\delta_L$ was certified with outward-rounded interval arithmetic (\texttt{check\_fB\_certified.py}).
+\end{remark}
+
+\begin{corollary}\label{cor:dim}
+For every $d\ge2$ there is no finite $L(d)$ bounding the lengths of consecutive concave blocks of exact-line-search Newton trajectories of standard self-concordant functions (with positive definite Hessian and attained minimum) on domains in $\R^d$.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:product} to $f_B$ ($B>B_*$ fixed) and Theorem~\ref{thm:fB}: $F(x)=f_B(x_1,x_2)+\frac12\sum_{i\ge3}x_i^2$ on $D\times\R^{d-2}$.
+\end{proof}
+
+\subsection{A smooth construction on the whole plane}
+
+The second construction realizes \emph{prescribed} strictly increasing decreases with a $C^\infty$ function defined on all of $\R^2$, at the cost of explicitness.
+
+\begin{lemma}\label{lem:1d}
+Let $a_0>0$, $\eps>0$, $R>0$. There is an even $\phi\in C^\infty(\R)$ with $\operatorname{supp}\phi\subseteq[-R,R]$, $\phi(0)=\phi'(0)=0$, $\phi''(0)=a_0$ and $\phi''\ge-\eps$.
+\end{lemma}
+\begin{proof}
+Fix even nonnegative $C^\infty$ functions $\theta,u_2,u_3$ with: $\operatorname{supp}\theta\subseteq[-1,1]$, $\theta(0)=1$; $0\le u_2\le1$, $u_2=1$ on $\pm[R/4,R/2]$, $\operatorname{supp}u_2\subseteq\pm[R/8,5R/8]$; $u_3\not\equiv0$, $\operatorname{supp}u_3\subseteq\pm[3R/4,7R/8]$. Let $0<a\le\min(R/16,\eps R/(32a_0))$ and $u_1(t)=\theta(t/a)$. For a function $u$ set $m_0(u)=\int_0^\infty u$, $m_1(u)=\int_0^\infty tu$, $c(u)=m_1/m_0$, and $c_i=c(u_i)$; then $c_1\le a<R/8\le c_2\le5R/8<3R/4\le c_3$. Put
+\[
+e=a_0\frac{m_0(u_1)(c_3-c_1)}{m_0(u_2)(c_3-c_2)},\qquad c=a_0\frac{m_0(u_1)(c_2-c_1)}{m_0(u_3)(c_3-c_2)},\qquad g=a_0u_1-e\,u_2+c\,u_3 .
+\]
+A direct computation gives $m_0(g)=m_1(g)=0$. Moreover $e\le a_0\cdot a\cdot R/\big((R/4)(R/8)\big)=32a_0a/R\le\eps$, the supports of $u_1,u_2,u_3$ are disjoint, so $g\ge-\eps$, and $g(0)=a_0$. Let $\phi(x)=\int_0^x(x-t)g(t)\,dt$. Then $\phi''=g$, $\phi(0)=\phi'(0)=0$, $\phi$ is even, and for $x\ge7R/8$, $\phi(x)=x\,m_0(g)-m_1(g)=0$.
+\end{proof}
+
+\begin{remark}[on the original lemma]
+The original version of this step (mollifying a step function whose \emph{full-line} moments vanish) only guarantees $\int_0^\infty g=0$; the half-line first moment $\int_0^\infty tg$ is not preserved by mollification, so the resulting $\phi$ equals a small nonzero constant outside a compact set rather than vanishing there. The downstream argument survives (the constants can be made arbitrarily small), but Lemma~\ref{lem:1d} removes the issue.
+\end{remark}
+
+\begin{lemma}\label{lem:dirinterp}
+Let $H_0\succ0$ be a $2\times2$ matrix, $\eps>0$, and $\Delta_1,\dots,\Delta_m\in\R^2\setminus\{0\}$. There is a bounded $\psi\in C^\infty(\R^2)$ with bounded third derivatives, $\psi(0)=0$, $\nabla\psi(0)=0$, $\nabla^2\psi(0)=H_0$, $\nabla^2\psi\succeq-\eps I$, and $\psi\equiv0$ near every $\Delta_j$.
+\end{lemma}
+\begin{proof}
+Write $H_0=\sum_{l=1}^nc_lu_lu_l^\top$ with $c_l>0$, unit $u_l$, and $u_l\cdot\Delta_j\ne0$ for all $l,j$: if $H_0=aI$ take two orthonormal admissible vectors; otherwise, in an eigenbasis $H_0=\mathrm{diag}(a,b)$ with $a>b>0$, take $u_{1,2}=(\cos\vartheta,\pm\sin\vartheta)$, $u_3=(-\sin\vartheta,\cos\vartheta)$, $c_1=\frac{a+b}{2}$, $c_2=\frac{a-b}{2\cos2\vartheta}$, $c_3=\frac{a+b}{2}-\frac{a-b}{2\cos2\vartheta}$, with $\vartheta>0$ small and avoiding finitely many values. Let $R_l=\frac12\min_j|u_l\cdot\Delta_j|$, take $\phi_l$ from Lemma~\ref{lem:1d} with $(a_0,\eps,R)=(c_l,\eps/n,R_l)$, and $\psi(x)=\sum_l\phi_l(u_l\cdot x)$. Then $\nabla^2\psi=\sum_l\phi_l''(u_l\cdot x)u_lu_l^\top\succeq-\frac{\eps}{n}\sum_lu_lu_l^\top\succeq-\eps I$, and each term vanishes near $\Delta_j$.
+\end{proof}
+
+\begin{theorem}\label{thm:smooth}
+For every $L\ge1$ there are a $C^\infty$ standard self-concordant $f:\R^2\to\R$ with $\nabla^2f\succ0$ and a unique minimizer, and $x_0$, such that the exact-line-search Newton trajectory reaches the minimizer after $L+1$ steps and $\delta_k=c\,(k+1)$ for $0\le k\le L$, for some $c>0$.
+\end{theorem}
+\begin{proof}
+It suffices to treat $L\ge2$ (a block of length $2$ contains one of length $1$). Let $M=L+1\ge3$. Let $x_0,\dots,x_{M-1}$ be the vertices of a regular $M$-gon on the unit circle (counterclockwise), $x_M=0$, and $d_k=x_{k+1}-x_k$. For $1\le k<M$ let $n_k$ be the outward unit normal of the edge $[x_{k-1},x_k]$, and let $n_0$ be the normalized sum of the outward normals of the two edges at $x_0$. Then $n_k\cdot(x_j-x_k)\le0$ for $j\ne k$, with equality only if $k\ge1,\ j=k-1$; in particular $a_{k,j}:=-n_k\cdot(x_j-x_k)>0$ for $j>k$, and $n_k\cdot d_k<0$.
+
+\emph{Prescribed jets.} Let $b_{k,j}=|x_j-x_k|^2$ and $S_{k,j}=\sum_{i=k}^{j-1}(i+1)$ for $k<j$. Choose $\Lambda>0$ with $\Lambda a_{k,j}>b_{k,j}$ for $k<j$, then $\mu\in(0,1)$ with $2\mu|d_k|^2<\Lambda(-n_k\cdot d_k)$ for all $k<M$ and $A_0<B_0$, where
+\[
+A_0=\max\Big\{\tfrac{\mu b_{k,j}}{2S_{j,k}}:j<k\Big\}\cup\Big\{\tfrac{\mu|x_j|^2}{2S_{j,M}}:j<M\Big\},\qquad B_0=\min_{k<j}\frac{\Lambda a_{k,j}-\mu b_{k,j}/2}{S_{k,j}}
+\]
+(possible because $B_0\ge\min_{k<j}b_{k,j}/(2S_{k,j})>0$ while $A_0\to0$ as $\mu\to0$). Pick $\eta\in(A_0,B_0)$, set $v_k=\eta S_{k,M}$ ($k<M$), $v_M=0$, $G_k=\Lambda n_k$ ($k<M$), $G_M=0$. Then $v_k-v_{k+1}=\eta(k+1)$ and, for $k<M$, $j\ne k$,
+\begin{equation}\label{eq:active}
+v_j-v_k>G_k\cdot(x_j-x_k)+\tfrac{\mu}{2}|x_j-x_k|^2,\qquad v_j>\tfrac\mu2|x_j|^2\ (j<M).
+\end{equation}
+For $k<M$ let $w_k=-G_k-2\mu d_k$, $\alpha_k=w_k\cdot d_k=\Lambda(-n_k\cdot d_k)-2\mu|d_k|^2>0$, $H_k=2\mu I+w_kw_k^\top/\alpha_k\succ0$, so that $H_kd_k=-G_k$; let $H_M=\mu I$.
+
+\emph{Base function.} Let $\ell_k(x)=v_k-\frac\mu2|x_k|^2+(G_k-\mu x_k)\cdot(x-x_k)$ and $F_0(x)=\frac\mu2|x|^2+\max_k\ell_k(x)$. Since $\ell_k(x_j)-\ell_j(x_j)=G_k\cdot(x_j-x_k)+\frac\mu2|x_j-x_k|^2-(v_j-v_k)$, \eqref{eq:active} shows that $\ell_j$ is the unique active piece at $x_j$, hence on a ball $B(x_j,4r_0)$; there $F_0$ equals the quadratic $Q_j(x)=v_j+G_j\cdot(x-x_j)+\frac\mu2|x-x_j|^2$. Let $\rho_\epsilon$ be a radial $C^\infty$ probability density supported in $B(0,\epsilon)$, $\epsilon<r_0$, and $F_1=F_0*\rho_\epsilon-\frac\mu2\int|y|^2\rho_\epsilon(y)dy$. Then $F_1\in C^\infty$, $\nabla^2F_1\succeq\mu I$, $F_1=Q_j$ on $B(x_j,3r_0)$ (convolution of a quadratic with Hessian $\mu I$ against a radial density adds exactly $\frac\mu2\int|y|^2\rho_\epsilon$), and $D^3F_1=\nabla(\max_k\ell_k)*D^2\rho_\epsilon$ is bounded.
+
+\emph{Hessian retuning.} For $k<M$ let $\psi_k(x)=\tilde\psi_k(x-x_k)$ with $\tilde\psi_k$ from Lemma~\ref{lem:dirinterp} for $H_0=H_k-\mu I$, $\eps=\mu/(2M)$, $\Delta_j=x_j-x_k$ ($j\ne k$). Set $F=F_1+\sum_{k<M}\psi_k$. Then $\nabla^2F\succeq\frac\mu2I$, $D^3F$ is bounded, $F$ is coercive, and $F(x_k)=v_k$, $\nabla F(x_k)=G_k$, $\nabla^2F(x_k)=H_k$ for all $k\le M$.
+
+\emph{Scaling.} Let $|D^3F[h,h,h]|\le C|h|^3$ and $f=\varsigma F$ with $\varsigma\ge C^2/(4(\mu/2)^3)$. Then $|D^3f[h,h,h]|\le\varsigma C|h|^3\le2(D^2f[h,h])^{3/2}$, so $f$ is standard self-concordant on $\R^2$ (closedness is trivial), strongly convex, with unique minimizer $x_M=0$.
+
+\emph{Trajectory.} At $x_k$ ($k<M$) the Newton direction is $-H_k^{-1}G_k=d_k$. With $\varphi_k(t)=f(x_k+td_k)$ we have $\varphi_k'(1)=\varsigma G_{k+1}\cdot d_k=0$ ($n_{k+1}\perp d_k$ for $k+1<M$, and $G_M=0$), and $\varphi_k$ is strictly convex, so $t_k=1$ and $x_{k+1}=x_k+d_k$. Hence $\delta_k=\varsigma(v_k-v_{k+1})=\varsigma\eta(k+1)$ for $k<M$.
+\end{proof}
+
+Lemma~\ref{lem:product} again lifts Theorem~\ref{thm:smooth} to $\R^d$, giving a second proof of Corollary~\ref{cor:dim} with $C^\infty$ functions defined on all of $\R^d$.
+
+\section{Damped Newton}\label{sec:damped}
+
+Throughout this section the update is the standard damped step
+\begin{equation}\label{eq:damped}
+x_{k+1}=x_k+\frac{1}{1+\lambda(x_k)}\,d(x_k),
+\qquad
+\delta_k=f(x_k)-f(x_{k+1}),
+\end{equation}
+with no line search. Exact-line-search results from the preceding sections are \emph{not} premises here: the step length, the decreases, and the relevant scalar comparisons all change. We keep the standing hypotheses that $f$ is standard self-concordant (including closedness), $\nabla^2f\succ0$, and $f$ attains its minimum, except in Subsection~\ref{subsec:literal}, where closedness is deliberately dropped.
+
+\subsection{Global non-convexity, including dimension one}
+
+\begin{theorem}[damped global non-convexity]\label{thm:damped-global}
+For every integer $d\ge1$ there exist a standard self-concordant $f$ on an open convex domain in $\R^d$ (with $\nabla^2f\succ0$ and an attained minimum) and a starting point whose damped Newton trajectory is globally feasible and satisfies $\delta_0<\delta_1$.
+\end{theorem}
+
+\begin{example}[explicit one-dimensional certificate]\label{ex:damped-1d}
+Let $f(x)=-\log x-\log(1-x)+4x$ on $(0,1)$ and $x_0=4/5$. Then $f$ is standard self-concordant (the identity $(a^2+c^2)^3-(c^3-a^3)^2=a^2c^2(3a^2+2ac+3c^2)$ with $a=1/x$, $c=1/(1-x)$ gives $|f'''|\le2(f'')^{3/2}$), $\nabla^2f=f''>0$, and the unique minimizer is $x_*=(3-\sqrt5)/4$. Exact rational outward interval arithmetic (Appendix~\ref{app:verify}, \texttt{verify/damped/check\_F016.py}) yields
+\[
+\begin{aligned}
+x_1&=\frac{11747-961\sqrt{17}}{11390}\in[0.683467558716543302161687895382,\,0.683467558716543302161687895383],\\
+\lambda_0&=\frac{31}{5\sqrt{17}}\in[1.503720875225264435817220065119,\,1.503720875225264435817220065120],\\
+\delta_0&\in[0.767805598920098847490509060899,\,0.767805598920098847490509060900],\\
+\delta_1&\in[0.857562897248240904775418946718,\,0.857562897248240904775418946719],
+\end{aligned}
+\]
+with $\delta_1-\delta_0\ge0.089757298328142057284909885818>0$. Thus $\delta_0<\delta_1$ already in dimension one. (By contrast, for exact line search the one-dimensional Newton step lands at the minimizer; Remark~\ref{rem:1d}.)
+\end{example}
+
+\begin{proof}[Proof of Theorem~\ref{thm:damped-global}]
+For $d=1$, Example~\ref{ex:damped-1d} suffices. Alternatively, let $f_2(x)=-\log x-\log(1-x)+2x$ on $(0,1)$. The same self-concordance argument as above applies, the unique critical point $1-1/\sqrt2$ is the attained minimizer, and a finite-horizon expansion of the residual $e=1-x$ near the right endpoint shows: for every integer $L\ge1$ there is $\varepsilon>0$ such that the damped trajectory from $x_0=1-\varepsilon$ stays in $(0,1)$ and satisfies $\delta_0<\delta_1<\dots<\delta_L$ (the leading term of the decrease is $\log(3/2)+(2/3)e+O(e^2)$; see also the explicit bound $\varepsilon\le2^{-(L+7)}$ checked numerically in \texttt{check\_F004\_numeric.py}). For $d\ge2$, form
+\[
+F(u,v)=f_2(u)+\tfrac12|v|^2
+\quad\text{on }(0,1)\times\R^{d-1}.
+\]
+Lemma~\ref{lem:product} (whose proof is step-rule independent: at $(u,0)$ the Newton direction is $(d_{f_2}(u),0)$ and the decrement equals $\lambda_{f_2}(u)$) lifts any damped trajectory of $f_2$ from $x_0$ to the trajectory $(x_k,0)$ of $F$ with identical decreases. Taking $L=1$ gives $\delta_0<\delta_1$ in every dimension.
+\end{proof}
+
+\begin{remark}[wording of Question~1]
+The question ``is $(\delta_k)$ always nonincreasing?'' therefore has a negative answer in every $d\ge1$. Equivalently, the existence question ``does there exist an example with $\delta_0<\delta_1$?'' has an affirmative answer already for $d=1$. The two phrasings describe the same mathematics.
+\end{remark}
+
+\subsection{Arbitrarily long blocks in fixed dimension}
+
+\begin{theorem}[damped unbounded blocks]\label{thm:damped-blocks}
+For every integer $d\ge2$ and every integer $L\ge2$ there exist a standard self-concordant $f$ on a domain in $\R^d$ (with $\nabla^2f\succ0$ and an attained minimum) and a starting point whose damped Newton trajectory is globally feasible and satisfies
+\[
+\delta_0<\delta_1<\dots<\delta_L.
+\]
+In particular there is no finite upper bound $L(d)$, depending only on $d$, on the length of consecutive concave blocks for damped Newton in dimension $d$.
+\end{theorem}
+
+\begin{proof}
+Apply the finite-horizon construction for $f_2$ recalled in the proof of Theorem~\ref{thm:damped-global} with the given $L$, then lift by Lemma~\ref{lem:product} to dimension $d$. The scalar trajectory remains in $(0,1)$ (the local norm step is strictly shorter than the distance to $\{0,1\}$), so the lifted trajectory remains in $(0,1)\times\R^{d-1}$.
+\end{proof}
+
+\subsection{Tail convexity on an existing trajectory}
+
+Write $\omega(t)=t-\log(1+t)$ for $t\ge0$ and $\omega_*(s)=-s-\log(1-s)$ for $0\le s<1$.
+
+\begin{lemma}[scalar comparison at $1/3$]\label{lem:damped-scalar}
+Let $0\le\lambda\le1/3$ and $0\le\lambda_+<1$, and suppose real numbers $r,\delta,r_+,\delta_+$ satisfy
+\[
+0\le r\le\omega_*(\lambda),\qquad
+\delta\ge\frac{\lambda^2}{2(1+\lambda)},\qquad
+r_+=r-\delta\ge0,\qquad
+\omega(\lambda_+)\le r_+,\qquad
+0\le\delta_+\le r_+.
+\]
+Then $r_+\le r/2$, $\lambda_+<1/3$, and $\delta_+\le\delta$. The case $\lambda=0$ forces $r=\delta=r_+=\delta_+=\lambda_+=0$.
+\end{lemma}
+
+\begin{proof}
+The series $\omega_*(s)=\sum_{n\ge2}s^n/n$ yields $\omega_*(s)\le s^2\big/(2(1-s))$ for $0\le s<1$. Combined with the lower bound on $\delta$ and $r\le\omega_*(\lambda)$,
+\[
+\delta\ge\frac{\lambda^2}{2(1+\lambda)}\ge\frac{1-\lambda}{1+\lambda}\,r.
+\]
+For $\lambda\le1/3$ one has $(1-\lambda)/(1+\lambda)\ge1/2$, so $\delta\ge r/2$ and $r_+\le r/2$. Also $\omega_*(1/3)/2<\omega(1/3)$ because $\omega(1/3)-\omega_*(1/3)/2=(1-\log(8/3))/2$ and $e>65/24>8/3$. Hence $\omega(\lambda_+)\le r_+\le\omega_*(1/3)/2<\omega(1/3)$; since $\omega$ is strictly increasing on $[0,\infty)$, $\lambda_+<1/3$. Finally $\delta_+\le r_+\le r/2\le\delta$.
+\end{proof}
+
+\begin{theorem}[damped tail convexity for an existing trajectory]\label{thm:damped-tail}
+Let $f$ be standard self-concordant on an open convex $D\subseteq\R^d$ with $\nabla^2f\succ0$ and an attained minimum, and let $(x_k)_{k\ge0}$ be a sequence in $D$ obeying \eqref{eq:damped}. If $\lambda(x_N)\le1/3$, then $\delta_{k+1}\le\delta_k$ for every $k\ge N$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The argument is the standard residual comparison for self-concordant functions, adapted to the damped step; we record the inequalities that feed Lemma~\ref{lem:damped-scalar}. Along the Newton direction, the Hessian comparison from self-concordance and Taylor with integral remainder give, for $0\le t\le1/(1+\lambda)$ with $\lambda=\lambda(x)$,
+\[
+f\big(x+td\big)\le f(x)-t\lambda^2+\omega_*(t\lambda),
+\]
+hence at the damped step
+\[
+\delta\ge\frac{\lambda^2}{2(1+\lambda)},\qquad
+\omega(\lambda)\le r(x).
+\]
+If $\lambda<1$, the same comparison toward a minimizer yields the matching upper bound $r(x)\le\omega_*(\lambda)$. Thus for $0<\lambda_k\le1/3$ the residuals and decreases at $x_k$ and $x_{k+1}$ satisfy the hypotheses of Lemma~\ref{lem:damped-scalar} (after checking $\lambda_{k+1}<1$ from $r(x_{k+1})\le r(x_k)/2\le1/24<\omega(1)$), and one obtains $\lambda_{k+1}<1/3$ together with $\delta_{k+1}\le\delta_k$. Induction gives the claim for all $k\ge N$. If $\lambda_N=0$ then $x_N$ is the minimizer and all later decreases vanish.
+\end{proof}
+
+\begin{corollary}[closed domains]\label{cor:damped-closed}
+Under the standing closedness hypothesis of this paper, the open unit Dikin ellipsoid $\{y:\|y-x\|_x<1\}$ is contained in the domain for every $x$, the damped successor always exists in the domain, every damped trajectory is globally feasible, and Theorem~\ref{thm:damped-tail} applies from every start: $\lambda_N\le1/3$ forces $\delta_{k+1}\le\delta_k$ for all $k\ge N$. Moreover $\sum_k\delta_k\le r(x_0)$ and $\delta_k\ge\omega(\lambda_k)$ imply $\lambda_k\to0$, so every damped trajectory is eventually convex.
+\end{corollary}
+
+\begin{proof}
+Closedness (properness at the boundary) plus self-concordance imply unit Dikin containment by the standard line-wise argument: if $|h'(t)|\le1$ for $h(t)=\|v\|_{x+tv}^{-1}$ and a finite boundary point were closer than $1/\|v\|_x$, then $f$ would remain bounded along the ray, a contradiction. The damped step has local length $\lambda/(1+\lambda)<1$, so it stays in the domain. The rest is Theorem~\ref{thm:damped-tail} together with the decrease lower bound of Lemma~\ref{lem:std}(b), which continues to hold for the damped step under closedness.
+\end{proof}
+
+\subsection{Literal open domains without closedness}\label{subsec:literal}
+
+The background claim that the unit Dikin ellipsoid always lies in an arbitrary open convex domain is false for restrictions of self-concordant functions. The following family shows that no positive universal threshold can guarantee feasibility of the damped successor under the literal hypotheses ``open convex domain, standard self-concordance, positive definite Hessian, attained minimum,'' without closedness.
+
+\begin{theorem}[feasibility obstruction]\label{thm:damped-obstruction}
+For every $a\in(0,1/2]$, let
+\[
+D_a=\bigl\{(u,v):|u|<1,\ |v|<1,\ |v-u|<a^3/1000\bigr\},
+\qquad
+x_a=(a,a),
+\]
+and let $f_a$ be the restriction to $D_a$ of $F(u,v)=u^2/2+v^2/2+v^4/4$. Then $D_a$ is open and convex, $f_a$ is standard self-concordant with $\nabla^2f_a\succ0$, and $f_a$ attains its unique minimum at $(0,0)\in D_a$. The Newton decrement at $x_a$ satisfies
+\[
+\lambda(a)=a\sqrt{\frac{2+5a^2+a^4}{1+3a^2}}\to0
+\quad(a\downarrow0),
+\]
+but the damped successor leaves $D_a$:
+\[
+v_a^+-u_a^+=\frac{2a^3}{(1+3a^2)\bigl(1+\lambda(a)\bigr)}
+>\frac{4a^3}{7}
+>\frac{a^3}{1000}.
+\]
+Consequently there is no $\lambda_*>0$ such that $\lambda(z)\le\lambda_*$ alone forces the damped successor of $z$ to lie in the domain, under these literal hypotheses. This obstructs unconditional trajectory existence; it is not a counterexample in which later decreases are defined and increase.
+\end{theorem}
+
+\begin{proof}
+Self-concordance of $F$ follows from $D^3F[w,w,w]=6v\,w_v^3$ and $(1+3v^2)^3-9v^2=1+27v^4+27v^6\ge0$. The formulae for $\lambda(a)$ and for the gap $v_a^+-u_a^+$ are direct algebra; for $a\le1/2$ one has $\lambda(a)<1$ and $(1+3a^2)(1+\lambda(a))<7/2$, which yields the displayed lower bound on the gap. Symbolic verification of the identities and a high-precision check of the bound appear in \texttt{verify/damped/check\_F018.py}.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:damped-tail} is unaffected: its quantifiers run only over trajectories that already exist in $D$. Corollary~\ref{cor:damped-closed} restores a clean affirmative answer to the tail question once closedness is restored. We do \emph{not} claim an unconditional positive answer to the tail question under the literal open-domain hypotheses alone.
+\end{remark}
+
+
+\section{Open questions}\label{sec:open}
+
+\begin{question}[sharpness of $B_*$]
+Is $B_*=\frac{15}{4}(\sqrt3-1)$ sharp for the family $f_B$? That is, for $B\le B_*$, is there a uniform bound on block lengths for $f_B$, over all initial points? In an exploratory search (3000 random starts per value, half of them with $y_0\in[10^{-12},10^{-1}]$; \texttt{probe\_B\_threshold.py}) we found \emph{no} block of length $\ge2$ for $B\in\{-2,0,1,2,2.5,2.7,2.745\}$, while for $B\in\{2.8,3,5,24\}$ blocks of lengths $8$--$13$ appeared, limited only by the sampling range of $y_0$. This is evidence, not a proof. Note that $A=r(B-B_*)$ changes sign exactly at $B_*$, so near the two-cycle the decreases decrease for $B<B_*$.
+\end{question}
+
+\begin{question}[optimal tail threshold]
+What is the largest $\lambda_*$ such that $\lambda_N\le\lambda_*$ forces convexity from $N$ on? Theorem~\ref{thm:tail} gives $1/4$ and its method gives about $0.298$; the examples above have blocks only with $\lambda\gtrsim0.56$ (Proposition~\ref{prop:2d}) or $\lambda\approx1.13$ (Theorem~\ref{thm:fB}).
+\end{question}
+
+\begin{question}[quantitative blocks]
+By Corollary~\ref{cor:eventual} every step inside a block decreases $f$ by more than $\omega(1/4)$, so $L\le r(z_0)/\omega(1/4)$. In Theorem~\ref{thm:fB} each block step decreases $f$ by about $\log r$. What is the optimal constant $c$ in a bound $L\le c\,r(z_0)+O(1)$?
+\end{question}
+
+\begin{question}[backtracking line search]
+Do analogues of Theorems~\ref{thm:tail} and~\ref{thm:fB} hold for Newton with backtracking line search? (The damped step $t_k=1/(1+\lambda_k)$ is treated in Section~\ref{sec:damped}: global non-convexity holds already in dimension one, blocks are unbounded in every fixed $d\ge2$, and the existing-trajectory threshold is $1/3$, with a feasibility obstruction if closedness is dropped.)
+\end{question}
+
+\begin{question}[optimal damped threshold]
+What is the largest $\lambda_*$ such that $\lambda_N\le\lambda_*$ forces damped-Newton tail convexity on every existing trajectory? Theorem~\ref{thm:damped-tail} gives $1/3$; the method of Lemma~\ref{lem:damped-scalar} is not claimed to be sharp.
+\end{question}
+
+\appendix
+\section{Verification scripts and audit notes}\label{app:verify}
+
+All scripts are in \texttt{verify/} (Python 3, \texttt{mpmath}, \texttt{sympy}).
+\begin{itemize}
+\item \texttt{check\_F010.py}: exact expansion of $p$ and of $p(\frac14-x)$; interval-certified $2R<\omega$ on $[10^{-3},\frac14]$ (2491 subintervals); Proposition~\ref{prop:2d}; a stress test of Theorem~\ref{thm:tail} on 800 trajectories (no violation).
+\item \texttt{check\_F002.py}: interval-certified recomputation of Example~\ref{ex:3d}.
+\item \texttt{check\_fB\_symbolic.py}, \texttt{check\_fB\_remaining.py}: exact verification of the Newton direction formula, the two-cycle, $\Psi_t$, $X_x$, $Y_x$, $Y_y$, both graph identities, and $A=r(B-B_*)$ at both cycle points (polynomial remainder modulo $m(v)=3v^4+6v^2-1$).
+\item \texttt{check\_fB.py}, \texttt{check\_fB\_certified.py}: high-precision and interval-certified blocks for $f_B$.
+\item \texttt{check\_F003\_gap.py}: demonstrates the defect of the original mollified version of Lemma~\ref{lem:1d}.
+\item \texttt{probe\_B\_threshold.py}: exploratory search below and above $B_*$.
+\item \texttt{verify/damped/check\_F016.py}: exact rational interval certificate for Example~\ref{ex:damped-1d} ($\delta_0<\delta_1$).
+\item \texttt{verify/damped/check\_F018.py}: symbolic identities and high-precision gap check for Theorem~\ref{thm:damped-obstruction}.
+\item \texttt{verify/damped/check\_F002.py}: scalar inequalities of Lemma~\ref{lem:damped-scalar}, including $\lambda=0$ and the comparison at $1/3$.
+\item \texttt{verify/damped/check\_F004\_numeric.py}: high-precision increasing-decrease chains for $f_2$ near the right endpoint.
+\item \texttt{verify/damped/check\_F020\_scalar.py}: stress test that once $\lambda\le1/3$, damped decreases stay nonincreasing on $f_2$ and on the function of Example~\ref{ex:damped-1d}.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{BSZ} G.~Barzilai, O.~Shamir, M.~Zamani, \emph{Are convex optimization curves convex?}, arXiv:2503.10138v3 [math.OC], 2025.
+\bibitem{Nes18} Yu.~Nesterov, \emph{Lectures on Convex Optimization}, 2nd ed., Springer Optimization and Its Applications, vol.~137, Springer, 2018.
+\bibitem{NN94} Yu.~Nesterov, A.~Nemirovskii, \emph{Interior-Point Polynomial Algorithms in Convex Programming}, SIAM Studies in Applied Mathematics, vol.~13, SIAM, Philadelphia, 1994.
+\bibitem{Roc70} R.~T.~Rockafellar, \emph{Convex Analysis}, Princeton University Press, 1970.
+\end{thebibliography}
+\end{document}

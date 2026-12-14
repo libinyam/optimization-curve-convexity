@@ -1,0 +1,24 @@
+display_id	fact_id	status	title
+F001	20ce6688e9bf74bb	verified	Quadratic extension preserves standard self-concordance and damped Newton data
+F002	823f1767ca4d6ef8	verified	Scalar residual halving and strict threshold invariance at 1/3
+F003	a0865bf8a7777401	verified	Simplex barrier family is standard self-concordant, strictly convex, and attains its minimum
+F004	f4aea2cc088407c4	verified	Arbitrary finite increasing-decrease chains for the tilted logarithmic barrier f_2
+F005	fd43ecbf7980408e	verified	Damped concave blocks exist in every dimension
+F006	5311a2718cc0a040	verified	Self-concordant damped-step and residual estimates with explicit segment hypothesis
+F007	36539de326b07557	verified	Explicit finite-horizon epsilon bound for damped f_2 concave blocks
+F009	620340ce9664fcaf	verified	Certified length-3 increasing-decrease chain for the 2D simplex barrier under damped Newton
+F010	ca25f0e22f3bde00	verified	Explicit quadratic lift of f_2 blocks answers Questions 1 and 3 in every dimension
+F011	98b683a05e3f77a3	verified	All-lambda damped decrease and lower residual bound
+F012	35632062af9b034b	verified	One-step residual halving and decrease monotonicity under two-successor feasibility
+F015	2d50347df1cc1ce4	verified	Global damped Newton feasibility fails on a restricted self-concordant domain
+F016	39f873b7892cbdec	verified	Explicit one-dimensional damped Newton counterexample to decrease convexity
+F017	fb1044aa03ac0a21	verified	Damped feasibility can fail even below Newton decrement 1/3
+F018	d06a3a85d58463aa	verified	Damped Newton feasibility fails at arbitrarily small positive decrements
+F020	6ef60ca47295205f	verified	Damped Newton tail convexity with threshold 1/3 for an existing trajectory
+F021	6ba16344eb4e467f	verified	Boundary blow-up gives unit Dikin containment and global damped feasibility (repaired dependency)
+F022	b5817ed014ef5aed	verified	Boundary blow-up gives unit Dikin containment, global feasibility, and conditional tail convexity
+F023	261c6154eeb373c3	verified	Globally feasible hyperbolic self-concordant family with exact damped dynamics and decrease ratios
+F008	ee548175a2fafcee	revoked	Damped Newton tail convexity with universal threshold 1/3
+F013	30da5e7497482b40	revoked	Damped Newton tail convexity with universal threshold 1/3 (corrected proof)
+F014	8b1860c94083f962	revoked	Dikin ellipsoid feasibility of the standard damped Newton step
+F019	614a809ca43106fe	revoked	Boundary blow-up gives unit Dikin containment and global damped feasibility

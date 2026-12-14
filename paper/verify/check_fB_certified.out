@@ -1,0 +1,6 @@
+B=24 block length L=5: certified delta_0<...<delta_L : True;  min certified gap=8.021e-6, max enclosure width=6.01e-100
+B=24 block length L=10: certified delta_0<...<delta_L : True;  min certified gap=1.108e-8, max enclosure width=5.63e-90
+B=24 block length L=20: certified delta_0<...<delta_L : True;  min certified gap=2.113e-14, max enclosure width=5.63e-70
+B=3 block length L=5: certified delta_0<...<delta_L : True;  min certified gap=9.615e-8, max enclosure width=6.0e-100
+B=3 block length L=10: certified delta_0<...<delta_L : True;  min certified gap=1.328e-10, max enclosure width=5.62e-90
+B=3 block length L=20: certified delta_0<...<delta_L : True;  min certified gap=2.534e-16, max enclosure width=5.62e-70

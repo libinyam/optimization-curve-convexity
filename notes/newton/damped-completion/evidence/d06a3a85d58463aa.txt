@@ -1,0 +1,84 @@
+Fix \(0<a\le1/2\). The set \(D_a\) is the intersection of the open slabs \(|u|<1\), \(|v|<1\), and \(|v-u|<a^3/1000\), so it is open and convex. It contains \((0,0)\), and it contains \(x_a=(a,a)\) because \(a<1\) and \(v-u=0\) at \(x_a\).
+
+The polynomial \(F\) is \(C^\infty\) on \(\mathbb R^2\), with
+\[
+\nabla F(u,v)=(u,v+v^3),\qquad
+D^2F(u,v)=\operatorname{diag}(1,1+3v^2),
+\]
+and, for \(w=(w_u,w_v)\),
+\[
+D^2F(u,v)[w,w]=w_u^2+(1+3v^2)w_v^2,
+\qquad
+D^3F(u,v)[w,w,w]=6v\,w_v^3.
+\]
+The identity
+\[
+(1+3v^2)^3-9v^2=1+27v^4+27v^6\ge0
+\]
+implies \(3|v|\le(1+3v^2)^{3/2}\). Therefore
+\[
+|D^3F(u,v)[w,w,w]|
+=6|v|\,|w_v|^3
+\le2(1+3v^2)^{3/2}|w_v|^3
+\le2\bigl(w_u^2+(1+3v^2)w_v^2\bigr)^{3/2}
+=2\bigl(D^2F(u,v)[w,w]\bigr)^{3/2}.
+\]
+Thus \(F\), and hence its restriction \(f_a\), is standard self-concordant. Its Hessian is positive definite because both diagonal entries are at least \(1\). Moreover \(F(u,v)\ge0\), with equality only when \(u=v=0\); since \((0,0)\in D_a\), the restriction attains its unique minimum there.
+
+At \(x_a=(a,a)\),
+\[
+\nabla f_a(x_a)=(a,a+a^3)=a(1,1+a^2),
+\qquad
+D^2f_a(x_a)=\operatorname{diag}(1,1+3a^2).
+\]
+It follows that
+\[
+d_{f_a}(x_a)
+=-D^2f_a(x_a)^{-1}\nabla f_a(x_a)
+=\left(-a,-\frac{a(1+a^2)}{1+3a^2}\right).
+\]
+Using \(\lambda(a)^2=\nabla f_a(x_a)^T D^2f_a(x_a)^{-1}\nabla f_a(x_a)\), we obtain
+\[
+\lambda(a)^2
+=a^2+\frac{a^2(1+a^2)^2}{1+3a^2}
+=\frac{a^2\bigl((1+3a^2)+(1+2a^2+a^4)\bigr)}{1+3a^2}
+=\frac{a^2(2+5a^2+a^4)}{1+3a^2}.
+\]
+Since \(a>0\), this gives the stated positive square-root formula. The right-hand side is continuous at \(a=0\) and equals \(0\) there, so \(\lambda(a)\to0\) as \(a\downarrow0\).
+
+Put \(t=1/(1+\lambda(a))\). Direct substitution into \(x_a^+=x_a+t\,d_{f_a}(x_a)\) gives
+\[
+u_a^+=a(1-t)=\frac{a\lambda(a)}{1+\lambda(a)}
+\]
+and
+\[
+v_a^+=a-\frac{a(1+a^2)t}{1+3a^2}
+=\frac{a\left(\lambda(a)+\frac{2a^2}{1+3a^2}\right)}{1+\lambda(a)}.
+\]
+Subtracting yields the exact gap
+\[
+v_a^+-u_a^+
+=\frac{2a^3}{(1+3a^2)(1+\lambda(a))}.
+\]
+
+It remains to bound this gap. Because \(0<a\le1/2\), we have \(a^2\le1/4\), \(a^4\le1/16\), and \(1+3a^2\ge1\). Hence
+\[
+\lambda(a)^2
+\le a^2(2+5a^2+a^4)
+\le\frac14\left(2+\frac54+\frac1{16}\right)
+=\frac{53}{64}<1.
+\]
+Thus \(\lambda(a)<1\). Also \(1+3a^2\le7/4\), so
+\[
+(1+3a^2)(1+\lambda(a))<\frac74\cdot2=\frac72.
+\]
+Consequently,
+\[
+v_a^+-u_a^+
+>\frac{2a^3}{7/2}
+=\frac{4a^3}{7}
+>\frac{a^3}{1000}.
+\]
+This violates the defining strip inequality \(|v-u|<a^3/1000\) of \(D_a\), proving \(x_a^+\notin D_a\).
+
+Finally, suppose a positive universal threshold \(\lambda_*\) guaranteed successor feasibility whenever \(\lambda(z)\le\lambda_*\). Since \(\lambda(a)\to0\), choose \(a\in(0,1/2]\) with \(\lambda(a)<\lambda_*\). The triple \((D_a,f_a,x_a)\) satisfies every literal hypothesis of the problem, but its damped successor is outside \(D_a\), a contradiction. The proof uses no assumption that a full damped trajectory exists; therefore it does not conflict with a theorem whose quantifiers are restricted to trajectories that do exist.
