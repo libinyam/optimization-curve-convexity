@@ -1,0 +1,24 @@
+First, for 0<=lambda<1 the convergent series
+omega_star(lambda)=-lambda-log(1-lambda)=sum_{n=2}^infinity lambda^n/n
+gives
+omega_star(lambda)<=lambda^2/2 * sum_{j=0}^infinity lambda^j = lambda^2/[2(1-lambda)].
+Consequently,
+delta>=lambda^2/[2(1+lambda)] >= (1-lambda)r/(1+lambda),
+where the second inequality follows from r<=lambda^2/[2(1-lambda)]. Hence
+r_plus=r-delta<=r-(1-lambda)r/(1+lambda)=2lambda r/(1+lambda).
+The elementary inequality 2lambda/(1+lambda)<=1/2 is equivalent to 4lambda<=1+lambda, hence to lambda<=1/3. This proves (i) and r_plus<=r/2, so (iii) holds.
+
+Next, omega_star is increasing on [0,1), and therefore
+r_plus<=r/2<=omega_star(lambda)/2<=omega_star(1/3)/2.
+To prove the strict scalar comparison, compute
+omega(1/3)-omega_star(1/3)/2
+= (1-log(8/3))/2.
+The exponential series gives
+e=sum_{n=0}^infinity 1/n! > 1+1+1/2+1/6+1/24 = 65/24 > 8/3,
+so log(8/3)<1. Thus omega_star(1/3)/2<omega(1/3), proving (ii).
+
+Combining the preceding bounds yields
+omega(lambda_plus)<=r_plus<omega(1/3).
+The function omega is strictly increasing on [0,1), since omega'(s)=s/(1+s)>0 for s>0. Hence lambda_plus<1/3, proving (iv).
+
+Finally, lambda<=1/3 gives (1-lambda)/(1+lambda)>=1/2. The lower bound on delta already proved therefore yields delta>=r/2. Since r_plus<=r/2 and delta_plus<=r_plus, we obtain delta_plus<=delta, proving (v).

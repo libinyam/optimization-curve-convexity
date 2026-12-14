@@ -1,0 +1,177 @@
+{
+  "format": "hyprover-completion-v1",
+  "project_dir": "/workspace/Hyra-results/AI4Science/hyprover/runtime/projects/damped-newton-curve",
+  "problem_id": "damped-newton-curve",
+  "problem": "# Problem\n\n## Exact statement\n\nLet $D\\subseteq\\mathbb{R}^d$ be an open convex set and let $f\\in C^3(D)$ be a **standard self-concordant function** on $D$, that is,\n$$\n\\bigl|D^3 f(x)[w,w,w]\\bigr|\\le 2\\bigl(D^2 f(x)[w,w]\\bigr)^{3/2}\\qquad\\text{for all }x\\in D,\\ w\\in\\mathbb{R}^d.\n$$\nAssume moreover that $\\nabla^2 f(x)\\succ 0$ for every $x\\in D$ (positive definite Hessian everywhere) and that $f$ attains its minimum on $D$ (so $f^\\ast=\\min_D f$ is finite and some $z^\\ast\\in D$ has $\\nabla f(z^\\ast)=0$).\n\nFor $z\\in D$ define the **Newton step** and the **Newton decrement**\n$$\nd(z)=-\\nabla^2 f(z)^{-1}\\nabla f(z),\\qquad\n\\lambda(z)=\\sqrt{\\nabla f(z)^{\\top}\\nabla^2 f(z)^{-1}\\nabla f(z)}=\\sqrt{D^2 f(z)[d(z),d(z)]}.\n$$\n**Standard damped Newton's method** from $z_0\\in D$ is\n$$\nd_k=d(z_k),\\qquad \\lambda_k=\\lambda(z_k),\\qquad\nz_{k+1}=z_k+\\frac{1}{1+\\lambda_k}\\,d_k .\n$$\n(No line search. The step length is the explicit number $1/(1+\\lambda_k)$.)\n\nWrite the **decrease**\n$$\n\\delta_k=f(z_k)-f(z_{k+1}),\\qquad k\\ge 0 .\n$$\n\n### Well-posedness (standard facts; re-prove briefly if used)\n\n- The iterate stays in $D$ automatically: the step has length $\\|z_{k+1}-z_k\\|_{z_k}=\\frac{\\lambda_k}{1+\\lambda_k}<1$ in the local norm $\\|v\\|_{z}=\\sqrt{D^2 f(z)[v,v]}$, so $z_{k+1}$ lies in the open Dikin ellipsoid $\\{y:\\|y-z_k\\|_{z_k}<1\\}\\subseteq D$.\n- $\\delta_k\\ge\\omega(\\lambda_k)=\\lambda_k-\\log(1+\\lambda_k)>0$ whenever $\\lambda_k>0$. If $\\lambda_k=0$ then $z_k$ is the minimizer, $z_{k+1}=z_k$, and $\\delta_j=0$ for all $j\\ge k$.\n- Thus $f(z_k)$ is strictly decreasing until the minimizer is reached (which, in general, is not reached in finitely many steps).\n\n## Definitions and notation\n\nA **consecutive concave block** (连续凹块) at index $n$ of length $L\\ge 1$ is a chain of $L$ consecutive strict increases of the decreases:\n$$\n\\delta_n<\\delta_{n+1}<\\cdots<\\delta_{n+L}.\n$$\nIts **length** is the number $L$ of consecutive strict increases. A single strict increase $\\delta_n<\\delta_{n+1}$ is a block of length $1$; the condition $\\delta_n<\\delta_{n+1}<\\delta_{n+2}$ has length $2$.\n\n## Questions (resolve rigorously; do not assume either side)\n\n**Question 1 (global convexity of the decrease sequence).** Is the sequence $\\delta_k$ always non-increasing? Equivalently: does there exist a standard self-concordant $f$ as above (open convex $D\\subseteq\\mathbb{R}^d$ for some $d$, positive definite Hessian everywhere, attained minimum) and a starting point $z_0\\in D$ such that\n$$\n\\delta_0<\\delta_1\\ ?\n$$\n(Any index $n$ with $\\delta_n<\\delta_{n+1}$ is equivalent after restarting at $z_n$.) Give a proof or an explicit, rigorously verified example. Also say which dimensions $d$ admit such an example (in particular decide $d=1$ if it is easy).\n\n**Question 2 (tail convexity).** Does there exist a universal constant $\\lambda_\\ast>0$ (independent of $f$, $d$, $z_0$) such that, for every $f$, $d$ and $z_0$ as above and every index $N$,\n$$\n\\lambda_N\\le\\lambda_\\ast\\ \\Longrightarrow\\ \\delta_{k+1}\\le\\delta_k\\quad\\text{for all }k\\ge N\\ ?\n$$\nIf yes, **prove it and give an explicit value of $\\lambda_\\ast>0$** (the optimal constant is not required; any explicit proved constant suffices). If no, give a rigorous counterexample family showing that no positive constant works.\n\n**Question 3 (consecutive concave blocks in fixed dimension).** Fix an integer $d\\ge 2$ (**prioritize $d=2$**). For every integer $L\\ge 2$, does there exist a standard self-concordant $f$ on an open convex $D\\subseteq\\mathbb{R}^d$ (positive definite Hessian everywhere, attained minimum), a starting point $z_0\\in D$ and an index $n$ with\n$$\n\\delta_n<\\delta_{n+1}<\\cdots<\\delta_{n+L}\\ ?\n$$\nOr is there a finite upper bound $L(d)$, depending only on $d$, on the length of every consecutive concave block over all such $f$, $z_0$, $n$ in dimension $d$? Decide $d=2$ first; then say what happens for general fixed $d\\ge 2$ and whether the answer depends on $d$. (Embedding a $2$-dimensional example into higher dimension by adding unused coordinates is allowed only if the resulting function is shown to be standard self-concordant with positive definite Hessian, attained minimum and the same damped trajectory; do not assume it.)\n\n## Targets and stopping conditions\n\n- Decide Questions 1, 2, 3 with complete rigorous proofs (or rigorously checked explicit constructions). Priority order: Question 1 (quick warm-up, decides whether a concave step can happen at all), then Question 3 for $d=2$ and Question 2 in parallel.\n- Question 2 and Question 3 interact: if Question 3 has a positive answer for every $L$, a positive Question 2 (tail convexity with some $\\lambda_\\ast$) means such long blocks must occur only while $\\lambda_k>\\lambda_\\ast$; if Question 2 is false, record how $\\lambda_N$ can be small while a concave step still occurs.\n- Stop when the three questions are decided and verified, or when an irreducible obstruction for a question is documented with evidence. A single trajectory is not required to have infinitely many increasing steps; do not assume the tail question from the exact-line-search theory.\n\n## Background and references\n\n**Exact-line-search Newton results in `background/` are context only and are NOT premises for the damped method.** The damped step $1/(1+\\lambda_k)$ differs from the exact line-search step, so the iterates, the decreases $\\delta_k$ and all inequalities change. In particular the exact-line-search tail theorem and the exact-line-search arbitrary-length constructions cannot be quoted for damped Newton; at best they suggest which mechanisms to try, and anything used here must be re-proved for the damped step.\n\nCopies are in `background/` (see `background/README.md`; originals in `runtime/projects/newton-tail` and `runtime/projects/newton-concave-dimension`, which must not be modified):\n\n- newton-tail F010 (with dependencies `newton-tail_dep_*.md`): for exact line search, tail threshold $\\lambda_N\\le 1/4$ gives $\\delta_{k+1}\\le\\delta_k$ for $k\\ge N$.\n- newton-concave-dimension F019 (via F003, F013, F015, F017): for exact line search, in every fixed dimension $d\\ge 2$ every length $L\\ge 2$ occurs.\n- newton-concave-dimension F021 and F025: a single 2D simplex-barrier function $f(x,y)=-By-\\log x-\\log y-\\log(1-x-y)$ whose exact-line-search trajectories have arbitrarily long blocks.\n\nStandard external facts about self-concordant functions (Nesterov–Nemirovskii; Nesterov, *Introductory Lectures on Convex Optimization*, Section 4.1) may be used as leads. Examples: the Dikin ellipsoid lies in $D$; $f(z_{k+1})\\le f(z_k)-\\omega(\\lambda_k)$ for the damped step; $\\omega(\\lambda)\\le f(z)-f^\\ast\\le\\omega_\\ast(\\lambda)$ with $\\omega_\\ast(\\lambda)=-\\lambda-\\log(1-\\lambda)$ for $\\lambda<1$. Any such fact used as a premise in a submitted proof must be proved or cited with a precise statement as the verifier requires. Do not rely on a recalled formula without checking it.\n\n## Constraints\n\n- Standard damped Newton's method with step length $1/(1+\\lambda_k)$ only. No exact line search, no L-BFGS, no other optimization methods.\n- Do not chase optimal constants in Question 2.\n- Numerical evidence is a lead, not a proof. A claimed construction or bound must be checked rigorously (exact or certified computation, or a rigorous analytic argument).\n- Do not publish, push to GitHub, open issues, or contact authors.\n- See RUN_POLICY.md for run policy.\n",
+  "problem_hash": "89e240d7363fae7731769a8ae40786821cf5b091b4ca215a9e5c041366f815d4",
+  "research_mode": null,
+  "targets": [
+    "6ba16344eb4e467f",
+    "6ef60ca47295205f",
+    "ca25f0e22f3bde00",
+    "d06a3a85d58463aa"
+  ],
+  "allow_math_computation": true,
+  "summary": "Changed completion evidence is recorded in R010/P073. V041’s alleged F002(v) gap is a false negative: the frozen proof with SHA-256 3121209035d0da259042e5804e5a66e30ee2469d23806b731bb4808c1ae99193 explicitly gives delta>=r/2, r_plus<=r/2, and delta_plus<=r_plus, hence delta_plus<=delta, including lambda=0. Active F010 answers Question 1 negatively in every d>=1 and Question 3 positively for every fixed d>=2 and every finite L>=2 through F004/F001. Active F018 proves the literal Question 2 feasibility obstruction: admissible examples have arbitrarily small positive decrement but an infeasible first successor, so later decreases are undefined; this is not a tail-convexity counterexample. Active F020 proves delta_{k+1}<=delta_k for all k>=N whenever lambda_N<=1/3 on every existing damped trajectory. Active F021 proves the supplemental proper-domain repair: boundary blow-up yields unit Dikin containment and global feasibility, after which F020 applies. Revoked F013 and invalidated F019 are not premises. Revalidate F004, F001, and F002 recursively. Workers were not stopped; max6 received a nonduplicative operational audit of V041.",
+  "config": {
+    "model": "step-5",
+    "effort": "max",
+    "timeout": null,
+    "chunk_chars": 24000,
+    "contract_hash": "af89f1d60210f76347b7b008d6802db1f26ef2699374bd9b94f5c333628ccf7b"
+  },
+  "facts": [
+    {
+      "fact_id": "823f1767ca4d6ef8",
+      "revision": 1,
+      "statement": "For -1<s<1 define omega(s)=s-log(1+s) and omega_star(s)=-s-log(1-s). Let 0<=lambda<=1/3 and 0<=lambda_plus<1, and suppose real numbers r, delta, r_plus, delta_plus satisfy\n0<=r<=omega_star(lambda),\ndelta>=lambda^2/[2(1+lambda)],\nr_plus=r-delta>=0,\nomega(lambda_plus)<=r_plus,\n0<=delta_plus<=r_plus.\nThen (i) 0<=2lambda/(1+lambda)<=1/2; (ii) omega_star(1/3)/2<omega(1/3); (iii) r_plus<=r/2; (iv) lambda_plus<1/3; and (v) delta_plus<=delta.",
+      "predecessors": [],
+      "definitions": {
+        "lambda_plus": "A scalar in [0,1) paired with lambda in the statement.",
+        "omega": "For -1<s<1, omega(s)=s-log(1+s).",
+        "omega_star": "For -1<s<1, omega_star(s)=-s-log(1-s)."
+      },
+      "external_refs": [],
+      "intuition": "",
+      "proof_file": "evidence/823f1767ca4d6ef8.txt",
+      "proof_sha256": "3121209035d0da259042e5804e5a66e30ee2469d23806b731bb4808c1ae99193",
+      "ranges": [
+        {
+          "id": "part-0001",
+          "start": 0,
+          "end": 1341,
+          "sha256": "3121209035d0da259042e5804e5a66e30ee2469d23806b731bb4808c1ae99193"
+        }
+      ]
+    },
+    {
+      "fact_id": "6ef60ca47295205f",
+      "revision": 1,
+      "statement": "Let f be a standard self-concordant function on an open convex D subset of R^d with positive-definite Hessian everywhere and an attained minimum, and let (x_k)_{k=0}^\\infty be a sequence in D such that x_{k+1}=x_k+d(x_k)/(1+lambda(x_k)) for every k>=0, where d(x)=-D^2f(x)^{-1}grad f(x) and lambda(x)=sqrt(grad f(x)^T D^2f(x)^{-1}grad f(x)). Put delta_k=f(x_k)-f(x_{k+1}). If lambda_N<=1/3 for some index N, then delta_{k+1}<=delta_k for every integer k>=N. This is a theorem about an existing damped trajectory; it does not assert that such a trajectory exists on an arbitrary open convex domain.",
+      "predecessors": [
+        "823f1767ca4d6ef8"
+      ],
+      "definitions": {
+        "H_x": "H_x=D^2f(x), the Hessian of f at x.",
+        "local norm": "For v in R^d, ||v||_x=sqrt(v^T D^2f(x) v); the dual norm is ||g||_{x*}=sqrt(g^T D^2f(x)^{-1}g).",
+        "r(x)": "The residual r(x)=f(x)-f^*, where f^* is the attained minimum."
+      },
+      "external_refs": [],
+      "intuition": "",
+      "proof_file": "evidence/6ef60ca47295205f.txt",
+      "proof_sha256": "cc21326f05ed5507766ba4e32ee5f3e665dcd03b38577b5374e8d9ddf15706cc",
+      "ranges": [
+        {
+          "id": "part-0001",
+          "start": 0,
+          "end": 4793,
+          "sha256": "cc21326f05ed5507766ba4e32ee5f3e665dcd03b38577b5374e8d9ddf15706cc"
+        }
+      ]
+    },
+    {
+      "fact_id": "6ba16344eb4e467f",
+      "revision": 1,
+      "statement": "Let \\(D\\subseteq\\mathbb R^d\\) be open and convex, let \\(f\\in C^3(D)\\), and assume \\(D^2f(x)\\succ0\\) and\n\\[\n|D^3f(x)[w,w,w]|\\le 2(D^2f(x)[w,w])^{3/2}\\qquad(x\\in D,\\ w\\in\\mathbb R^d).\n\\]\nAssume the proper-domain condition: for every \\(p\\in\\partial D\\) and every sequence \\(x_j\\in D\\) with \\(x_j\\to p\\), one has \\(f(x_j)\\to+\\infty\\). For \\(x\\in D\\), write \\(\\|v\\|_x^2=v^\\top D^2f(x)v\\) and \\(W^0(x;1)=\\{y:\\|y-x\\|_x<1\\}\\).\n\n(i) \\(W^0(x;1)\\subseteq D\\) for every \\(x\\in D\\).\n(ii) For every \\(x\\in D\\), put \\(d=-D^2f(x)^{-1}\\nabla f(x)\\) and \\(\\lambda=\\sqrt{\\nabla f(x)^\\top D^2f(x)^{-1}\\nabla f(x)}\\). Then \\(x^+=x+d/(1+\\lambda)\\) belongs to \\(D\\). Consequently the standard damped Newton trajectory from any \\(x_0\\in D\\) is globally feasible.\n(iii) If, in addition, \\(f\\) attains its minimum on \\(D\\), then for every starting point, every index \\(N\\), and \\(\\delta_k=f(x_k)-f(x_{k+1})\\), the implication \\(\\lambda_N\\le1/3\\Rightarrow\\delta_{k+1}\\le\\delta_k\\text{ for all }k\\ge N\\) holds by F020 (fact_id 6ef60ca47295205f).",
+      "predecessors": [
+        "6ef60ca47295205f"
+      ],
+      "definitions": {
+        "proper-domain condition": "For every boundary point p of D, f tends to +infinity along every sequence in D converging to p.",
+        "unit Dikin ellipsoid": "W^0(x;1) = {y in R^d : ||y-x||_x < 1}."
+      },
+      "external_refs": [],
+      "intuition": "",
+      "proof_file": "evidence/6ba16344eb4e467f.txt",
+      "proof_sha256": "e31f922d60e3b3bfb46df3fc23a71cac8ddad5bedd14ca8e4bbcd9e08e7cc736",
+      "ranges": [
+        {
+          "id": "part-0001",
+          "start": 0,
+          "end": 2427,
+          "sha256": "e31f922d60e3b3bfb46df3fc23a71cac8ddad5bedd14ca8e4bbcd9e08e7cc736"
+        }
+      ]
+    },
+    {
+      "fact_id": "f4aea2cc088407c4",
+      "revision": 1,
+      "statement": "Let f:(0,1)->R be f(x)=-log x-log(1-x)+2x, and define its standard damped Newton iterates by x_{k+1}=x_k+d(x_k)/(1+lambda(x_k)), where d(x)=-f'(x)/f''(x) and lambda(x)=|f'(x)|/sqrt(f''(x)). For every integer L>=1 there exists epsilon>0 such that, starting from x_0=1-epsilon, all iterates remain in (0,1) and the decreases delta_k=f(x_k)-f(x_{k+1}) satisfy delta_0<delta_1<...<delta_L.",
+      "predecessors": [],
+      "definitions": {},
+      "external_refs": [],
+      "intuition": "",
+      "proof_file": "evidence/f4aea2cc088407c4.txt",
+      "proof_sha256": "e24ccacad1c184fa6ed3e911661a24e8fc836b08f0f9bd1fa7256dc1c66c0185",
+      "ranges": [
+        {
+          "id": "part-0001",
+          "start": 0,
+          "end": 3865,
+          "sha256": "e24ccacad1c184fa6ed3e911661a24e8fc836b08f0f9bd1fa7256dc1c66c0185"
+        }
+      ]
+    },
+    {
+      "fact_id": "20ce6688e9bf74bb",
+      "revision": 1,
+      "statement": "Let f be a standard self-concordant function on an open convex domain Omega subset of R^m with positive-definite Hessian and an attained minimum, and let d>=m. Define F(u,v)=f(u)+1/2 v^T v on Omega x R^{d-m}. Then F is standard self-concordant with positive-definite Hessian and an attained minimum. For every damped Newton trajectory of f starting at z_0, the trajectory of F starting at (z_0,0) is (z_k,0), has the same Newton decrements lambda_k, uses the same damped scalar step 1/(1+lambda_k), and has identical decreases delta_k.",
+      "predecessors": [],
+      "definitions": {},
+      "external_refs": [],
+      "intuition": "The quadratic extension has block-diagonal Hessian and unchanged third derivative, so all Newton quantities remain in the original block.",
+      "proof_file": "evidence/20ce6688e9bf74bb.txt",
+      "proof_sha256": "53636fc7dc049222939e63a8d9ee2735cbbbd607db759bc3eb6c90bbd4f06c35",
+      "ranges": [
+        {
+          "id": "part-0001",
+          "start": 0,
+          "end": 2443,
+          "sha256": "53636fc7dc049222939e63a8d9ee2735cbbbd607db759bc3eb6c90bbd4f06c35"
+        }
+      ]
+    },
+    {
+      "fact_id": "ca25f0e22f3bde00",
+      "revision": 1,
+      "statement": "For every integer d>=1, put f_d(u,v)=f_2(u)+1/2 v^T v on (0,1) x R^(d-1), where f_2(u)=-log u-log(1-u)+2u. For every d>=1 there exists epsilon>0 such that the standard damped Newton trajectory from (1-epsilon,0) is globally feasible and satisfies delta_0<delta_1. Moreover, for every integer d>=2 and every integer L>=2 there exists epsilon>0 such that the same construction satisfies delta_0<delta_1<...<delta_L. Thus Question 1 is negative in every positive dimension, and Question 3 has no finite dimension-dependent upper bound in any fixed d>=2.",
+      "predecessors": [
+        "f4aea2cc088407c4",
+        "20ce6688e9bf74bb"
+      ],
+      "definitions": {},
+      "external_refs": [],
+      "intuition": "",
+      "proof_file": "evidence/ca25f0e22f3bde00.txt",
+      "proof_sha256": "f6c1ff4d833dce0cb8157d54e8e1c45bba3cbe51921a2d64d531234f4c0e9ebd",
+      "ranges": [
+        {
+          "id": "part-0001",
+          "start": 0,
+          "end": 3482,
+          "sha256": "f6c1ff4d833dce0cb8157d54e8e1c45bba3cbe51921a2d64d531234f4c0e9ebd"
+        }
+      ]
+    },
+    {
+      "fact_id": "d06a3a85d58463aa",
+      "revision": 1,
+      "statement": "For every real number \\(a\\) with \\(0<a\\le 1/2\\), define\n\\[\nD_a=\\{(u,v)\\in\\mathbb R^2:\\ |u|<1,\\ |v|<1,\\ |v-u|<a^3/1000\\},\n\\qquad x_a=(a,a),\n\\]\nand let \\(f_a:D_a\\to\\mathbb R\\) be the restriction of\n\\[\nF(u,v)=\\frac{u^2}{2}+\\frac{v^2}{2}+\\frac{v^4}{4}.\n\\]\nThen \\(D_a\\) is open and convex, \\(f_a\\) is \\(C^3\\) and standard self-concordant on \\(D_a\\), its Hessian is positive definite everywhere, and it attains its unique minimum at \\((0,0)\\in D_a\\). Thus \\((D_a,f_a,x_a)\\) satisfies all the literal hypotheses of PROBLEM.md.\n\nAt \\(x_a\\), the Newton decrement \\(\\lambda(a)=\\lambda_{f_a}(x_a)\\) satisfies\n\\[\n\\lambda(a)^2\n=a^2+\\frac{a^2(1+a^2)^2}{1+3a^2}\n=\\frac{a^2(2+5a^2+a^4)}{1+3a^2},\n\\qquad\n\\lambda(a)=a\\sqrt{\\frac{2+5a^2+a^4}{1+3a^2}}.\n\\]\nIn particular, \\(\\lambda(a)\\to0\\) as \\(a\\downarrow0\\). The standard damped successor\n\\[\nx_a^+=x_a+\\frac{d_{f_a}(x_a)}{1+\\lambda(a)}\n\\]\nhas coordinates\n\\[\nu_a^+=\\frac{a\\lambda(a)}{1+\\lambda(a)},\\qquad\nv_a^+=\\frac{a\\left(\\lambda(a)+\\frac{2a^2}{1+3a^2}\\right)}{1+\\lambda(a)},\n\\]\nand hence\n\\[\nv_a^+-u_a^+\n=\\frac{2a^3}{(1+3a^2)(1+\\lambda(a))}\n>\\frac{4a^3}{7}\n>\\frac{a^3}{1000}.\n\\]\nTherefore \\(x_a^+\\notin D_a\\) for every \\(0<a\\le1/2\\).\n\nConsequently, there is no positive universal constant \\(\\lambda_*>0\\) such that, under the literal domain hypotheses of PROBLEM.md, the inequality \\(\\lambda(z)\\le\\lambda_*\\) guarantees that the standard damped Newton successor of \\(z\\) exists in the domain. Indeed, for any proposed \\(\\lambda_*>0\\), choose \\(a\\in(0,1/2]\\) with \\(\\lambda(a)<\\lambda_*\\); the admissible triple above then has an infeasible damped successor. This is an obstruction to unconditional trajectory existence, not a counterexample to any tail-convexity theorem that explicitly assumes the damped trajectory exists.",
+      "predecessors": [],
+      "definitions": {},
+      "external_refs": [],
+      "intuition": "",
+      "proof_file": "evidence/d06a3a85d58463aa.txt",
+      "proof_sha256": "1a377a1615673154fe2beddfdd0acf794a70ea7c400b9e20f3f8fa973e4b6195",
+      "ranges": [
+        {
+          "id": "part-0001",
+          "start": 0,
+          "end": 3028,
+          "sha256": "1a377a1615673154fe2beddfdd0acf794a70ea7c400b9e20f3f8fa973e4b6195"
+        }
+      ]
+    }
+  ],
+  "digest": "a3cf6e187afe5aa3042a68127f65182cc9bd480131d071dc517b0a8dc2ad6aa2"
+}

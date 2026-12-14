@@ -1,0 +1,13 @@
+{
+  "format": "hyprover-completion-v1",
+  "evidence_digest": "a3cf6e187afe5aa3042a68127f65182cc9bd480131d071dc517b0a8dc2ad6aa2",
+  "accepted": true,
+  "outcome": "passed",
+  "full_revalidation_run": "completion-a3cf6e187afe5aa3042a68127f65182cc9bd480131d071dc517b0a8dc2ad6aa2",
+  "report_path": "/workspace/Hyra-results/AI4Science/hyprover/runtime/verify-runs/completion-a3cf6e187afe5aa3042a68127f65182cc9bd480131d071dc517b0a8dc2ad6aa2/completion-report.json",
+  "revoked": [],
+  "coverage_verification_run": "20261213T032205Z_d565456603b8",
+  "checked_facts": 7,
+  "checked_jobs": 8,
+  "feedback_id": "entry-23f7d9b6c0d227c6"
+}

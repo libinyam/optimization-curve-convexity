@@ -1,0 +1,33 @@
+Newton direction closed form exact (H sigma + grad == 0): True ; sigma1+sigma2+sigma3 == 0: True
+m(v)=3v^4+6v^2-1 irreducible over QQ: True ; m(v)=0: True
+PASS  Psi(t0,alpha,0) = 0   [num remainder = 0, den remainder = 16*v**2 + 112/3]  (0.04s)
+PASS  Psi(t0,beta,0) = 0   [num remainder = 0, den remainder = 16*v**2 + 112/3]  (0.01s)
+PASS  Psi_t(alpha,0) = 9-5sqrt3   [num remainder = 0, den remainder = 4096*v**2/3 + 26624/9]  (0.35s)
+PASS  Psi_t(beta,0) = 9-5sqrt3   [num remainder = 0, den remainder = 4096*v**2/3 + 26624/9]  (0.02s)
+PASS  X(alpha,0) = beta   [num remainder = 0, den remainder = 4*v**2 + 4]  (0.01s)
+PASS  X(beta,0) = alpha   [num remainder = 0, den remainder = 4*v**2 + 4]  (0.01s)
+PASS  rho(alpha,0) = 1   [num remainder = 0, den remainder = 1]  (0.00s)
+PASS  rho(beta,0) = 1   [num remainder = 0, den remainder = 1]  (0.00s)
+PASS  X_x(alpha,0) = 2-sqrt3   [num remainder = 0, den remainder = 512*v**2/9 + 512/3]  (226.72s)
+PASS  X_x(beta,0) = 2-sqrt3   [num remainder = 0, den remainder = 512*v**2/9 + 512/3]  (193.67s)
+PASS  Y_x(alpha,0) = 0   [num remainder = 0, den remainder = 1]  (0.00s)
+PASS  Y_x(beta,0) = 0   [num remainder = 0, den remainder = 1]  (0.00s)
+PASS  Y_y(alpha,0) = 2+sqrt3   [num remainder = 0, den remainder = 1]  (0.00s)
+PASS  Y_y(beta,0) = 2+sqrt3   [num remainder = 0, den remainder = 1]  (0.00s)
+p(B) used: v*((1/8 - B/6)*(3*v**2/2 + 3/2) + 9/8) - 1/2
+PASS  graph identity X_y(alpha,0) + lam*p = r*q   [num remainder = 0, den remainder = 4096*v**2/9 + 4096/3]  (276.92s)
+
+---- remaining identities (check_fB_remaining.py, exact, 2026-12-12) ----
+Building jets at alpha...
+  jets(alpha) built in 7.33s; ops Xy=144 Dx=50 Dy=114
+Building jets at beta...
+  jets(beta) built in 6.06s; ops Xy=144 Dx=50 Dy=114
+PASS  graph identity X_y(beta,0) + lam*q = r*p   [num rem = 0, den rem = 4096*v**2/9 + 4096/3]  (0.06s)
+PASS  A(alpha) = Delta_y(alpha,0) + p*Delta_x(alpha,0) = r(B-B_*)   [num rem = 0, den rem = 4096*v**2/3 + 20480/9]  (0.05s)
+PASS  A(beta)  = Delta_y(beta,0) + q*Delta_x(beta,0) = r(B-B_*)   [num rem = 0, den rem = 4096*v**2/3 + 20480/9]  (0.03s)
+PASS  beta(1-beta) = alpha(1-alpha)   [num rem = 0, den rem = 1]  (0.00s)
+PASS  1 + t0 = r   [num rem = 0, den rem = 1]  (0.00s)
+FAIL  (negative control, expected FAIL) X_x(alpha,0) = 2+sqrt3   [num rem = -1024*v**2/3 - 5120/9, den rem = 512*v**2/9 + 512/3]  (0.02s)
+
+Summary: 5 remaining identities checked, 0 failed; negative control rejected: True
+total time 13.7s
