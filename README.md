@@ -1,6 +1,19 @@
 # 优化曲线的凸性
 
-梯度下降的结论：一维可以有无穷多个孤立违背，但没有连续凹块；维数至少为 2 时已经写出长度 2、3 与 5 的连续凹块，长度 5 不是已证上界。精确线搜索 Newton 的结论：步长被取到且减量不超过 $`1/4`$ 之后下降量非增，但整条曲线不必为凸；固定的可分对数可以有任意多个孤立失败；每个长度 $`L\ge 2`$ 的连续凹块都存在，而且每个固定维数 $`d\ge 2`$ 都没有有限上界 $`L(d)`$ 。阻尼 Newton 不做线搜索，步长为 $`1/(1+\lambda_k)`$ 。下降量从一维起就不必非增；每个固定维数 $`d\ge 2`$ 都有任意有限长度的连续严格上升块；只假定开域时，没有正的统一阈值能保证下一步仍在域内；轨道已经存在时， $`\lambda_N\le 1/3`$ 之后下降量非增，而函数在每个有限边界点趋于 $`+\infty`$ 时，同一阈值从任意起点适用。笔记整理于 2026 年 12 月。
+## 独立研究更新
+
+[论文 PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [证明与复现入口](notes/research/README.md) · [审计补记](notes/research/audit.md)
+
+连续凹块的长度 $`L`$ 指 $`L+1`$ 个下降量中的 $`L`$ 次相继严格上升。以下是本次独立研究的结论。下文保留的 F 编号、旧阈值、模型费用及复验记录只描述原 HyProver 项目。
+
+- **梯度下降。** 对凸、1-光滑函数，固定步长 $`0<h<2`$ 时，任意维数的最大块长 $`M_d(h)<1+1/(2(2-h))`$。在每个固定维数 $`d\ge2`$，有 $`\lim_{h\uparrow2}(2-h)M_d(h)=1/2`$，光滑强凸例子也能达到这个极限。单看无界性，只需窄三角形的距离平方。[证明](notes/research/gradient-blocks.md) · [长度 60、99 的有理例子](checks/check_gradient_blocks.py)
+- **精确线搜索 Newton。** 假设全局极小值和每次射线搜索的极小值都取到。$`\lambda_N\le 0.843`$ 保证从第 $`N`$ 次比较起下降量非增。$`\lambda_N\le 0.868`$ 保证从第 $`N+1`$ 次比较起成立。不要求函数在有限边界处发散时，最优统一阈值在 $`[0.843,0.867503)`$ 内，且由第一次比较决定。若要求有限边界处函数值发散，目前区间为 $`[0.843,0.96235)`$。[证明](notes/research/coupled-rays.md) · [开域反例](notes/research/radial.md) · [闭函数反例](notes/research/exact-witness.md) · [F019 的独立证明与计数](notes/research/isolated.md)
+- **残差减半。** 一般情形下 $`\lambda_N\le 4/5`$ 足以保证此后残差每步至少减半。对可经可逆仿射换元写成单变量函数之和的目标，二维及以上的最优减半阈值 $`\tau`$ 满足 $`0.94823090<\tau<0.94823092`$。这也保证下降量非增，后者的最优阈值仍未定。[一般证明](notes/research/exact-transport.md) · [可分情形](notes/research/separable.md)
+- **单纯形。** 对固定 $`B`$，函数 $`f_B=-By-\log(xy(1-x-y))`$ 有任意长块，当且仅当 $`B>\tfrac{15}{4}(\sqrt3-1)`$。临界点用二阶展开处理。该族的最优首项代价是 $`L\log(2+\sqrt3)`$。一般情形下，单次失败要求 $`r(x_n)>0.62`$。若 $`L\ge 2`$，则 $`r(x_n)>13(L+1)/40`$。[分类](notes/research/simplex-sharp.md) · [残差界](notes/research/exact-cost.md)
+- **标准阻尼 Newton。** 已存在轨道的最优统一阈值是 $`1`$，最优残差首项为 $`L\log(3/2)`$。F004 的同一个一维函数已能产生任意长块。不加边界条件时，轨道可行性仍须单独保证。[证明](notes/research/damped-sharp.md)
+- **Armijo 几何回溯。** 每次从 1 开始试步的规则有完整参数判据。部分临界参数允许一维光滑强凸函数出现无穷多个孤立失败。[证明](notes/research/armijo.md)
+
+这些证明尚未经同行评审或形式化验证。原始审计文件保持不变。
 
 ## 梯度下降
 
@@ -11,7 +24,7 @@
 设 $`f`$ 凸且 $`L`$-光滑，常步长梯度下降为 $`x_{n+1}=x_n-\eta\nabla f(x_n)`$。优化曲线是点列 $`(n,f(x_n))`$ 的线性插值，它为凸当且仅当下降量 $`\delta_n=f(x_n)-f(x_{n+1})`$ 非增。论文已证明：$`\eta\in(0,7/(4L)]`$ 时曲线为凸；而对每个 $`L`$，存在一维反例使得每个 $`\eta\in(7/(4L),2/L)`$ 上曲线不凸。下文取 $`L=1`$，关注 $`\eta\in(7/4,2)`$。长度为 $`k`$ 的连续凹块是指 $`k`$ 次相继的严格上升，例如长度 2 即 $`\delta_n\lt \delta_{n+1}\lt \delta_{n+2}`$。
 
 - **问题 1（凸性可否在多个迭代处失败？）** 可以，一维即可。F002 给出凸、1-光滑、非 $`C^2`$ 的显式例子，在 $`\eta=31/16`$ 上有无穷多个孤立的偶数指标违背。裕量足够时，磨光可得到带任意有限个孤立违背的 $`C^2`$ 或 $`C^\infty`$ 例子（F006、F011）。若再假定 $`C^2`$ 且有极小点，则严格违背只有有限次（F004）。
-- **问题 2（可否出现连续凹块？）** 一维对所有 $`\eta\in(0,2)`$ 都不可以（F008–F010）；当 $`1\lt \eta\lt 2`$ 时更有 $`\delta_{n+2}\le\delta_n`$（F009）。可分和 $`F(x)=\sum_i f_i(x_i)`$ 同样不行（F012）。维数 $`\ge 2`$ 的耦合函数上可以，已有长度 2、3、5 的闭式例子，并可磨成 $`C^\infty`$。长度 5 是已写出的例子，不是已证的上界。
+- **问题 2（可否出现连续凹块？）** 一维对所有 $`\eta\in(0,2)`$ 都不可以（F008–F010）；当 $`1\lt \eta\lt 2`$ 时更有 $`\delta_{n+2}\le\delta_n`$（F009）。可分和 $`F(x)=\sum_i f_i(x_i)`$ 同样不行（F012）。维数 $`d\ge2`$ 的耦合函数可以有任意长块，步长可随块长趋近 2。[独立证明](notes/research/gradient-blocks.md)给出固定步长时的上界及渐近式。下表列出原始有限例子。
 
 ## 主要例子
 
@@ -75,8 +88,8 @@ Guy Barzilai, Ohad Shamir, Moslem Zamani, *Are Convex Optimization Curves Convex
 
 设 $`f`$ 是开凸域上的标准自协调函数，Hessian 处处正定，最小值被取到。Newton 方向为 $`d(x)=-\nabla^2 f(x)^{-1}\nabla f(x)`$ ，减量为 $`\lambda(x)=\sqrt{\nabla f(x)^\top\nabla^2 f(x)^{-1}\nabla f(x)}`$ 。精确线搜索在可行射线上取到最小值，下降量记为 $`\delta_k=f(x_k)-f(x_{k+1})`$ 。长度为 $`L`$ 的连续凹块是 $`L`$ 次相继严格上升，即 $`\delta_n\lt \delta_{n+1}\lt \cdots\lt \delta_{n+L}`$ 。以下 F 编号按项目分开，与梯度下降的 F001–F043 不是同一批事实。
 
-- **尾部凸性，`newton-tail` F010。** 若每一步的线搜索最小值都被取到，且 $`\lambda_N\le 1/4`$ ，则对所有 $`k\ge N`$ 有 $`\delta_{k+1}\le\delta_k`$ 。 $`1/4`$ 是显式保守阈值，不是最优常数。这只约束尾部。整条优化曲线不必为凸：可分对数 $`f(x,y)=x-\log x+y-\log y`$ 从 $`(2,1/10)`$ 出发满足 $`\delta_0\lt \delta_1`$ 且 $`\delta_1\gt \delta_2`$ ，其中 $`\delta_0\approx 0.661494`$ ， $`\delta_1\approx 0.907354`$ 。这是孤立上升，不是长度 2 的连续凹块。同一项目的 F007 证明，即使 $`\lambda\lt 1/4`$ ，线搜索最小值也不必被取到，所以“被取到”不能从假设里删去。F011 说明，射线走到端点时函数值趋于 $`+\infty`$ ，最小值就被取到。
-- **孤立失败无上界，`newton-isolated` F019。** 对上面这个固定的 $`f`$ ，线搜索步长被取到，因此一旦减量降到 $`1/4`$ ，尾部定理就排除之后的失败。F019 证明的是，当初值变动时孤立失败的个数没有上界。有效闭包是 F019，以及 F016、F015、F005、F001、F002。这些事实已被独立验证器接受。归档里没有通过的控制器全文复验：一次完成复验因后来撤销的 F008 记为 `fact_defect` ，另一次因引用已撤销的 F017 记为 `stale` 。F007、F008、F010、F011、F013、F014、F017、F018 已撤销，不是定理。
+- **历史尾部结论，`newton-tail` F010。** 若每一步的线搜索最小值都被取到，且 $`\lambda_N\le 1/4`$ ，则对所有 $`k\ge N`$ 有 $`\delta_{k+1}\le\delta_k`$ 。 $`1/4`$ 是显式保守阈值，不是最优常数。这只约束尾部。整条优化曲线不必为凸：可分对数 $`f(x,y)=x-\log x+y-\log y`$ 从 $`(2,1/10)`$ 出发满足 $`\delta_0\lt \delta_1`$ 且 $`\delta_1\gt \delta_2`$ ，其中 $`\delta_0\approx 0.661494`$ ， $`\delta_1\approx 0.907354`$ 。这是孤立上升，不是长度 2 的连续凹块。同一项目的 F007 证明，即使 $`\lambda\lt 1/4`$ ，线搜索最小值也不必被取到，所以“被取到”不能从假设里删去。F011 说明，射线走到端点时函数值趋于 $`+\infty`$ ，最小值就被取到。
+- **历史孤立失败结论，`newton-isolated` F019。** 对上面这个固定的 $`f`$ ，线搜索步长被取到，因此一旦减量降到 $`1/4`$ ，尾部定理就排除之后的失败。F019 证明的是，当初值变动时孤立失败的个数没有上界。有效闭包是 F019，以及 F016、F015、F005、F001、F002。这些事实已被独立验证器接受。归档里没有通过的控制器全文复验：一次完成复验因后来撤销的 F008 记为 `fact_defect` ，另一次因引用已撤销的 F017 记为 `stale` 。F007、F008、F010、F011、F013、F014、F017、F018 已撤销，不是定理。
 - **长度至少为 2 的连续凹块，`newton-concave` F002。** 取 $`D=(0,\infty)^3`$ ， $`a=(1600,1/25000,32)`$ ， $`f(x)=\sum_i(a_i x_i-\log x_i)`$ ， $`z_0=(17/10000,\,3/4,\,23/500)`$ 。有理区间为 $`\delta_0\in[1.11173337,\,1.11173338]`$ ， $`\delta_1\in[1.19718056,\,1.19718175]`$ ， $`\delta_2\in[1.28611926,\,1.28615442]`$ ，故 $`\delta_0\lt \delta_1\lt \delta_2`$ 。二维例子 F006 与 F007 也给出长度至少 2 的块。它们由独立验证器接受，不在只复验 F002 的完成链里。
 - **任意长度，`newton-concave-length` F015。** 对每个整数 $`L\ge 2`$ ，令 $`M=L+1`$ 。在整个 $`\mathbb R^M`$ 上有 $`C^\infty`$ 标准自协调函数，Hessian 正定，最小值被取到，精确线搜索下降量为 $`\delta_k=S(1+k/M)`$ ，其中 $`S`$ 充分大。于是 $`\delta_0\lt \cdots\lt \delta_L`$ 。可分对数路线 F019 独立地得到每个 $`L\ge 2`$ ，维数也随 $`L`$ 增长。F019 由独立验证器接受，不在只复验 F015 的完成链里。
 - **固定维数没有有限上界，`newton-concave-dimension` F019。** 对每个固定的 $`d\ge 2`$ 和每个 $`L\ge 2`$ ，整个 $`\mathbb R^d`$ 上都存在标准自协调函数，Hessian 正定，最小值被取到，且 $`\Delta_0\lt \cdots\lt \Delta_L`$ 。因此不存在只依赖于 $`d`$ 的有限上界 $`L(d)`$ 。完成链是 F003、F013、F015、F017、F019：先在平面上做出任意长度，再添上欧氏二次坐标升到 $`\mathbb R^d`$ 。
@@ -101,10 +114,10 @@ F021 与 F025 是独立验证器接受的二维固定函数结果，不在上面
 标准阻尼 Newton 法不做线搜索，更新为 $`z_{k+1}=z_k+d_k/(1+\lambda_k)`$ 。下面的事实编号属于 `damped-newton-curve` ，与精确线搜索各项目、以及梯度下降里同号的事实，不是同一批。
 
 - **下降量不必非增，一维即可。** $`f(x)=-\log x-\log(1-x)+4x`$ 在 $`(0,1)`$ 上，从 $`x_0=4/5`$ 出发，满足 $`\delta_0\lt \delta_1`$ （F016）。
-- **固定维数上的任意长度。** 对每个固定的 $`d\ge 2`$ 和每个有限长度，都有连续严格上升的下降量块。一维函数 $`f_2(x)=-\log x-\log(1-x)+2x`$ 在右端点附近给出任意长度，欧氏二次坐标再把它升到 $`\mathbb R^d`$ （F004、F001、F010）。
+- **固定维数上的任意长度。** 对每个固定的 $`d\ge 1`$ 和每个有限长度，都有连续严格上升的下降量块。一维函数 $`f_2(x)=-\log x-\log(1-x)+2x`$ 在右端点附近给出任意长度，欧氏二次坐标再把它升到 $`\mathbb R^d`$ （F004、F001、F010）。
 - **开域上没有正的统一可行阈值。** 只假定开凸域、标准自协调、Hessian 正定、最小值被取到，而不假定函数在每个有限边界点趋于 $`+\infty`$ 时，没有任何 $`\lambda_*\gt 0`$ 能单凭 $`\lambda(z)\le\lambda_*`$ 保证阻尼后继点仍在域内。减量可以任意小，而下一步离开域（F018，以及 F015、F017）。这说的是轨道可以不存在，不是一条已经取好的轨道上下降量上升。
-- **已存在轨道的尾部。** 若阻尼轨道已经落在域内，则 $`\lambda_N\le 1/3`$ 推出对所有 $`k\ge N`$ 有 $`\delta_{k+1}\le\delta_k`$ （F020）。草稿 [`paper/main.tex`](paper/main.tex) 把这条尾部定理写成证明纲要。 $`1/3`$ 是显式阈值，不声称最优。
-- **边界趋于无穷时从任意起点可行。** 若 $`f`$ 在每个有限边界点趋于 $`+\infty`$ ，单位 Dikin 椭球含于域内，每条阻尼轨道都可行，上面的 $`1/3`$ 阈值从任意起点适用（F021）。
+- **已存在轨道的尾部。** F020 的原阈值是 $`1/3`$。[独立证明](notes/research/damped-sharp.md)将它提高到最优值 $`1`$。
+- **边界趋于无穷时从任意起点可行。** 若 $`f`$ 在每个有限边界点趋于 $`+\infty`$ ，单位 Dikin 椭球含于域内，每条阻尼轨道都可行，F021 的原 $`1/3`$ 阈值从任意起点适用（F021）。
 
 已撤销、不得当作前提的是 F008、F013、F014、F019 。F008 与 F013 曾把 $`1/3`$ 写成不要求轨道已经存在的普遍阈值。它们与精确线搜索项目里同号的事实无关。
 
@@ -117,7 +130,20 @@ F021 与 F025 是独立验证器接受的二维固定函数结果，不在上面
 
 # Convexity of Optimization Curves
 
-Gradient descent: one dimension can have infinitely many isolated violations and no consecutive concave block; in dimension at least 2 there are explicit blocks of lengths 2, 3, and 5, and length 5 is not a proved upper bound. Exact-line-search Newton: once an attained step has Newton decrement at most $`1/4`$ , later decreases are nonincreasing, but the whole curve need not be convex; one fixed separable logarithm has arbitrarily many isolated failures; every length $`L\ge 2`$ occurs, and no finite bound $`L(d)`$ exists in any fixed dimension $`d\ge 2`$ . Damped Newton uses the step $`1/(1+\lambda_k)`$ and no line search. Decreases need not be nonincreasing, already in dimension 1; every fixed dimension $`d\ge 2`$ has consecutive strictly increasing blocks of every finite length; under literal open-domain hypotheses no positive universal threshold keeps the next point in the domain; on an existing trajectory $`\lambda_N\le 1/3`$ makes later decreases nonincreasing, and the same threshold applies from every start when $`f\to+\infty`$ at every finite boundary point. Compiled in December 2026.
+## Independent research update
+
+[Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Proofs and reproduction](notes/research/README.md) · [Audit addendum](notes/research/audit.md)
+
+A block of length $`L`$ contains $`L`$ successive strict increases among $`L+1`$ decreases. The following results are independent research proofs. The historical F-numbers, costs, old thresholds and verification records below retain their original scope.
+
+- **Gradient descent.** For convex 1-smooth functions at any fixed step $`0<h<2`$, the maximal block length satisfies $`M_d(h)<1+1/(2(2-h))`$ in every dimension. In each fixed $`d\ge2`$, $`\lim_{h\uparrow2}(2-h)M_d(h)=1/2`$, even for smooth strongly convex examples. Narrow triangles alone suffice for unbounded length as the step varies. [Proof](notes/research/gradient-blocks.md) · [Rational examples of lengths 60 and 99](checks/check_gradient_blocks.py)
+- **Exact Newton search.** Assume the minimum and all ray minima are attained. If $`\lambda_N\le 0.843`$, decreases are nonincreasing from $`N`$. For $`\lambda_N\le 0.868`$ this holds from $`N+1`$. Without requiring boundary blow-up, the optimal universal threshold belongs to $`[0.843,0.867503)`$ and depends only on the first comparison. For closed objectives the interval is $`[0.843,0.96235)`$. [Proof](notes/research/coupled-rays.md) · [Open example](notes/research/radial.md) · [Closed example](notes/research/exact-witness.md) · [Independent proof and count for F019](notes/research/isolated.md)
+- **Residual halving.** In general $`\lambda_N\le 4/5`$ suffices for halving at every subsequent step. For sums of univariate functions in invertible affine coordinates, the sharp halving threshold in dimensions two and up satisfies $`0.94823090<\tau<0.94823092`$. It also guarantees a convex tail. Sharpness for tail convexity remains open. [General proof](notes/research/exact-transport.md) · [Separable proof](notes/research/separable.md)
+- **Simplex.** For each fixed $`B`$, $`f_B=-By-\log(xy(1-x-y))`$ admits arbitrary lengths exactly when $`B>\tfrac{15}{4}(\sqrt3-1)`$. A second-order calculation settles equality. The sharp leading cost in this family is $`L\log(2+\sqrt3)`$. In the full class $`r(x_n)>0.62`$ for a single failure, and $`r(x_n)>13(L+1)/40`$ for $`L\ge 2`$. [Classification](notes/research/simplex-sharp.md) · [Cost](notes/research/exact-cost.md)
+- **Standard damping.** The sharp existing-trajectory threshold is $`1`$. The sharp leading cost is $`L\log(3/2)`$. The same scalar barrier from F004 gives all lengths. Feasibility still needs separate care without closedness. [Proof](notes/research/damped-sharp.md)
+- **Geometric Armijo backtracking.** A parameter criterion covers the rule restarted at 1. Certain ties allow infinitely many isolated failures on a smooth strongly convex scalar function. [Proof](notes/research/armijo.md)
+
+These research proofs await peer review and have no formal certificate. The original audit files are unchanged.
 
 ## Gradient descent
 
@@ -128,7 +154,7 @@ Notes on two open questions in Guy Barzilai, Ohad Shamir, and Moslem Zamani, *Ar
 Let $`f`$ be convex and $`L`$-smooth, and let constant-step gradient descent be $`x_{n+1}=x_n-\eta\nabla f(x_n)`$. The optimization curve is the linear interpolation of the points $`(n,f(x_n))`$. It is convex if and only if the decreases $`\delta_n=f(x_n)-f(x_{n+1})`$ are nonincreasing. The paper proves convexity for $`\eta\in(0,7/(4L)]`$, and that for every $`L`$ there is a one-dimensional counterexample for every $`\eta\in(7/(4L),2/L)`$. Below we take $`L=1`$ and focus on $`\eta\in(7/4,2)`$. A consecutive concave block of length $`k`$ means $`k`$ successive strict increases; length 2 is $`\delta_n\lt \delta_{n+1}\lt \delta_{n+2}`$.
 
 - **Question 1 (can convexity fail at more than one iterate?).** Yes, already in one dimension. F002 gives an explicit convex 1-smooth function that is not $`C^2`$, with infinitely many isolated even-index violations at $`\eta=31/16`$. If unsmoothed margins are large enough, mollification yields $`C^2`$ or $`C^\infty`$ examples with any prescribed finite number of isolated violations (F006, F011). If the function is also $`C^2`$ and has a minimizer, only finitely many strict violations occur (F004).
-- **Question 2 (can a consecutive concave block occur?).** No in one dimension, for every $`\eta\in(0,2)`$ (F008–F010); moreover $`\delta_{n+2}\le\delta_n`$ whenever $`1\lt \eta\lt 2`$ (F009). Separable sums $`F(x)=\sum_i f_i(x_i)`$ likewise cannot (F012). Yes for coupled functions in dimension $`\ge 2`$: there are closed-form examples of lengths 2, 3, and 5, including $`C^\infty`$ smoothings. Length 5 is an explicit example, not a proved upper bound.
+- **Question 2 (can a consecutive concave block occur?).** No in one dimension, for every $`\eta\in(0,2)`$ (F008–F010); moreover $`\delta_{n+2}\le\delta_n`$ whenever $`1\lt \eta\lt 2`$ (F009). Separable sums $`F(x)=\sum_i f_i(x_i)`$ likewise cannot (F012). For coupled functions in $`d\ge2`$ every length occurs as the step varies. The [independent proof](notes/research/gradient-blocks.md) gives the fixed-step bound and sharp asymptotic. The older finite examples follow.
 
 ## Main examples
 
@@ -176,7 +202,7 @@ Guy Barzilai, Ohad Shamir, Moslem Zamani, *Are Convex Optimization Curves Convex
 
 Let $`f`$ be standard self-concordant on an open convex domain, with positive definite Hessian and an attained minimum. The Newton direction is $`d(x)=-\nabla^2 f(x)^{-1}\nabla f(x)`$ , the Newton decrement is $`\lambda(x)=\sqrt{\nabla f(x)^\top\nabla^2 f(x)^{-1}\nabla f(x)}`$ , and exact line search attains the minimum of $`f`$ along the feasible ray. Write $`\delta_k=f(x_k)-f(x_{k+1})`$ . A consecutive concave block of length $`L`$ is $`L`$ successive strict increases, $`\delta_n\lt \delta_{n+1}\lt \cdots\lt \delta_{n+L}`$ . Fact numbers restart in each Newton project and are not the gradient-descent facts F001–F043.
 
-- **Tail convexity, `newton-tail` F010.** If every exact-line-search minimum is attained and $`\lambda_N\le 1/4`$ , then $`\delta_{k+1}\le\delta_k`$ for every $`k\ge N`$ . The threshold $`1/4`$ is an explicit conservative constant, not an optimal one. It controls only the tail. The whole optimization curve need not be convex: for $`f(x,y)=x-\log x+y-\log y`$ started at $`(2,1/10)`$ , one has $`\delta_0\lt \delta_1`$ and $`\delta_1\gt \delta_2`$ , with $`\delta_0\approx 0.661494`$ and $`\delta_1\approx 0.907354`$ . That increase is isolated, not a block of length 2. F007 in the same project shows that the line-search minimum need not be attained even when $`\lambda\lt 1/4`$ , so attainment stays an explicit hypothesis. F011 shows that a ray whose values tend to $`+\infty`$ at the endpoint does attain its minimum.
+- **Historical tail result, `newton-tail` F010.** If every exact-line-search minimum is attained and $`\lambda_N\le 1/4`$ , then $`\delta_{k+1}\le\delta_k`$ for every $`k\ge N`$ . The threshold $`1/4`$ is an explicit conservative constant, not an optimal one. It controls only the tail. The whole optimization curve need not be convex: for $`f(x,y)=x-\log x+y-\log y`$ started at $`(2,1/10)`$ , one has $`\delta_0\lt \delta_1`$ and $`\delta_1\gt \delta_2`$ , with $`\delta_0\approx 0.661494`$ and $`\delta_1\approx 0.907354`$ . That increase is isolated, not a block of length 2. F007 in the same project shows that the line-search minimum need not be attained even when $`\lambda\lt 1/4`$ , so attainment stays an explicit hypothesis. F011 shows that a ray whose values tend to $`+\infty`$ at the endpoint does attain its minimum.
 - **Unbounded isolated failures, `newton-isolated` F019.** For this fixed $`f`$ , line search is attained, so the tail theorem rules out later failures once the decrement drops to $`1/4`$ . F019 shows that the number of isolated failures is unbounded as the initial point varies. The active closure is F019 together with F016, F015, F005, F001, and F002. Those facts were accepted by the independent verifier. The archive contains no passing controller full-proof revalidation. One completion attempt is recorded as `fact_defect` on the later-revoked F008, and a later attempt is recorded as `stale` because it cited the revoked F017. Revoked F007, F008, F010, F011, F013, F014, F017, and F018 are not theorems.
 - **A consecutive block of length at least 2, `newton-concave` F002.** On $`D=(0,\infty)^3`$ , with $`a=(1600,1/25000,32)`$ , $`f(x)=\sum_i(a_i x_i-\log x_i)`$ , and $`z_0=(17/10000,\,3/4,\,23/500)`$ , the certified rational intervals are $`\delta_0\in[1.11173337,\,1.11173338]`$ , $`\delta_1\in[1.19718056,\,1.19718175]`$ , and $`\delta_2\in[1.28611926,\,1.28615442]`$ , so $`\delta_0\lt \delta_1\lt \delta_2`$ . The two-dimensional examples F006 and F007 also give a block of length at least 2. They were accepted by the independent verifier and are outside the completion chain, which revalidated F002 only.
 - **Arbitrary length, `newton-concave-length` F015.** For every integer $`L\ge 2`$ , put $`M=L+1`$ . There is a $`C^\infty`$ standard self-concordant function on all of $`\mathbb R^M`$ , with positive definite Hessian and an attained minimum, whose exact-line-search decreases are $`\delta_k=S(1+k/M)`$ for a sufficiently large $`S`$ . Thus $`\delta_0\lt \cdots\lt \delta_L`$ . The separable-log route F019 independently gives every $`L\ge 2`$ , again with dimension growing in $`L`$ . F019 was accepted by the independent verifier and is outside the completion chain, which revalidated F015 only.
@@ -203,10 +229,10 @@ $`z_{k+1}=z_k+d_k/(1+\lambda_k)`$ .
 Fact numbers below belong to `damped-newton-curve`. They are not the exact-line-search facts, and they are not the gradient-descent facts with the same labels.
 
 - **Decreases need not be nonincreasing, already in dimension 1.** For $`f(x)=-\log x-\log(1-x)+4x`$ on $`(0,1)`$ and $`x_0=4/5`$ , one has $`\delta_0\lt \delta_1`$ (F016).
-- **Every finite length in every fixed dimension $`d\ge 2`$ .** The scalar barrier $`f_2(x)=-\log x-\log(1-x)+2x`$ produces arbitrarily long strictly increasing decrease blocks near the right endpoint, and a Euclidean quadratic lift carries them to $`\mathbb R^d`$ (F004, F001, F010).
+- **Every finite length in every fixed dimension $`d\ge 1`$ .** The scalar barrier $`f_2(x)=-\log x-\log(1-x)+2x`$ produces arbitrarily long strictly increasing decrease blocks near the right endpoint, and a Euclidean quadratic lift carries them to $`\mathbb R^d`$ (F004, F001, F010).
 - **No positive universal feasibility threshold on a literal open domain.** With only an open convex domain, standard self-concordance, a positive definite Hessian, and an attained minimum, no $`\lambda_*\gt 0`$ makes $`\lambda(z)\le\lambda_*`$ alone keep the damped successor inside the domain. The decrement can be arbitrarily small while the next point leaves the domain (F018, and also F015 and F017). This is an obstruction to existence of the trajectory. It is not an example in which later decreases are defined and increase.
-- **Tail convexity for an existing trajectory.** If a damped trajectory already lies in the domain and $`\lambda_N\le 1/3`$ , then $`\delta_{k+1}\le\delta_k`$ for every $`k\ge N`$ (F020). In [`paper/main.tex`](paper/main.tex) this tail theorem is written as a proof sketch. The constant $`1/3`$ is explicit and is not claimed to be optimal.
-- **Boundary blow-up restores feasibility from every start.** If $`f`$ tends to $`+\infty`$ at every finite boundary point, the open unit Dikin ellipsoid lies in the domain, every damped trajectory is feasible, and the same threshold $`1/3`$ applies from every start (F021).
+- **Tail convexity for an existing trajectory.** F020 gives $`1/3`$. The [independent proof](notes/research/damped-sharp.md) raises this to the sharp threshold $`1`$.
+- **Boundary blow-up restores feasibility from every start.** If $`f`$ tends to $`+\infty`$ at every finite boundary point, the open unit Dikin ellipsoid lies in the domain, every damped trajectory is feasible, and the historical threshold $`1/3`$ applies from every start (F021).
 
 Revoked F008, F013, F014, and F019 are not premises. F008 and F013 stated $`1/3`$ as a universal threshold that did not require the trajectory to exist already. Those four records are unrelated to exact-line-search facts that share the same labels.
 

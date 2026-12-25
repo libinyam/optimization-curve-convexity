@@ -1,0 +1,75 @@
+"""Exploratory midpoint transcription, no guarantee of feasibility or optimality.
+
+Run with NumPy and CasADi (tested with 3.8.2), using the bundled IPOPT
+solver. No number from this experiment is used by the proofs.
+"""
+
+import casadi as ca
+import numpy as np
+
+
+def relaxation(n, orthogonal):
+    opt = ca.Opti()
+    lam = opt.variable()
+    opt.minimize(lam)
+    opt.set_initial(lam, 0.845)
+    opt.subject_to(opt.bounded(0.7, lam, 0.999))
+    t = np.linspace(0, 1, n + 1)
+    a = lam * (1 - ca.DM(t).T)
+
+    def variable(values):
+        row = opt.variable(1, len(values))
+        opt.set_initial(row, values)
+        return row
+
+    # z is the signed transverse gradient component in the chosen frame.
+    z = variable(0.65 * (1 - (1 - t) ** 2))
+    D = variable(0.35 * (1 - (1 - t) ** 2))
+    U = variable(2.8 * (1 - t))
+    V = variable(1 + 0.4 * t)
+    u = variable(-0.5 + 1.5 * np.minimum(1, t[:-1] * 1.6))
+    b = variable(0.6 + 0 * t[:-1])
+    c = variable(0.5 - t[:-1])
+    for row in [u, c]:
+        opt.subject_to(opt.bounded(-1, row, 1))
+    opt.subject_to((1 + c) * (1 + u) >= b * b)
+    opt.subject_to((1 - c) * (1 - u) >= b * b)
+
+    def mid(x):
+        return (x[:, 1:] + x[:, :-1]) / 2
+
+    def ode(x, f):
+        opt.subject_to((x[:, 1:] - x[:, :-1]) * n * (1 + mid(a) * u) == lam * f)
+
+    ode(z, 2 * mid(a) * b - c * mid(z))
+    ode(D, mid(a))
+    ode(U, -1 + u * mid(U) - 2 * b * mid(V))
+    ode(V, c * mid(V))
+    opt.subject_to(z[0] == 0)
+    opt.subject_to(D[0] == 0)
+    # Numerical search box only. These cutoffs are not universal bounds.
+    for lo, row, hi in [(-12, U, 12), (0.01, V, 12), (0, D, 1.5), (-2, z, 2)]:
+        opt.subject_to(opt.bounded(lo, row, hi))
+    R = ca.sqrt(U * U + V * V)
+    opt.subject_to(a * U + z * V - R + ca.log(1 + R) + D >= 2 * D[-1])
+    if orthogonal:
+        opt.subject_to(U[-1] == 0)
+        opt.subject_to(z[-1] >= V[-1] / (1 + V[-1]))
+    opt.solver(
+        "ipopt",
+        {"print_time": False},
+        {"sb": "yes", "print_level": 0, "max_iter": 400, "tol": 1.0e-9},
+    )
+    solution = opt.solve()
+    print(
+        n,
+        "two rays" if orthogonal else "free endpoint",
+        opt.stats()["return_status"],
+        f"{solution.value(lam):.8f}",
+    )
+
+
+if __name__ == "__main__":
+    for n in [60, 120, 240]:
+        for orthogonal in [False, True]:
+            relaxation(n, orthogonal)

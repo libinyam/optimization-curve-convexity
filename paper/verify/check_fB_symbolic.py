@@ -1,7 +1,7 @@
 """Exact symbolic verification
 
-For the remaining hard identities after the first PASS block, prefer
-check_fB_remaining.py (cancels substituted building blocks before combining).
+The independent research revision cancels each substituted building block
+before combining, following check_fB_remaining.py. All tests are retained.
 
 Exact symbolic verification (sympy) of the algebraic identities behind F021/F025:
 closed-form Newton direction, the limiting 2-cycle on y=0, Psi_t=9-5sqrt3, X_x=2-sqrt3, Y_x=0,
@@ -70,16 +70,23 @@ check("Psi_t(alpha,0) = 9-5sqrt3", Pt.subs(sub_a) - (9 - 5*s3))
 check("Psi_t(beta,0) = 9-5sqrt3", Pt.subs(sub_b) - (9 - 5*s3))
 
 def jets(sub):
-    Tx = -Px.subs(sub)/Pt.subs(sub); Ty = -Py.subs(sub)/Pt.subs(sub)
-    S1, S2, R0 = sig1.subs(sub), sig2.subs(sub), rho.subs(sub)
-    X0 = sub[x] + t0*S1
-    Xx = 1 + Tx*S1 + t0*sp.diff(sig1, x).subs(sub); Xy = Ty*S1 + t0*sp.diff(sig1, y).subs(sub)
-    Yx = Tx*S2 + t0*sp.diff(sig2, x).subs(sub); Yy = 1 + Ty*S2 + t0*sp.diff(sig2, y).subs(sub)
-    # Delta = B(Y-y) + log X + log(1-X-Y) - log x - log s + log(1+T rho); chain rule
-    W0 = 1 - X0; s0 = 1 - sub[x]
-    rx, ry = sp.diff(rho, x).subs(sub), sp.diff(rho, y).subs(sub)
-    Dx = B*Yx + Xx/X0 - (Xx + Yx)/W0 - 1/sub[x] + 1/s0 + (Tx*R0 + t0*rx)/(1 + t0*R0)
-    Dy = B*(Yy - 1) + Xy/X0 - (Xy + Yy)/W0 + 1/s0 + (Ty*R0 + t0*ry)/(1 + t0*R0)
+    def at(expr):
+        return sp.cancel(expr.subs(sub))
+
+    Pt0 = at(Pt)
+    Tx, Ty = sp.cancel(-at(Px)/Pt0), sp.cancel(-at(Py)/Pt0)
+    S1, S2, R0 = at(sig1), at(sig2), at(rho)
+    X0 = sp.cancel(sub[x] + t0*S1)
+    Xx = sp.cancel(1 + Tx*S1 + t0*at(sp.diff(sig1, x)))
+    Xy = sp.cancel(Ty*S1 + t0*at(sp.diff(sig1, y)))
+    Yx = sp.cancel(Tx*S2 + t0*at(sp.diff(sig2, x)))
+    Yy = sp.cancel(1 + Ty*S2 + t0*at(sp.diff(sig2, y)))
+    W0, s0 = sp.cancel(1 - X0), 1 - sub[x]
+    rx, ry = at(sp.diff(rho, x)), at(sp.diff(rho, y))
+    Dx = sp.cancel(B*Yx + Xx/X0 - (Xx + Yx)/W0 - 1/sub[x] + 1/s0
+                   + (Tx*R0 + t0*rx)/(1 + t0*R0))
+    Dy = sp.cancel(B*(Yy - 1) + Xy/X0 - (Xy + Yy)/W0 + 1/s0
+                   + (Ty*R0 + t0*ry)/(1 + t0*R0))
     return dict(X0=X0, Xx=Xx, Xy=Xy, Yx=Yx, Yy=Yy, Dx=Dx, Dy=Dy, R0=R0)
 
 Ja, Jb = jets(sub_a), jets(sub_b)

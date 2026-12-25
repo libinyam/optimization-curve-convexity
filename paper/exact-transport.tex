@@ -1,0 +1,167 @@
+\subsection{Stopping partway along a ray}\label{sec:transport}
+
+\begin{theorem}\label{thm:transport}
+For exact search on an existing trajectory, if $\lambda_N\le4/5$, then
+for all $k\ge N$,
+\[
+ 2r_{k+1}\le r_k,\qquad \delta_{k+1}\le\delta_k.
+\]
+\end{theorem}
+\begin{proof}
+For a threshold $T$, suppose a smaller threshold is already proved.
+It suffices, for each starting decrement between the two, to show
+$r_+\le\delta$ and $r_+<2\omega(T)$. Indeed the latter strict bound
+then persists by monotonicity, so even any subsequent step with
+$\lambda>T$ decreases the objective by more than half the residual.
+At the smaller threshold we can invoke its theorem directly. The
+desired comparison follows from $\delta_+\le r_+\le\delta$.
+
+Use the clock $-a$ and variables $z,D$ of Theorem~\ref{thm:tail}.
+At an intermediate point the remaining decrease is at least $\omega(a)$
+by the scalar damped comparison along the rest of the ray. The residual
+there is at most
+\[
+ R_a(z)=\omega_*(\sqrt{a^2+z^2})
+\]
+whenever $a^2+z^2<1$. This function is increasing and convex in $z\ge0$.
+
+\paragraph{Affine bounds.}
+For $A>0$, $r=0$ or $1$ and primes in the clock $-a$, we have
+$Az'-rD'\le p$ if
+\[
+ (1-a)p+ra\ge Az,\qquad
+ p+ra\ge\big\|(2Aa,Az-ap)\big\|_2. \tag{E3}
+\]
+This is (E1) by scaling. Signed $p$ is allowed since the second test
+implies $p+ra\ge -Az-ap$, covering $M=I$ as well.
+On a mesh of $1/5000$ from $a=T$ downward use continuous piecewise
+affine $Z,A,B$, starting $Z=B=0$. For $Z$ take $r=0$, $A=1$,
+$z=Z$, $p=Z'\ge0$ at both ends of each cell. Then $z\le Z$ as before.
+For $A,B$ use $r=1$ and $p=B'-A'z$. Test (E3) on the eight vertices
+of the box formed by the endpoint ranges of $a,A$ and $[0,\max Z]$
+on the cell. All expressions entering the two cone constraints are
+affine in each variable separately, hence the tests suffice throughout.
+Integration gives $D\ge Az-B$ since $(Az-D)'\le B'$. We impose
+$B'\ge0$ until the first observation point to cover starts below $T$.
+
+\paragraph{One point, $T=0.79$.}
+For $13/20<\lambda\le T$ stop at $a=1/2$. Then
+$D\ge\omega(\lambda)-\omega(1/2)>0.054$ since $D'=a/(1+ua)$.
+Use the three initial slopes $A(T)=0.7,1,1.4$.
+At $a=1/2$ the tests give $Z=0.4499847369$ and, writing
+$H(z)=\max(0.054,\max_i(A_i z-B_i))$ for the terminal lines,
+\[
+ R_{1/2}(z)<H(z)+0.189\quad(0\le z\le Z),\qquad
+ R_{1/2}(Z)<0.0945+2(0.207).
+\]
+The first comparison needs only endpoints and pairwise intersections
+by convexity. Since $\omega(1/2)>0.0945$ and $\omega(T)>0.207$,
+subtracting the remaining decrease gives both desired bounds.
+
+\paragraph{Multiple points, $T=0.8$.}
+Let $0.79<\lambda\le T$, $q=\delta$. At $a=0.6$ the tests give
+$R_{0.6}(Z)<0.519$, so $r_+<0.390<2\omega(T)$ since
+$\omega(0.6)>0.129$. Suppose $r_+>q$. Then $0.207<q<0.390$ and
+\[
+ D\ge2q-R_a(z),\qquad q\ge D+\omega(a). \tag{E4}
+\]
+Indeed the initial residual exceeds $2q$.
+
+We restart the affine bound at selected points. On an interval of
+possible $q$, keep $B$ affine in $q$. Choose affine functions $x(q)\ge0$
+and $C(q)$ such that
+\[
+ C\le Ax-B,\qquad C\le 2q-R_a(x).
+\]
+It suffices to test the endpoints of the interval by convexity of
+$R_a$. For $0\le m\le A$ we obtain $D\ge m(z-x)+C$. For $z\ge x$
+use the incoming line, and for $z\le x$ use (E4) and monotonicity.
+Thus replace $A,B$ by $m,mx-C$. Between restarts the increment of
+$B$ is independent of $q$ and its derivative may now have either sign.
+
+Use the following initial data.
+\[
+\begin{array}{c|ccc}
+ q&[0.207,0.317]&[0.317,0.340]&[0.340,0.390]\\
+ A(T)&0.90&1.15&1.40
+\end{array}
+\]
+At $a=0.60,0.58,\ldots,0.32$ take the following $1000m$ in order:
+\[
+ 900,690,540,430,340,260,210,160,120,95,74,53,33,15,0.
+\]
+At the final point $D\ge C$ and the endpoint tests give
+$C+\omega(0.32)>q$ throughout all three intervals, contradicting (E4).
+
+\paragraph{Reproduction.}
+The scripts \texttt{check\_exact\_checkpoint.py} and
+\texttt{check\_exact\_transport.py} in \texttt{checks/} propose piecewise
+affine data and verify (E3) by integers. For each restart, bisection
+proposes the crossing of the two bounds on $C$. Round $x$ to a multiple
+of $10^{-10}$ and round $Ax-B$ down on this grid, subtracting another
+$10^{-9}$ to obtain $C$. Both bounds are checked independently.
+For $R_a(x)<h$ round the norm up to $v<1$ and test
+$(1-v)\sum_{j=0}^{18}(v+h)^j/j!>1$ by rationals. The same exponential
+lower polynomial verifies the scalar constants. No floating-point
+accuracy assumption enters these acceptance tests.
+\end{proof}
+
+\begin{proposition}\label{prop:coupled}
+There is a closed two-dimensional example with
+$0.9623498<\lambda_0<0.96235$ and $\delta_1-\delta_0>5\cdot10^{-7}$.
+\end{proposition}
+\begin{proof}
+Put $k=1/1000$, $a=11/5$, $t=kxy$, $U=256k^3(x/a)^6$,
+$V=256k^3(ay)^6$. Start at $(1,1)$ on the positive quadrant for
+\[
+ f=-\log(xy)+t+t^2+(U+V)/30+0.103863868x+1.351445386y .
+\]
+Comparison with the tilted logarithms gives boundary blow-up and compact
+sublevels. In direction $(xP,yQ)$ the second derivative and half the
+third derivative are
+\begin{align*}
+ H&=hP^2+jQ^2+2(t+4t^2)PQ,\\
+ T&=(-1+2U)P^3+(-1+2V)Q^3+6t^2(P^2Q+PQ^2),
+\end{align*}
+where $h=1+2t^2+U$, $j=1+2t^2+V$. Then
+$\sqrt{hj}\ge M=1+2t^2+256t^3>t+4t^2$, giving positive definiteness.
+Rescale and interchange labeled components as necessary to have
+$\sqrt h|P|=1$, $\sqrt j|Q|=p\in[0,1]$. For
+$L=\max(77/100,1/(1+3t^2))$ one has $|2U-1|/h^{3/2}\le L$ and
+likewise for $V$. For $U\le1/2$ use $(1+2t^2)^{3/2}\ge1+3t^2$.
+Otherwise maximize $(2U-1)/(1+U)^{3/2}$ at $7/2$.
+Thus $|T|\le L(1+p^3)+6t^2(p+p^2)/M$ and by the tangent at one,
+$H^{3/2}\ge1+3p^2/2-3(t+4t^2)p/M$. It suffices to check
+\[
+ (1+3p^2/2-L(1+p^3))M-(3t+18t^2)p-6t^2p^2\ge0.
+\]
+For each choice defining $L$, clear denominators and write the result
+as $bp^3+cp^2+dp+e$ with $b\le0$, $e\ge0$. On $[0,1/10]$ use
+$bp^3\ge bp^2/10$ and check $c+b/10\ge0$ and
+$4(c+b/10)e-d^2\ge0$. On $[1/10,1]$ check the polynomial directly.
+The script \texttt{checks/check\_exact\_witness.py} maps $t$ to
+$t/(1+t)$, clears the denominator, rescales the $p$ interval to
+$[0,1]$ and checks nonnegative Bernstein coefficients after at most
+six bisection levels. This proves global self-concordance.
+
+The same script checks $\lambda_0^2$. The first ray derivative changes sign
+on $[1.52124989,1.52124992]$. Rational intervals
+enclose $X_1$ and its Newton direction $d_1$. The feasible competitor
+$Y=X_1+2.840976d_1$ gives
+$2f(X_1)-f(X_0)-f(Y)>5\cdot10^{-7}$ using the logarithm estimate
+of Example~\ref{ex:upper} with 50 terms. Exact search gives at least
+this violation.
+\end{proof}
+
+\begin{remark}
+In the closed class it suffices to search the plane for the infimum
+initial decrement admitting a first-comparison violation. Restrict to
+the affine span through the initial point generated by the first two
+Newton directions. At each point the Newton equation still holds
+against every test direction in that span, preserving the decrement and
+both exact searches. Closedness and compact sublevels pass to the slice,
+and a line would terminate in one step. For one-step residual halving
+instead, span the initial Newton direction and the displacement to the
+minimizer. These reductions alone do not address a violation later in
+the trajectory.
+\end{remark}
