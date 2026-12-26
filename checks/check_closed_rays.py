@@ -6,8 +6,12 @@ from pathlib import Path
 from check_coupled_rays import data, coefficients, split, boxes, log_hi, z_bounds
 
 
-def one(path, top, lo, hi, mu, v, *, bottom=Q(".844"), orthogonal=True):
+def one(
+    path, top, lo, hi, mu, v, *, bottom=Q(".844"), orthogonal=True, trial=None, cap=Q(1)
+):
     alpha, beta, rho, fee = map(Q, [".37", ".39", ".27", ".27843"])
+    if trial is not None:
+        alpha, beta, rho, fee = trial
     s2 = alpha**2 + beta**2
     z = s2 * 10**24
     r = Q(isqrt(z.numerator // z.denominator) + 1, 10**12)
@@ -17,7 +21,7 @@ def one(path, top, lo, hi, mu, v, *, bottom=Q(".844"), orthogonal=True):
 
     # With the true minimizer as comparator, t=R/(1+R) has a finite
     # domain restriction from the starting distance and arc length.
-    tmax = Q(1) if orthogonal else 1 - (1 - top) ** 2
+    tmax = cap if orthogonal else 1 - (1 - top) ** 2
 
     def closed(s, t, w, co, i, h, mode, m):
         t *= tmax
