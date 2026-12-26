@@ -8,7 +8,7 @@ import casadi as ca
 import numpy as np
 
 
-def relaxation(n, orthogonal, *, trials=None, cubic=False):
+def relaxation(n, orthogonal, *, trials=None, cubic=False, dual=False):
     opt = ca.Opti()
     lam = opt.variable()
     opt.minimize(lam)
@@ -70,28 +70,44 @@ def relaxation(n, orthogonal, *, trials=None, cubic=False):
         for r in [0.0, 0.1, 0.2, 0.3, 0.4, 0.5]:
             k = ca.sqrt(lam**2 + ((z[-1] + r) * V[-1] / V[0]) ** 2)
             opt.subject_to(D[-1] >= k - ca.log(1 + k) + r + np.log1p(-r))
-        if trials == "both":
+        if trials == "both" or dual:
             rho = variable(0 * t + 1)
             L = variable(t)
             opt.subject_to(rho[0] == 1)
             opt.subject_to(L[0] == 0)
             ode(rho, -mid(rho) * u)
             ode(L, mid(rho))
-            x, y = -0.44, 0.51
-            norm = np.hypot(x, y)
-            S = L[-1] + x * rho[-1] - y * (U[0] - L[-1]) / V[-1]
-            T = y * V[0] / V[-1]
-            k = ca.sqrt(S * S + T * T)
-            opt.subject_to(
-                -D[-1]
-                + z[-1] * y
-                + lam * S
-                - norm
-                - np.log1p(-norm)
-                - k
-                + ca.log(1 + k)
-                >= 0
-            )
+            if trials == "both":
+                x, y = -0.44, 0.51
+                norm = np.hypot(x, y)
+                S = L[-1] + x * rho[-1] - y * (U[0] - L[-1]) / V[-1]
+                T = y * V[0] / V[-1]
+                k = ca.sqrt(S * S + T * T)
+                opt.subject_to(
+                    -D[-1]
+                    + z[-1] * y
+                    + lam * S
+                    - norm
+                    - np.log1p(-norm)
+                    - k
+                    + ca.log(1 + k)
+                    >= 0
+                )
+            if dual:
+                # Use the endpoint envelopes on each gradient chord to X1.
+                # The strictly positive distance avoids the zero chord at X1.
+                for i in range(0, n, max(1, n//20)):
+                    length = (L[-1] - L[i]) / rho[i]
+                    ratio = V[-1] / V[i]
+                    along = a[i] * length
+                    M = ca.sqrt(a[i]**2 + (z[-1]*ratio-z[i])**2)
+                    N = ca.sqrt((a[i]*rho[-1]/rho[i])**2
+                        + (z[-1]-z[i]/ratio+a[i]*(length-U[i])/V[-1])**2)
+                    product = M * N
+                    opt.subject_to((M+N-along)*(M+N+product) <= 4*product)
+                    opt.subject_to((M+N+along)*(M+N-product) <= 4*product)
+                    opt.subject_to(M-N <= product)
+                    opt.subject_to(N-M <= product)
     opt.solver(
         "ipopt",
         {"print_time": False},
@@ -101,6 +117,7 @@ def relaxation(n, orthogonal, *, trials=None, cubic=False):
     print(
         n,
         trials or ("two rays" if orthogonal else "free endpoint"),
+        *(["dual envelopes"] if dual else []),
         opt.stats()["return_status"],
         f"{solution.value(lam):.8f}",
     )
@@ -112,8 +129,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--closed", action="store_true")
     parser.add_argument("--cubic", action="store_true")
+    parser.add_argument("--dual", action="store_true")
     args = parser.parse_args()
-    if args.cubic:
+    if args.dual:
+        for trial in ["forward", "both"]:
+            relaxation(80, True, trials=trial, dual=True, cubic=args.cubic)
+    elif args.cubic:
         relaxation(80, True, trials="both", cubic=True)
     elif args.closed:
         for trials in ["forward", "both"]:

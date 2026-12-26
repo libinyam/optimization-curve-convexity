@@ -42,12 +42,22 @@ For the remaining weight $\alpha$ use the single curve $p=1$,
 $\kappa=1$, with this same new $b$. Its endpoint depth is
 $L^2/2$, so the vertical estimate from (P) gives
 $\lambda_1\le g(L)+L^2/2+9L^4/4+o(L^4)$ on this curve.
-All curves are feasible by the same slope argument, and (SH) holds
-for the single curve as well: the vertical integrals up to any
-one depth are bounded using the full family of depths on that
-vertical segment. The depth at $p=1$, $\kappa=1$ is below the maximum
-sampled depth for small $\lambda$. As in (U) set $\kappa=1$ after evaluating the
-leading term. Use the new mixture for all brackets.
+All curves are feasible by the same slope argument. To check (SH)
+on the single curve, write $d(x)=(x-x_*)_+^2/(2b^2)$ and
+$E(x,s)=|T_{xxy}(x,-s)-1|+|T_{yyy}(x,-s)+1|$. Since
+$1/\kappa<2$ for small $\lambda$, the target depth $d(x)$ is in the
+original family $\kappa p d(x)$, $0\le p\le2$. A change of
+variables in the nonnegative integral gives
+$$
+ \int_0^L\int_0^{d(x)}E(x,s)\,ds\,dx
+ \le \kappa\|d\|_\infty
+       \int_0^2\int_0^L E(x,\kappa p d(x))\,dx\,dp
+ =o(L^3).
+$$
+The depths are zero for $x\le x_*$, so no division by zero is
+needed. Together with the zero-depth estimates this proves (SH)
+for the single curve. As in (U) set $\kappa=1$ after evaluating
+the leading term. Use the new mixture for all brackets.
 
 The subtracted coefficient of $h$ is now
 $(1+\alpha)L+(1-\alpha)x$, from combining (Q) for the ratio with

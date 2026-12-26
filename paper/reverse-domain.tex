@@ -1,0 +1,184 @@
+\subsection{A smaller state domain for reverse comparisons}
+\begin{proposition}\label{prop:reverse-domain}
+Assume an attained global minimum and two successive attained exact
+Newton searches, with $\lambda\in[0.873,0.875]$. If their decreases
+satisfy $\delta_1>q=\delta_0$, then in the notation of (C) with
+$Y=X_2$ one has
+\[
+ 0.31<q<0.57,\qquad 0.5<V_1<2.66,\qquad
+ \frac{R}{1+R}<0.904,\quad
+ \frac{R}{1+R}\le 1-\frac{1-a}{3.66}
+\]
+along the first ray. In addition let $W$ satisfy
+$X_1-\kappa e_1-X=W e$ with $\kappa=0.329$. If $q\le0.43$,
+then throughout the first ray
+\[
+ \frac{(1-\kappa)a}{1+a}-\kappa
+ \le W\le\frac{(1+\kappa)a}{1-a}-\kappa,\qquad W<0.88.
+\]
+These state restrictions do not require boundary blow-up.
+\end{proposition}
+\begin{proof}
+For the residual bound use (C) with $Y=x^\star$, $k=1$ and
+$m=b_0=0.57$. The 16-interval table \texttt{reverse-cap.txt}
+gives $r_1\le0.57$ with no terminal angle restriction, in 1321
+Bernstein boxes. The cost bound gives $q>0.31$. On the second ray
+write its relative curvature as $h_2(t)$ in the unit direction at
+the beginning of that ray. Stationarity gives
+$\delta_1=\int_0^{V_1} t h_2(t)\,dt$.
+The lower curvature model implies
+$\delta_1\ge\log(1+V_1)-V_1/(1+V_1)$, which exceeds $0.57$ at
+$V_1=2.66$. If $V_1\le0.5$, the upper curvature model gives
+$\delta_1\le 1-\log 2<0.31$. The first radius cap follows from
+the midpoint inequality with $r_1\le0.57$. For the other cap,
+$\dot R\ge-1-R$ and the remaining arc length is at most
+$-\log(1-a)$, so $1+R\le(1+V_1)/(1-a)$.
+
+For the axial state, normalize the horizontal direction at the
+current $X$ to have unit curvature. Let $T$ denote the remaining
+distance to $X_1$ in this coordinate, $h(t)$ the line curvature
+and $\rho=h(T)^{-1/2}$. Then
+\[
+ a=\int_0^T h(t)\,dt,\qquad
+ q-D=\int_0^T t h(t)\,dt,\qquad W=T-\kappa\rho .
+\]
+The scalar inequalities $a/(1+a)\le T\le a/(1-a)$ and
+$1-T\le\rho\le1+T$ give the first two bounds on $W$.
+
+\paragraph{A lower bound for the remaining decrease.}
+Write $p(t)=h(t)^{-1/2}$. It is positive and 1-Lipschitz with
+endpoints $1,\rho$. Thus
+$\max(1-t,\rho-T+t)\le p(t)\le\min(1+t,\rho+T-t)$,
+which in particular gives
+\[
+ \frac{1}{1+a}\le\rho\le\frac{1}{1-a},\qquad
+ T_{\min}=1+\rho-\frac4{1+1/\rho+a}
+ \le T\le \frac4{1+1/\rho-a}-1-\rho=T_{\max}.
+\]
+These distance formulas follow by integrating the reciprocal squares
+of the endpoint envelopes. If a lower endpoint envelope reaches zero,
+it imposes no finite upper bound on the gradient integral, and the
+inequality $T\ge T_{\min}$ is already true.
+
+For fixed $a,\rho,T$, clip $t+k$ to the endpoint envelopes. Vary
+$k$ over $[\rho-T,1]$ so that the reciprocal square of the clipped
+profile has integral $a$. The extreme profiles at these two
+parameter endpoints give the largest and smallest gradient
+integrals, using limits if an endpoint envelope reaches zero.
+Since $p(t)-(t+k)$ is nonincreasing, the actual $p$ crosses the
+clipped profile from above to below at most once in sign.
+The actual $h$ therefore shifts mass to later times, with the same
+total mass, so its first moment is at least the moment of the
+clipped profile. This is the endpoint-envelope method for scalar
+interpolation specialized to the remaining Newton search. The
+underlying univariate interpolation principle appears in
+\cite{RBHG}.
+
+Put $d=(T+\rho-1)/2$, $C=a+1-1/\rho$ and
+$P=d/2+\sqrt{d^2/4+2d/C}$ for $d,C>0$. The clipped profile has
+slopes $-1,+1,-1$ with middle segment ranging from $P-d$ to $P$.
+Its reciprocal square integrates to $a$ since
+$(P-d)P=2d/C$. Integrating the first moment gives
+\[
+ q-D\ \ge\ a+\log\rho+\frac{2d}{\rho}-\frac{4d}{P}. \tag{AX}
+\]
+The degenerate purely decreasing profile has $C=d=0$ and the
+last term is zero. In the feasible range $P\ge\rho$.
+Differentiating $p_*=P-d$ with respect to $d$ gives
+$C p_*'=2p_* /(P(2p_*+d))$, hence the right side of
+(AX) is nondecreasing in $T$ with $a,\rho$ fixed.
+All clipped profiles used here are Lipschitz. The bound applies
+to the original $C^3$ objectives whether or not the sharp
+scalar profile has a curvature derivative at each breakpoint.
+
+For $a\le0.45$ the earlier upper bound on $W$ is below $0.88$.
+For larger $a$, if $W\ge0.88$ then one can use
+$T=\max(T_{\min},0.88+\kappa\rho)$ in (AX) when it does not
+exceed $T_{\max}$. The remaining cost is at most
+$0.43-\omega(0.873)+\omega(a)$ because
+$D\ge\omega(\lambda)-\omega(a)$ in the $-a$ clock.
+The code compares these bounds over the full two-dimensional
+$(a,\rho)$ rectangle. The common $a$ cancels. For interval
+evaluation it uses $4d/P=8/(1+\sqrt{1+8/(Cd)})$ and the value
+zero at $Cd=0$. All 8168 terminal boxes are excluded by rational
+tests of distance feasibility or cost. The code also verifies
+the logarithmic margins for the two radius bounds.
+\end{proof}
+
+\paragraph{Propagating terminal geometry.}
+For any prescribed interval $V_1\in[v_-,v_+]$ within the state
+domain the following bounds hold:
+\[
+ \begin{gathered}
+ v_-(1-a)\le V\le v_+/(1-a),\qquad
+ \frac{R}{1+R}\le1-\frac{1-a}{1+v_+},\\
+ \frac{a}{1+a}-VB(a)\le U\le\frac{a}{1-a}+VB(a),\qquad
+ \frac{\kappa}{1+a}-VB(a)\le U-W\le\frac{\kappa}{1-a}+VB(a),
+ \end{gathered}
+\]
+where $B(a)=(1-a)^{-2}-1$.
+Indeed $\dot V=cV$ bounds the $V$ ratio by the exponential of
+the remaining arc length $s\le-\log(1-a)$.
+In backward arc length $U'=1-uU+2bV$ with initial value zero.
+The constant term gives the remaining longitudinal distance $T$.
+The mixed term has magnitude at most
+$\int_0^s 2V e^{2(s-\tau)}\,d\tau=V(e^{2s}-1)$, once bounding
+earlier $V$ by the current $V$ and once bounding the longitudinal
+integrating factor. For $U-W$ the constant term disappears and
+the initial value is $\kappa$. Its homogeneous factor is the
+scalar endpoint-to-current tangent ratio, bounded between
+$1/(1+a)$ and $1/(1-a)$ by integrating $-u/(1+ua)$ in $a$.
+
+\paragraph{Retaining the decrease at the comparison point.}
+Write $t=R/(1+R)$, $t_*=0.904$ and
+$\psi(t)=\log((2-t)^2/(4(1-t)))$. If the first comparison fails,
+$r(X)\le r_1+q-D$ and $r(Y)<r_1-q$. The midpoint model from
+Theorem~\ref{thm:midpoint} therefore gives
+$\psi(t)<1.14-D$. Since $dD/(-da)=a/(1+ua)$ and $|u|\le1$,
+\[
+ D\ \ge\ \int_a^\lambda \frac{b}{1+b}\,db
+ \ \ge\ \frac{(\lambda^2-a^2)}{2(1+\lambda)}
+ \ \ge\ D_-(a):=\max\left\{0,\frac{0.873^2-a^2}{2(1+0.873)}\right\}.
+\]
+The last inequality uses monotonicity in $\lambda\ge a$.
+The function $\psi$ is convex and
+$\psi'(t_*)=t_*/((1-t_*)(2-t_*))>0$.
+Since $\psi(t_*)>1.14$, its tangent gives the rational bound
+\[
+ t<t_*-\frac{D_-(a)}{\psi'(t_*)}.
+ \tag{MC}
+\]
+The proof requires only attainment and a feasible segment to $Y$.
+
+\begin{theorem}\label{thm:midpoint-refinement}
+Consider exact Newton search with a global minimizer and attained
+ray minima. Suppose $\lambda_N\le0.873125$ and the open ball of
+radius $0.567$ in the Hessian norm at $X_N$ lies in the domain.
+Then $\delta_{j+1}\le\delta_j$ for every $j\ge N$. In particular
+the conclusion holds for closed objectives.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:midpoint} covers $\lambda_N\le0.873$ and also
+gives the conclusion for $j\ge N+1$ throughout the larger interval.
+It remains to exclude a strict increase of the first comparison.
+Proposition~\ref{prop:reverse-domain} gives $q\in(0.31,0.57)$
+and $V_1\in(0.5,2.66)$. On each spline interval replace the
+radius bound in Theorem~\ref{thm:midpoint} by
+\[
+ t\le\min\left\{t_*-\frac{D_-(a)}{\psi'(t_*)},\
+                 1-\frac{1-a}{3.66}\right\},
+\]
+evaluated at the largest $a$ in the interval. Both bounds are
+nondecreasing. Add the constant $1/20000$ to the fifth comparison
+spline and keep the other splines, with step length in the
+$a$ coordinate rescaled to $0.873125/18$, and the same forward
+trial, which is feasible by the initial ball assumption.
+During subdivision exclude motion boxes violating either radius
+bound or the enclosing intervals for $V$ and $U$ above. The
+derivative polynomial, endpoint tests and starting comparison
+are verified by the same Bernstein tests as before. There are
+63881 terminal boxes across the ten cost intervals, the last of
+which now ends at $0.57$. The checker
+\texttt{check\_midpoint\_refinement.py} verifies all boxes and
+the auxiliary state bounds. This rules out the first increase.
+\end{proof}

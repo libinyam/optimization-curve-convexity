@@ -62,3 +62,50 @@ The exponent and tilts were chosen experimentally. The proof uses only
 the given finite rational checks and makes no claim of optimality of
 the extension. The earlier $m=18$ examples and their checks remain
 available.
+
+## Largest shift in this polynomial family
+
+The optimal shift of a standard self-concordant extension of this
+form is exactly $729/7192$. This holds over all integers $m\ge0$
+and all positive weights $t$ in $-\log(xy+tP(x)P(y))$.
+
+Write $t_{\rm opt}=1/[u(u-1)]$ and $r=t/t_{\rm opt}$. The shift
+is $\eta=t_{\rm opt}r/(1+r)^2$. Its unconstrained maximum
+$t_{\rm opt}/4$ is increasing in $m$ and equals $729/7192$ at
+$m=25$. To rule out $\eta\ge729/7192$ with $m\ge26$, consider
+the slice through the mixed region and send $y$ to infinity.
+Up to an additive constant, its first three axial derivatives
+converge to those of $-\log A(x)$, with $A=x+\sigma P(x)$ and
+$\sigma=tu=r/(u-1)$. At $x_m=1-5/[4(m+1)]$ put
+$$
+ H=(A')^2-AA'',\qquad
+ C=-2(A')^3+3AA'A''-A^2A'''.
+$$
+A negative value of $4H^3-C^2$ in this limit yields a violation
+at a finite $y$.
+
+For $26\le m\le71$, the jet formulas above make
+$4H^3-C^2$ a polynomial of degree at most six in $r$. Bisect
+on a rational grid of spacing $10^{-4}$ to find $a\in(0,1)$
+such that $t_{\rm opt}a/(1+a)^2<729/7192$. The enlarged
+candidate interval for $r$ is $[a,1/a]$. Each of the 46 polynomials
+has all seven Bernstein coefficients strictly negative on its interval.
+
+For $m\ge72$, the shift constraint and $t_{\rm opt}\le1/2$ first
+give $0.39<r<100/39$, hence $1/3<\sigma<8/3$ since
+$2<u\le15/7$. The tangent to $P$ at $1$ gives
+$P(x_m)\ge u x_m-1\ge9/10$. Thus $A\ge(9/10)(1+\sigma)$,
+$0<A'\le1+(15/7)\sigma$ and $A''\ge0$. The logarithmic
+derivative of $(1+u_*\sigma)^3/[\sigma(1+\sigma)^2]$ for
+$u_*=15/7$ has the sign of $(2u_*-3)\sigma-1$. The maximum
+on $[1/3,8/3]$ is at an endpoint and is below $9$. It follows
+that $(A')^3/(A^2\sigma)<100/9$. Also
+$$
+ x_m^m\ge e^{-5m/(4m-1)}>1/4,\qquad
+ -P'''(x_m)>5m/8\ge45>400/9.
+$$
+So $-A^2 A'''>4(A')^3$ and $C>2(A')^3$. Since $H\le(A')^2$,
+the gap is strictly negative. This obstruction limits the
+polynomial family and leaves other closed extensions open.
+
+    python3 checks/check_extension_limit.py

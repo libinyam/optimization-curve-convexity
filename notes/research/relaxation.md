@@ -189,3 +189,37 @@ fit gives no exclusion theorem for these families. In the
 $m=26,27$ did not pass the same mixed-region coefficient checks at
 $t=1/(u(u-1))$. The accepted $m=25$ data are certified independently
 of the numerical proposals.
+
+## Dual endpoint envelopes in the sampled comparison
+
+For an intermediate first-ray point put
+$L_r=(L_1-L)/\rho$, $\rho_r=\rho_1/\rho$ and $B=V_1/V$.
+For the chord from its gradient to the terminal gradient the two
+dual lengths and the pairing in the [dual endpoint test](dual-endpoints.md)
+are
+$$
+ M^2=a^2+(z_1B-z)^2,\quad
+ N^2=(a\rho_r)^2+(z_1-z/B+a(L_r-U)/V_1)^2,\quad \Pi=aL_r .
+$$
+Here $w_1=(L_r-U)e/V_1+w/B$ in the moving frame, where $w$
+is the transverse unit vector.
+The scalar reciprocal curvature endpoint feasibility and gradient
+integral bounds give
+$$
+ |M-N|\le MN,\quad (M+N-\Pi)(M+N+MN)\le4MN,\quad
+ (M+N+\Pi)(M+N-MN)\le4MN .
+$$
+The last condition is automatic if $M+N-MN\le0$. Otherwise it
+follows by integrating the upper curvature envelope from the two
+ends of the dual chord.
+
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 experiments/relaxed_rays.py --dual
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 experiments/relaxed_rays.py --dual --cubic
+
+On the 80-cell grid the dual tests increased the local objective
+with forward trials from 0.87504160 to 0.87717948
+(0.87736331 with the sampled cubic constraints). The tested
+reverse trial kept its previous objective, 0.88259459
+(0.88288339 with sampled cubics). These are numerical comparisons
+of relaxations. No bound on the optimal Newton threshold follows
+from their solver objectives.
