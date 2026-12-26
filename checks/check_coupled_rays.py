@@ -148,16 +148,16 @@ def inverse(n):
     )
 
 
-def coefficients(co, i, h, mode, m):
+def coefficients(co, i, h, mode, m, evaluate=data):
     grid = [
-        data(Q(k, 2), Q(j, 3), Q(l - 4, 4), co, i, h, mode, m)
+        evaluate(Q(k, 2), Q(j, 3), Q(l - 4, 4), co, i, h, mode, m)
         for k, j, l in product(range(3), range(4), range(9))
     ]
     den = lcm(*(v.denominator for row in grid for v in row))
     A = np.array(
         [[v.numerator * (den // v.denominator) for v in row] for row in grid],
         dtype=object,
-    ).reshape(3, 4, 9, 8)
+    ).reshape(3, 4, 9, len(grid[0]))
     for j, n in enumerate([2, 3, 8]):
         A = np.moveaxis(np.tensordot(inverse(n), A, axes=(1, j)), 0, j)
     return A
@@ -213,8 +213,13 @@ def boxes(C, typ, box, zs, minv, bottom, level=0):
     return count
 
 
-def run(file, mode, bottom, top, m, minv):
-    assert (mode - 1) * (bottom - log_hi(1 + bottom)) + m >= minv
+def run(file, mode, bottom, top, m, minv, *, orthogonal):
+    lower = bottom - log_hi(1 + bottom)
+    if file.name == "after_cost.txt":
+        # Only failures are being excluded, after proving their 0.31 cost.
+        assert mode == 2 and m == 0 and bottom >= Q(".84") and top <= Q(".88")
+        lower = max(lower, Q(".31"))
+    assert (mode - 1) * lower + m >= minv
     rows = [list(map(Q, line.split())) for line in Path(file).read_text().splitlines()]
     n = len(rows) - 2
     assert all(len(row) == 7 for row in rows)
@@ -229,7 +234,7 @@ def run(file, mode, bottom, top, m, minv):
         if i == 0:
             C = A[0:1, :, :, 5:6]
             sub = [(Q(0), Q(0))] + box[1:]
-            if mode != 1:
+            if orthogonal:
                 C = split(C, 2)[0][:, :, -1:, :]
                 sub[2] = (Q(0), Q(0))
             total += boxes(C, "end", sub, zs, minv, bottom)
@@ -241,14 +246,21 @@ def run(file, mode, bottom, top, m, minv):
 
 if __name__ == "__main__":
     folder = Path(__file__).resolve().parent / "ray_certificates"
-    # Table, k, lambda interval, additive offset, pruning bound.
-    for name, k, lo, hi, m, b in [
-        ("orthogonal", "2", ".8", ".843", "0", ".212"),
-        ("residual", "1", ".8", ".868", ".59", ".59"),
-        ("cost_low", "3.5", ".84", ".88", "-.465", ".11"),
-        ("cost_high", "4", ".88", ".891", "-.62", ".125"),
+    # Table, k, lambda interval, additive offset, pruning bound, endpoint restriction.
+    for name, k, lo, hi, m, b, orthogonal in [
+        ("orthogonal", "2", ".8", ".843", "0", ".212", True),
+        ("residual", "1", ".8", ".868", ".59", ".59", False),
+        ("cost_low", "3.5", ".84", ".88", "-.465", ".11", True),
+        ("cost_high", "4", ".88", ".891", "-.62", ".125", True),
+        ("after_cost", "2", ".843", ".844", "0", ".31", True),
+        ("halving", "2", ".8", ".825", "0", ".212", False),
+        ("cap", "1", ".8", ".825", ".446", ".446", False),
     ]:
+        if name == "cap":
+            assert Q(m) < 2 * (Q(hi) - log_hi(1 + Q(hi)))
         if Q(k) > 2:
             assert Q(m) == (2 - Q(k)) * Q(".31")
-        count = run(folder / (name + ".txt"), *map(Q, [k, lo, hi, m, b]))
+        count = run(
+            folder / (name + ".txt"), *map(Q, [k, lo, hi, m, b]), orthogonal=orthogonal
+        )
         print(name, count, "Bernstein boxes certified", flush=True)

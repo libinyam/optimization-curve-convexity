@@ -3,13 +3,14 @@
 Independent research supplement. Assumptions and notation follow the
 [Newton index](README.md). This proof uses the [earlier 4/5 theorem](exact-transport.md)
 and the [moving frame](damped-sharp.md). The [integer and rational checker](../../checks/check_coupled_rays.py)
-and [four coefficient tables](../../checks/ray_certificates/) accompany it.
+and [seven coefficient tables](../../checks/ray_certificates/) accompany it.
 
 **Theorem.** On every existing trajectory of exact Newton line search
 the following assertions hold. They also hold when boundary blow-up
 is dropped provided that the ray minima are attained.
 
-* If $\lambda_N\le0.843$, then $\delta_{j+1}\le\delta_j$ for all $j\ge N$.
+* If $\lambda_N\le0.825$, then $2r_{j+1}\le r_j$ for all $j\ge N$.
+* If $\lambda_N\le0.844$, then $\delta_{j+1}\le\delta_j$ for all $j\ge N$.
 * If $\lambda_N\le0.868$, then $\delta_{j+1}\le\delta_j$ for all $j\ge N+1$.
 * Every failure $\delta_N<\delta_{N+1}$ costs $\delta_N>0.31$.
   If also $\delta_{N+1}<\delta_{N+2}$, then $\delta_N>0.325$.
@@ -17,12 +18,11 @@ is dropped provided that the ray minima are attained.
 Consequently in the class allowing open restrictions, in each dimension
 at least two, the supremal universal tail threshold equals the infimum of
 initial decrements admitting a **first-comparison** violation. It belongs
-to $[0.843,0.867503)$ by the [explicit example](radial.md). We make no
-claim about attainment of the infimum. The second assertion precludes a
-smaller threshold caused by a later violation. For the closed subclass the
-sufficient bound is the same, but only the [closed example](exact-witness.md)
-supplies an upper bound here. The previous residual-halving guarantee
-through $4/5$ remains separate.
+to $[0.844,0.851311)$ by the [explicit example](triangle.md). We make no
+claim about attainment of the infimum. The delayed guarantee precludes a
+smaller threshold caused by a later violation. For closed objectives [the off-ray trial](closed-rays.md) gives a strictly larger threshold.
+The triangle example also violates residual halving, so the optimal
+halving threshold in the open class lies in $[0.825,0.851311)$.
 
 ## Four comparisons on the same first ray
 
@@ -224,12 +224,29 @@ since both failure indices have decrement greater than $0.843$.
 
 ## From one step to the whole tail
 
-The earlier $4/5$ theorem and the first and last two comparisons,
-together with the first large-decrement bound, show that every failure
-requires both $\lambda>0.843$ and $q>0.31$. Its starting residual
-therefore exceeds $0.62$. After one step from $0.8\le\lambda\le0.868$
+The earlier $4/5$ theorem, the first row, the two cost rows and the
+large-decrement bound imply that every failure requires $\lambda>0.843$
+and $q>0.31$. Its starting residual therefore exceeds $0.62$.
+
+Return now to (C) for $0.843\le\lambda\le0.844$, taking $Y=X_2$,
+$k=2$ and $m=0$. In the event of a failure, (D) holds with $b_0=0.31$
+because the cost bound just proved replaces $q\ge\omega(\lambda)$.
+The additional table after_cost.txt uses $T=0.844$, $n=22$. The same
+checker accepts all 9509 terminal boxes. Thus every failure in fact
+requires $\lambda>0.844$. After one step from $0.8\le\lambda\le0.868$
 the residual is at most $0.59$, precluding all later failures. For
-$\lambda<0.8$ use the earlier theorem. This proves all assertions.
+$\lambda<0.8$ use the earlier theorem.
+
+For the stronger residual assertion take $Y=x^\star$ throughout
+$0.8\le\lambda\le0.825$. Use (C) and (D) twice. The halving table
+uses $(k,m,b_0)=(2,0,0.212)$ with $n=22$ and 11559 terminal boxes.
+The cap table uses $(1,0.446,0.446)$ with $n=12$ and 1114 boxes.
+Both tables check the full angular interval at $a=0$, as the displacement
+to a minimizer need not be orthogonal to the first ray. They give
+$r_+\le q$ and $r_+\le0.446<2\omega(0.825)$, respectively. At any
+later step with decrement above $0.825$ the decrease therefore exceeds
+half the current residual. At smaller or equal decrements use the same
+comparison or the earlier $4/5$ theorem. This proves persistence.
 
 Run from the repository root with Python 3, NumPy and SymPy, with
 assertions enabled.

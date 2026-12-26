@@ -9,8 +9,8 @@ residual $r(x)=f(x)-f^\star$ at the start of the block.
 | Question | Result and proof |
 | --- | --- |
 | Fixed-step gradient descent | [Every fixed normalized step below 2 has a dimension-free bound. The sharp leading constant as the step approaches 2 is 1/2 in every fixed dimension at least two.](gradient-blocks.md) |
-| Exact-search tail | [Two rays give 0.843 from the current step and 0.868 from the next](coupled-rays.md). [Open obstruction below 0.867503](radial.md), [simpler shifted log](shifted-log.md), [closed obstruction below 0.96235](exact-witness.md) |
-| Exact-search residual halving | [Common comparison](exact-tail.md), [0.79](exact-checkpoint.md), [0.80](exact-transport.md), [sharp separable threshold between 0.94823090 and 0.94823092](separable.md) |
+| Exact-search tail | [Two rays give 0.844 from the current step and 0.868 from the next](coupled-rays.md). [Closedness strictly improves the guarantee to 0.86](closed-rays.md). [Open obstruction below 0.851311](triangle.md), [explicit square root and logarithm](radial.md), [simpler shifted log](shifted-log.md), [closed obstruction below 0.96235](exact-witness.md) |
+| Exact-search residual halving | [Common comparison](exact-tail.md), [0.79](exact-checkpoint.md), [0.80](exact-transport.md), [0.825 by free endpoint comparison](coupled-rays.md), [sharp separable threshold between 0.94823090 and 0.94823092](separable.md), [same sharp result for affine slices and hyperbolic barriers](slices.md) |
 | Exploratory calculation | [Relaxed ray control and its limitations](relaxation.md) |
 | Isolated failures | [A new proof of F019 and an asymptotic count on one separable logarithm](isolated.md) |
 | Simplex family | [The tilt criterion is necessary and sufficient, including the critical endpoint](simplex-sharp.md) |
@@ -48,7 +48,10 @@ Run from the repository root with Python 3, NumPy, SymPy and mpmath, with assert
     python3 checks/check_exact_transport.py
     python3 checks/check_exact_witness.py
     python3 checks/check_coupled_rays.py
+    python3 checks/check_closed_rays.py
     python3 checks/check_failure_cost.py
+    python3 checks/check_triangle.py
+    python3 checks/check_slice_identities.py
     python3 checks/check_radial.py
     python3 checks/check_shifted_log.py
     python3 checks/check_separable.py
@@ -57,7 +60,7 @@ Run from the repository root with Python 3, NumPy, SymPy and mpmath, with assert
     python3 paper/verify/check_fB_remaining.py
     cd paper && latexmk -pdf -halt-on-error main.tex
 
-The first twelve scripts check the new identities, rational witnesses,
+The first fifteen scripts check the new identities, rational witnesses,
 enclosures and finite polynomial tests. The other two recompute the
 first-order data on which the simplex proof builds.
 The archived controller and verifier records apply to their original
@@ -95,12 +98,12 @@ the full literature has not been established.
 
 ## Remaining work
 
-* The optimal exact-search tail threshold belongs to $[0.843,0.867503)$
+* The optimal exact-search tail threshold belongs to $[0.844,0.851311)$
   on existing trajectories if closedness is optional. The first comparison
   determines it. The corresponding interval with closedness imposed is
-  $[0.843,0.96235)$. It remains to test realizability of near-extremal
+  $[0.86,0.96235)$. It remains to test realizability of near-extremal
   contractions by the Hessian of a single function on a convex domain.
-* The sharp halving threshold for affine sums is known. The corresponding
+* The sharp halving threshold for affine slices and hyperbolic barriers is known. The corresponding
   sharp threshold for monotonicity of decreases is open.
 * The leading residual cost of exact search over all standard
   self-concordant objectives is unresolved. The simplex constant is

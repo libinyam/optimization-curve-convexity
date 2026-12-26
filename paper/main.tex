@@ -30,10 +30,12 @@
 \begin{abstract}
 We study strict increases in successive objective decreases for Newton
 methods on standard self-concordant functions. For attained exact line
-search, a decrement at most $0.843$ guarantees a convex tail. Without
-boundary blow-up the best threshold is below $0.867503$, and only
-the first comparison can determine it. For affine sums of scalar
-objectives the sharp residual-halving threshold lies between
+search, a decrement at most $0.844$ guarantees a convex tail. Without
+boundary blow-up the best threshold is below $0.851311$, and only
+the first comparison can determine it. Boundary blow-up strictly
+increases the threshold, to at least $0.86$. For affine slices of
+scalar sums and for hyperbolic logarithmic
+barriers the sharp residual-halving threshold lies between
 $0.94823090$ and $0.94823092$. A fixed
 separable logarithm admits arbitrarily many isolated failures. For
 the simplex barrier $-By-\log(xy(1-x-y))$, arbitrarily long consecutive
@@ -64,11 +66,14 @@ on standard self-concordant functions, the natural affine-invariant class for Ne
 In the plane the fixed function $x-\log x+y-\log y$ gives arbitrarily
 many isolated failures (Proposition~\ref{prop:isolated}).
 Theorem~\ref{thm:transport} guarantees residual halving up to $4/5$.
-Theorem~\ref{thm:rays} gives tail convexity up to $0.843$ and bounds
+Theorem~\ref{thm:rays} raises the halving guarantee to $0.825$, gives
+tail convexity up to $0.844$ and bounds
 the cost of each failure. Propositions~\ref{prop:coupled} and
-\ref{prop:radial} give distinct obstructions with and without
-closedness. Theorem~\ref{thm:separable} solves the residual-halving
-problem for affinely separable objectives.
+\ref{prop:triangle} give distinct obstructions with and without
+closedness. Theorem~\ref{thm:closed-rays} separates the two thresholds
+using a single trial off the two rays. Theorems~\ref{thm:separable}
+and~\ref{thm:slices} solve the residual-halving problem for affine
+slices, including logarithmic barriers of hyperbolic polynomials.
 \item Theorems~\ref{thm:fB} and~\ref{thm:sharp-simplex} characterize the
 tilts giving unbounded blocks on the simplex. Theorem~\ref{thm:smooth}
 realizes prescribed relative decreases on the whole plane.
@@ -174,7 +179,10 @@ For $f(x)=\sum_{i=1}^3(a_ix_i-\log x_i)$ on $\R^3_{>0}$ with $a=(1600,\frac1{250
 \input{exact-tail}
 \input{coupled-rays}
 \input{radial}
+\input{triangle}
+\input{closed-rays}
 \input{separable}
+\input{slices}
 \input{isolated}
 
 \section{Arbitrarily long concave blocks in fixed dimension}\label{sec:blocks}
@@ -424,9 +432,9 @@ Theorem~\ref{thm:damped-tail} is unaffected: its quantifiers run only over traje
 
 \section{Open questions}\label{sec:open}
 \begin{question}
-Where in $[0.843,0.867503)$ is the supremal exact-search tail threshold
-on existing trajectories without requiring closedness? Does the closed
-class have a different threshold within $[0.843,0.96235)$? For affine
+Where in $[0.844,0.851311)$ is the supremal exact-search tail threshold
+on existing trajectories without requiring closedness? Where is the strictly
+larger closed-class threshold in $[0.86,0.96235)$? For affine
 sums, can monotonicity of decreases be guaranteed strictly beyond the
 sharp residual-halving threshold?
 \end{question}
@@ -457,10 +465,11 @@ The script
 coefficients. The identities of Appendix~\ref{app:gd} and
 rational planar witnesses of lengths 60 and 99 are checked by\linebreak
 \texttt{checks/check\_gradient\_blocks.py}. Run from the repository root with
-Python 3, NumPy and SymPy, assertions enabled. For an independent
-symbolic check, \texttt{checks/check\_ray\_identities.py} differentiates
+Python 3, NumPy and SymPy, assertions enabled. For a symbolic check, \texttt{checks/check\_ray\_identities.py} differentiates
 the radial and scalar formulas and checks the coefficients of (C)
 at one rational point for arbitrary spline values and slopes.
+The script \texttt{check\_slice\_identities.py} also recomputes
+triangle jets by direct series and tests matrix identities in small dimensions.
 
 The following historical scripts are in \texttt{paper/verify/}
 (Python 3, \texttt{mpmath}, \texttt{sympy}). Here
@@ -493,6 +502,9 @@ quartic for the former $1/4$ bound.
 \bibitem{RBHG} A.~Rubbens, N.~Bousselmi, J.~M.~Hendrickx and F.~Glineur,
 \emph{Performance estimation of second-order optimization methods on classes of univariate functions},
 \href{https://arxiv.org/abs/2506.22764}{arXiv:2506.22764}.
+\bibitem{LPR} A.~S.~Lewis, P.~A.~Parrilo and M.~V.~Ramana,
+\emph{The Lax conjecture is true},
+\href{https://arxiv.org/abs/math/0304104}{arXiv:math/0304104}.
 \bibitem{THG} A.~B.~Taylor, J.~M.~Hendrickx and F.~Glineur,
 \emph{Smooth strongly convex interpolation and exact worst-case performance of first-order methods},
 \href{https://arxiv.org/abs/1502.05666}{arXiv:1502.05666}.
