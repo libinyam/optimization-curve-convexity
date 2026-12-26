@@ -1,16 +1,19 @@
 \subsection{Closedness strictly improves the tail threshold}
 \begin{theorem}\label{thm:closed-rays}
 Consider an attained trajectory of exact Newton line search. If
-$\lambda_N\le0.86$ and the open ball of radius $0.538$ in the Hessian
+$\lambda_N\le0.87$ and the open ball of radius $0.538$ in the Hessian
 norm at $X_N$ is feasible, then $\delta_{j+1}\le\delta_j$ for every
 $j\ge N$. In particular this holds for closed objectives.
+Without any ball assumption, $\lambda_N\le0.87$ guarantees the
+same inequalities for $j\ge N+1$.
 
 Thus in every dimension at least two the optimal closed-class threshold
-lies in $[0.86,0.96235)$, strictly above the threshold in
+lies in $[0.87,0.9569655)$, strictly above the threshold in
 $[0.844,0.851311)$ when arbitrary open restrictions are allowed.
 \end{theorem}
 \begin{proof}
-Renumber the starting index as zero. By Theorem~\ref{thm:rays} only a failure
+Renumber the starting index as zero. We first prove the result up to
+$0.86$, then use narrower cost intervals to reach $0.87$. By Theorem~\ref{thm:rays} only a failure
 $\delta_1>q=\delta_0$ at $0.844<\lambda\le0.86$ remains possible.
 In that case $0.31<q<0.59$, by the failure cost and the bound
 $r_1\le0.59$. Use the plane, notation and frame of (C) with $Y=X_2$.
@@ -91,7 +94,40 @@ $2\mu\beta a t y$, preserving the polynomial degree bounds. The
 endpoint adjustments are affine in $V$ with coefficients affine in $a$.
 The checker bounds $s$ above by an integer square root rounded up,
 then checks $C_0$ by the rational logarithm estimates of (C).
-This proves the local assertion. The strict separation follows from
-Proposition~\ref{prop:triangle} and the closed upper bound from Proposition~\ref{prop:coupled}.
-The three files accompany \texttt{checks/check\_closed\_rays.py}.
+This proves the first stage.
+
+\paragraph{From 0.86 to 0.87.}
+
+For $0.86\le\lambda\le0.87$ first take the true minimizer as
+comparator in (C), with $k=1$, $m=b_0=0.61$. The table band7 uses
+$T=0.87$, $n=12$ and the full angular interval at the end.
+The 496 terminal boxes give $r_1\le0.61$. Any failure has initial
+residual greater than $2(0.31)=0.62$. Thus all later comparisons
+are settled even without an off-ray trial. For smaller decrements
+use the earlier delayed guarantee.
+
+A failure at the first comparison now requires $0.31<q<0.61$.
+Under the ball hypothesis apply (F) and (G) with the same
+$\alpha,\beta,\rho,C_0$, but with $T=0.87$, $n=18$ and the
+following choices in increasing order of cost.
+\[
+\begin{array}{c|c|r|r|r}
+ \text{file stem}&q\text{ range}&\mu&v&\text{terminal boxes}\\ \hline
+ \text{band0}&[0.31,0.36]&0.79&0.51&5886\\
+ \text{band1}&[0.36,0.39]&0.70&0.89&7773\\
+ \text{band2}&[0.39,0.41]&0.64&1.15&5615\\
+ \text{band3}&[0.41,0.43]&0.60&1.32&4773\\
+ \text{band4}&[0.43,0.46]&0.57&1.49&3237\\
+ \text{band5}&[0.46,0.50]&0.54&1.68&4559\\
+ \text{band6}&[0.50,0.61]&0.55&1.55&2620
+\end{array}
+\]
+Every table uses the same endpoint, differential and pruning tests as
+above, including both endpoints of its cost interval and both boundary
+values of $\lambda$. This excludes the first failure.
+
+The strict separation follows from
+Proposition~\ref{prop:triangle} and the closed upper bound from Theorem~\ref{thm:extension}.
+The two stages use \texttt{check\_closed\_rays.py}
+and \texttt{check\_closed\_band.py}.
 \end{proof}

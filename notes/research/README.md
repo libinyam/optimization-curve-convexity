@@ -9,12 +9,13 @@ residual $r(x)=f(x)-f^\star$ at the start of the block.
 | Question | Result and proof |
 | --- | --- |
 | Fixed-step gradient descent | [Every fixed normalized step below 2 has a dimension-free bound. The sharp leading constant as the step approaches 2 is 1/2 in every fixed dimension at least two.](gradient-blocks.md) |
-| Exact-search tail | [Two rays give 0.844 from the current step and 0.868 from the next](coupled-rays.md). [Closedness strictly improves the guarantee to 0.86](closed-rays.md). [Open obstruction below 0.851311](triangle.md), [explicit square root and logarithm](radial.md), [simpler shifted log](shifted-log.md), [closed obstruction below 0.96235](exact-witness.md) |
-| Exact-search residual halving | [Common comparison](exact-tail.md), [0.79](exact-checkpoint.md), [0.80](exact-transport.md), [0.825 by free endpoint comparison](coupled-rays.md), [sharp separable threshold between 0.94823090 and 0.94823092](separable.md), [same sharp result for affine slices and hyperbolic barriers](slices.md) |
+| Exact-search tail | [Two rays give 0.844 from the current step and 0.868 from the next](coupled-rays.md). [The next-step guarantee reaches 0.87, and closedness gives 0.87 from the current step](closed-rays.md). [Open obstruction below 0.851311](triangle.md), [explicit square root and logarithm](radial.md), [simpler shifted log](shifted-log.md), [closed extension below 0.9569655](closed-extension.md), [earlier polynomial perturbation](exact-witness.md) |
+| Exact-search residual halving | [Common comparison](exact-tail.md), [0.79](exact-checkpoint.md), [0.80](exact-transport.md), [0.825 by free endpoint comparison](coupled-rays.md), [0.83 for closed objectives, reduction of both thresholds to four dimensions](horizon.md), [closed obstruction below 0.94146](closed-extension.md), [sharp separable threshold between 0.94823090 and 0.94823092](separable.md), [same sharp result for affine slices and hyperbolic barriers](slices.md) |
+| Closed objectives on the whole space | [Finite data realization, equality of sharp thresholds and validity at the endpoints](realization.md) |
 | Exploratory calculation | [Relaxed ray control and its limitations](relaxation.md) |
 | Isolated failures | [A new proof of F019 and an asymptotic count on one separable logarithm](isolated.md) |
 | Simplex family | [The tilt criterion is necessary and sufficient, including the critical endpoint](simplex-sharp.md) |
-| Exact-search block cost | [Universal lower coefficient 13/40 and upper limit about 0.786](exact-cost.md) |
+| Exact-search block cost | [Lower coefficient above 0.520086 and a complexity bound](progress.md), [upper limit about 0.786](exact-cost.md) |
 | Standard damping | [Optimal tail threshold 1 and sharp leading cost log(3/2)](damped-sharp.md) |
 | Backtracking | [Complete parameter criterion for the specified geometric Armijo rule](armijo.md) |
 | Whole-plane interpolation | [Section 5.4 of the source realizes any prescribed finite positive decrease profile up to a common scale](../../paper/main.tex) |
@@ -39,7 +40,7 @@ stationary points fixed.
 
 ## Reproduce the calculations
 
-Run from the repository root with Python 3, NumPy, SymPy and mpmath, with assertions enabled.
+Run from the repository root with Python 3, NumPy, SymPy, mpmath and python-flint (0.9.0), with assertions enabled.
 
     python3 checks/check_gradient_blocks.py
     python3 checks/check_research.py
@@ -49,6 +50,11 @@ Run from the repository root with Python 3, NumPy, SymPy and mpmath, with assert
     python3 checks/check_exact_witness.py
     python3 checks/check_coupled_rays.py
     python3 checks/check_closed_rays.py
+    python3 checks/check_closed_band.py
+    python3 checks/check_closed_horizon.py
+    python3 checks/check_closed_extension.py
+    python3 checks/check_closed_identities.py
+    python3 checks/check_exact_progress.py
     python3 checks/check_failure_cost.py
     python3 checks/check_triangle.py
     python3 checks/check_slice_identities.py
@@ -60,7 +66,7 @@ Run from the repository root with Python 3, NumPy, SymPy and mpmath, with assert
     python3 paper/verify/check_fB_remaining.py
     cd paper && latexmk -pdf -halt-on-error main.tex
 
-The first fifteen scripts check the new identities, rational witnesses,
+The first twenty scripts check the new identities, rational witnesses,
 enclosures and finite polynomial tests. The other two recompute the
 first-order data on which the simplex proof builds.
 The archived controller and verifier records apply to their original
@@ -93,6 +99,13 @@ interpolation tests. The two-ray comparison uses stationarity and
 Hessian orthogonality of the actual searches. The separable theorem
 must account for a common minimizing time in all coordinates.
 
+[Adeoye and Bemporad](https://arxiv.org/abs/2309.01781) use infimal
+convolution for self-concordant smoothing. The [realization proof](realization.md)
+also restores prescribed finite jets. For the [progress bound](progress.md),
+the extra datum is a lower bound for the decrement on a complete ray
+segment up to its minimizing point. A residual at that point supplies
+such a lower bound, independently of the initial decrement.
+
 These comparisons are based on a targeted search. Priority across
 the full literature has not been established.
 
@@ -101,7 +114,7 @@ the full literature has not been established.
 * The optimal exact-search tail threshold belongs to $[0.844,0.851311)$
   on existing trajectories if closedness is optional. The first comparison
   determines it. The corresponding interval with closedness imposed is
-  $[0.86,0.96235)$. It remains to test realizability of near-extremal
+  $[0.87,0.9569655)$. It remains to test realizability of near-extremal
   contractions by the Hessian of a single function on a convex domain.
 * The sharp halving threshold for affine slices and hyperbolic barriers is known. The corresponding
   sharp threshold for monotonicity of decreases is open.

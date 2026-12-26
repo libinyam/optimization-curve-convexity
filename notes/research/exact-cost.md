@@ -10,7 +10,8 @@ $$
  r(x_n)>
  \begin{cases}
  0.62 & L=1,\\
- \tfrac{13}{40}(L+1) & L\ge2 .
+ 0.327(L+1) & L=2,\\
+ 0.335(L+1) & L\ge3 .
  \end{cases}
 $$
 
@@ -18,11 +19,16 @@ For the largest possible leading coefficient in such a bound, an upper limit is 
 
 ## Lower bound.
 
-The [two-ray theorem](coupled-rays.md) gives $\delta_n>0.31$ for
-$L=1$ and $\delta_n>0.325$ for $L\ge2$. The other $L$ decreases
-are strictly larger. Sum them and use nonnegativity of the terminal
+The [two-ray theorem](coupled-rays.md), [delayed bound](closed-rays.md) and [transport tests](horizon.md) give these lower bounds. For $L=1$ use $\delta_n>0.31$.
+For $L\ge2$ both $\lambda_n,\lambda_{n+1}$ exceed $0.844$,
+so $\delta_n>0.327$. For $L\ge3$ each of those indices has a
+strictly later failure, so both decrements exceed $0.87$, even
+without closedness. Thus $\delta_n>0.335$, also valid for $L=2$
+under closedness. All subsequent decreases in the block are larger. Sum them and use nonnegativity of the terminal
 residual. The earlier coefficient $11/40$ and its independent integer
 check are retained in the history and in the research script.
+
+The [gradient comparison](progress.md) gives the stronger asymptotic lower coefficient $C>0.520086$.
 
 ## A cheaper family of long blocks.
 

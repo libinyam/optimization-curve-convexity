@@ -6,7 +6,8 @@ Every exact-search block of length $L$ satisfies
  r(x_n)>
  \begin{cases}
  0.62 & L=1,\\
- \tfrac{13}{40}(L+1) & L\ge2 .
+ 0.327(L+1) & L=2,\\
+ 0.335(L+1) & L\ge3 .
  \end{cases}
 \]
 For the largest possible leading coefficient in such a bound, an upper
@@ -15,9 +16,14 @@ $\theta_*^3+3\theta_*^2-\theta_*-1=0$.
 \end{proposition}
 
 \paragraph{Lower bound.}
-Theorem~\ref{thm:rays} gives $\delta_n>0.31$ for $L=1$ and
-$\delta_n>0.325$ for $L\ge2$. The other $L$ decreases are strictly
-larger. Sum them and use nonnegativity of the terminal residual.
+Theorems~\ref{thm:rays}, \ref{thm:closed-rays} and~\ref{thm:horizon} give these lower bounds. For $L=1$ use $\delta_n>0.31$.
+For $L\ge2$ both $\lambda_n,\lambda_{n+1}$ exceed $0.844$,
+so $\delta_n>0.327$. For $L\ge3$ each of those indices has a
+strictly later failure, so both decrements exceed $0.87$, even
+without closedness. Thus $\delta_n>0.335$, also valid for $L=2$
+under closedness. All subsequent decreases in the block are larger. Sum them and use nonnegativity of the terminal residual.
+
+Theorem~\ref{thm:progress} gives the stronger asymptotic lower coefficient $C>0.520086$.
 
 \paragraph{A cheaper family of long blocks.}
 Fix $2/3<\theta<\theta_*$ and set $b=(1-\theta^2)/(2\theta)$.

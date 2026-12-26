@@ -8,7 +8,7 @@ import casadi as ca
 import numpy as np
 
 
-def relaxation(n, orthogonal):
+def relaxation(n, orthogonal, *, trials=None):
     opt = ca.Opti()
     lam = opt.variable()
     opt.minimize(lam)
@@ -55,6 +55,35 @@ def relaxation(n, orthogonal):
     if orthogonal:
         opt.subject_to(U[-1] == 0)
         opt.subject_to(z[-1] >= V[-1] / (1 + V[-1]))
+    if trials is not None:
+        # Closedness allows trials on either side. Restrict this experiment
+        # to a second Newton endpoint, for which U[-1] is zero.
+        assert orthogonal and trials in ("forward", "both")
+        for r in [0.0, 0.1, 0.2, 0.3, 0.4, 0.5]:
+            k = ca.sqrt(lam**2 + ((z[-1] + r) * V[-1] / V[0]) ** 2)
+            opt.subject_to(D[-1] >= k - ca.log(1 + k) + r + np.log1p(-r))
+        if trials == "both":
+            rho = variable(0 * t + 1)
+            L = variable(t)
+            opt.subject_to(rho[0] == 1)
+            opt.subject_to(L[0] == 0)
+            ode(rho, -mid(rho) * u)
+            ode(L, mid(rho))
+            x, y = -0.44, 0.51
+            norm = np.hypot(x, y)
+            S = L[-1] + x * rho[-1] - y * (U[0] - L[-1]) / V[-1]
+            T = y * V[0] / V[-1]
+            k = ca.sqrt(S * S + T * T)
+            opt.subject_to(
+                -D[-1]
+                + z[-1] * y
+                + lam * S
+                - norm
+                - np.log1p(-norm)
+                - k
+                + ca.log(1 + k)
+                >= 0
+            )
     opt.solver(
         "ipopt",
         {"print_time": False},
@@ -63,13 +92,21 @@ def relaxation(n, orthogonal):
     solution = opt.solve()
     print(
         n,
-        "two rays" if orthogonal else "free endpoint",
+        trials or ("two rays" if orthogonal else "free endpoint"),
         opt.stats()["return_status"],
         f"{solution.value(lam):.8f}",
     )
 
 
 if __name__ == "__main__":
-    for n in [60, 120, 240]:
-        for orthogonal in [False, True]:
-            relaxation(n, orthogonal)
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--closed", action="store_true")
+    if parser.parse_args().closed:
+        for trials in ["forward", "both"]:
+            relaxation(80, True, trials=trials)
+    else:
+        for n in [60, 120, 240]:
+            for orthogonal in [False, True]:
+                relaxation(n, orthogonal)

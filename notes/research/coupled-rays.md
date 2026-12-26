@@ -18,8 +18,7 @@ is dropped provided that the ray minima are attained.
 Consequently in the class allowing open restrictions, in each dimension
 at least two, the supremal universal tail threshold equals the infimum of
 initial decrements admitting a **first-comparison** violation. It belongs
-to $[0.844,0.851311)$ by the [explicit example](triangle.md). We make no
-claim about attainment of the infimum. The delayed guarantee precludes a
+to $[0.844,0.851311)$ by the [explicit example](triangle.md). The [endpoint argument](realization.md) below shows that the threshold itself is valid. The delayed guarantee precludes a
 smaller threshold caused by a later violation. For closed objectives [the off-ray trial](closed-rays.md) gives a strictly larger threshold.
 The triangle example also violates residual halving, so the optimal
 halving threshold in the open class lies in $[0.825,0.851311)$.
