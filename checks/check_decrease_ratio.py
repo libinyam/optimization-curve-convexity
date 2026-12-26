@@ -67,6 +67,51 @@ def lower():
     print("Ratio coefficient", s.expand(2*target), s.N(2*target, 18))
 
 
+def joint():
+    # Use b as free variable, with alpha = 4 - 3/b^2.
+    from sympy import Rational as Q
+    B = s.symbols("B", positive=True)
+    alpha = 4-3/B**2
+    split = 1-B
+
+    def mixture(expr):
+        return s.factor(alpha*expr.subs(p, 1)+(1-alpha)*mean(expr))
+
+    def integral(expr, lo, hi):
+        return s.factor(s.integrate(s.cancel(expr), (x, lo, hi)))
+
+    depth = p*(x-split)**2/(2*B**2)
+    K, J = depth.diff(x), depth.diff(x, 2)
+    const = mixture(-2*(1+J)*depth-16*K*x-2*K**2-4*J*x**2)
+    extra = 2+alpha/4+integral((1-x)*const, split, 1)
+    check_zero(extra-(B**2/4+1-B**(-2)))
+    profile1 = 2/B-3*t
+    profile2 = 1/(2*t)-(1+alpha/2)*t
+    check_zero((profile1-profile2).subs(t, B))
+    check_zero(profile2.diff(t).subs(t, B)+3-1/B**2)
+    future = 0
+    upper_value = extra
+    lower_value = -(1-alpha)/3
+    for lo, hi, d, F in [(split, 1, depth, profile1), (0, split, s.Integer(0), profile2)]:
+        weight = (1-x)*(1+mixture(d.diff(x, 2)))-(1+alpha)-(1-alpha)*x
+        tail = s.integrate(weight.subs(x, t), (t, x, hi)) + future
+        check_zero((1-x)*(2*(x+mixture(d.diff(x)))-F.subs(t, 1-x))+tail)
+        future = tail.subs(x, lo)
+        upper_value += s.integrate(t*F**2, (t, 1-hi, 1-lo))
+        lower_value += s.integrate((1-(2+alpha)*t**2)*F-t*F**2, (t, 1-hi, 1-lo))
+    a0 = s.symbols("a0", real=True)
+    G = Q(5, 48)+a0/3+a0**2/16+s.log((4-a0)/3)/8
+    for value in (upper_value, lower_value):
+        check_zero(value-G.subs(a0, alpha))
+    check_zero(G.subs(a0, 0)-target)
+    check_zero(G.subs(a0, 1)-Q(1, 2))
+    check_zero((G-G.diff(a0)).subs(a0, 1)-Q(1, 12))
+    check_zero(G.diff(a0, 2)-(1-(4-a0)**(-2))/8)
+    check_zero(s.integrate((1-x)*(4*x*x-(1-x)*(1+x)), (x, 0, 1))+Q(1, 12))
+    print("Weighted upper and lower formulas, both breakpoints and endpoint rigidity verified.")
+
+
 if __name__ == "__main__":
+    joint()
     upper()
     lower()

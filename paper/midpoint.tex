@@ -59,3 +59,34 @@ The rational checks in \texttt{check\_midpoint.py} exclude the first failure.
 The improvement uses the midpoint estimate and a forward trial.
 The reverse inequalities below address realizability separately.
 \end{proof}
+
+\begin{corollary}\label{cor:delayed-refinement}
+With an attained minimum and attained exact ray searches,
+$\lambda_N\le0.8885$ implies $\delta_{j+1}\le\delta_j$ for
+all $j\ge N+1$. If $\lambda_N\le0.932$, this conclusion holds
+for all $j\ge N+2$. Boundary blow-up is optional.
+\end{corollary}
+\begin{proof}
+In (C) use $Y=x^\star$, $k=1$ and $m=b_0$. The spline
+tables below have unrestricted terminal angle and compactified
+radius in $[0,1]$. They prove $r_{N+1}\le m$ on the indicated
+initial intervals.
+\[
+\begin{array}{c|c|r|r|r}
+ \text{table}&\lambda_N\text{ range}&m&\text{spline intervals}&\text{boxes}\\\hline
+ \text{delay887}&[0.875,0.887]&0.62&17&2242\\
+ \text{delay8885}&[0.887,0.8885]&0.62&20&3993\\
+ \text{delay2\_932}&[0.8885,0.932]&0.947&17&2109
+\end{array}
+\]
+The first two rows and Theorem~\ref{thm:midpoint} exclude all
+later failures up to initial decrement $0.8885$, because failure
+would require starting residual above $0.62$.
+For the last row a failure at any $j\ge N+2$ requires
+$\lambda_{N+1},\lambda_{N+2}>0.844$ by Theorem~\ref{thm:rays}.
+The $0.844$ row of the scalar comparison in
+Theorem~\ref{thm:horizon} gives $\delta_{N+1}>0.327$ under
+attainment alone. Thus $r_{N+1}>0.327+0.62=0.947$.
+The checker \texttt{check\_delayed\_tail.py} verifies the
+three tables and the scalar comparison used here.
+\end{proof}

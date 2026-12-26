@@ -19,7 +19,10 @@ $$
 For the upper estimates only two searches are needed, with
 closedness still imposed for the closed upper estimate. In particular a bound
 on the next decrement alone would miss part of the fourth-order
-calculation for attained searches.
+calculation for attained searches. Under the global minimum
+assumption the corresponding supremum of $r_1/r_0$ has the same
+closed estimate. For attained searches it equals
+$\lambda^2+(5/24+\log(4/3)/4-1)\lambda^4+o(\lambda^4)$.
 
 **Proof.** Use [the decrement estimates](decrement-order.md) and [the parabolic comparison](attained-order.md), retaining the notation of (O) and (P).
 Write $q=\delta_0$, $z=z_{\rm end}$ and $l=\log(1/\lambda)$.
@@ -90,7 +93,7 @@ $$
  H_{xx}(x,-S)&\simeq 1+h-2S,\\
  H_{yy}(x,-S)&\simeq 1+4x^2-h+2S,\\
  A&\simeq 1+h-2S-4Kx+K^2.
- \end{aligned} \tag{S}
+ \end{aligned} \tag{SH}
 $$
 First, on the original line
 $\log\det H=2\int (u+c)\,d\ell$ from the initial point.
@@ -113,7 +116,7 @@ $T_{xxx}=T_{xyy}=0$ by contraction, then $T_{yyy}=-1$ by the
 saturated completion in [the saturation theorem](saturated-arc.md). Compactness away from this unique
 value proves the integral statement. Integrating both estimates in
 $p$ bounds the errors of the vertical Hessian integrals by
-$o(L)O(L^2)$. This proves (S). We also have
+$o(L)O(L^2)$. This proves (SH). We also have
 $H[D,W]=2x-K+O(\lambda^2 l)$ uniformly.
 
 ## A linear estimate along each parabola
@@ -134,12 +137,15 @@ $$
 $$
 The test is continuous and piecewise smooth, with $v_0=O(L)$ and
 $v_0'=O(1)$. Integrate (T) against $L-x$ to bound $g(L)$, using
-$g(0)=g'(0)=0$. Under this integration and averaging, (S) may be
+$g(0)=g'(0)=0$. Under this integration and averaging, (SH) may be
 used also in the term containing $A'$: integrate by parts against
 $(L-x)v_0$ whose derivative is $O(L)$, with no boundary contribution
 from the error since $A(0)=1$. Thus the resulting error is $o(L^4)$.
-Products of two $O(\lambda^2 l)$ perturbations of unit quantities
-are negligible here. In particular the parenthesis in (T) becomes
+The replacement of $H[D,W]$ incurs $O(L^5 l)$ in the integral,
+since $(L-x)v_0=O(L^2)$, $J$ is bounded and the integration
+interval has length $L$. Products of two $O(L^2 l)$ perturbations
+of unit quantities incur at most $O(L^6 l^2)$ under the weight
+$L-x$. Both are $o(L^4)$. In particular the parenthesis in (T) becomes
 $h'/2-2x-2K$ under this test. The integrand on the right simplifies to
 $$
  \begin{aligned}
@@ -248,3 +254,9 @@ $$
 First take $\lambda\downarrow0$, then let the smoothing width
 decrease to zero. At $F_0=F$ the expression without the remainder
 equals $5/48+\log(4/3)/8$, matching the upper bound.
+
+Finally $\lambda_1=O(\lambda^2)$ and $\lambda_2=O(\lambda^4)$
+uniformly by the one-step estimate. Thus $r_2=O(\lambda^8)$, and
+with $R=\delta_1/\delta_0$ we have
+$r_1/r_0=R/(1+R)+O(\lambda^6)$. The transformation is increasing,
+so it passes to the supremum with the same uniform error.

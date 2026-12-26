@@ -8,7 +8,7 @@ import casadi as ca
 import numpy as np
 
 
-def relaxation(n, orthogonal, *, trials=None):
+def relaxation(n, orthogonal, *, trials=None, cubic=False):
     opt = ca.Opti()
     lam = opt.variable()
     opt.minimize(lam)
@@ -34,6 +34,14 @@ def relaxation(n, orthogonal, *, trials=None):
         opt.subject_to(opt.bounded(-1, row, 1))
     opt.subject_to((1 + c) * (1 + u) >= b * b)
     opt.subject_to((1 - c) * (1 - u) >= b * b)
+
+    if cubic:
+        # Finite directional sampling, not the full cubic condition.
+        d = variable(-0.6 + 0 * t[:-1])
+        for angle in np.linspace(0, np.pi, 42, endpoint=False):
+            x, y = np.cos(angle), np.sin(angle)
+            test = x**3*u + 3*x*x*y*b + 3*x*y*y*c + y**3*d
+            opt.subject_to(opt.bounded(-1, test, 1))
 
     def mid(x):
         return (x[:, 1:] + x[:, :-1]) / 2
@@ -103,7 +111,11 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--closed", action="store_true")
-    if parser.parse_args().closed:
+    parser.add_argument("--cubic", action="store_true")
+    args = parser.parse_args()
+    if args.cubic:
+        relaxation(80, True, trials="both", cubic=True)
+    elif args.closed:
         for trials in ["forward", "both"]:
             relaxation(80, True, trials=trials)
     else:

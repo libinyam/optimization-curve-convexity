@@ -102,7 +102,26 @@ def reverse():
     assert a < 1 and gap < Q("-.012")
 
 
+def transport():
+    # One scalar W suffices in the signed reverse comparison.
+    U0, V0, V1, L1, rho1, kappa, d = sp.symbols("U0 V0 V1 L1 rho1 kappa d")
+    x, y = -kappa*(1+d), d*V1
+    W0 = L1 - kappa*rho1
+    S = L1 + x*rho1 - y*(U0-L1)/V1
+    assert sp.expand(S-(1+d)*W0+d*U0) == 0
+    assert sp.cancel(y*V0/V1-d*V0) == 0
+    a, b, c, u, z, V, W, rho, L = sp.symbols("a b c u z V W rho L")
+    state = (W0-L)/rho
+    assert sp.cancel(state.diff(L)*rho-state.diff(rho)*u*rho + 1-u*state) == 0
+    mu, beta, nu = sp.symbols("mu beta nu")
+    flow = (-mu*beta+nu*d)*z*V
+    derivative = flow.diff(z)*(2*a*b-c*z)+flow.diff(V)*c*V
+    assert sp.expand(derivative+2*(mu*beta-nu*d)*a*b*V) == 0
+    print("Reverse projection, state and transport coefficient verified.")
+
+
 if __name__ == "__main__":
+    transport()
     jets()
     reverse()
     print("Strict jets and reverse gap < -0.012 certified.")

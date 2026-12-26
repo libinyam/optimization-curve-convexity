@@ -5,27 +5,31 @@ from math import comb, prod, lcm
 from flint import fmpz_mpoly_ctx, fmpz_poly
 from check_exact_witness import Box, log_lower
 
-m = 18
-u = Q(2 * (m + 4), m + 2)
-t = 1 / (u * (u - 1))
-s = 1 / (2 * u - 1)
-eta = 1 / (4 * u * (u - 1))
 ctx = fmpz_mpoly_ctx.get(("x", "y"))
 ctx3 = fmpz_mpoly_ctx.get(("x", "y", "b"))
-scale = 2 * (m + 3) * (m + 4)
-inner = {
-    1: Q(scale, 2 * (m + 1) * (m + 2)),
-    m + 2: -Q(scale, (m + 1) * (m + 2) * (m + 3)),
-    m + 3: Q(scale, (m + 2) * (m + 3) * (m + 4)),
-}
-outer = {0: u, -1: Q(-1)}
+
+
+def extension_data(m):
+    u = Q(2 * (m + 4), m + 2)
+    t = 1 / (u * (u - 1))
+    s = 1 / (2 * u - 1)
+    eta = t / (1 + t * u * (u - 1)) ** 2
+    scale = 2 * (m + 3) * (m + 4)
+    inner = {
+        1: Q(scale, 2 * (m + 1) * (m + 2)),
+        m + 2: -Q(scale, (m + 1) * (m + 2) * (m + 3)),
+        m + 3: Q(scale, (m + 2) * (m + 3) * (m + 4)),
+    }
+    outer = {0: u, -1: Q(-1)}
+    return u, t, s, eta, scale, inner, outer
 
 
 def falling(a, r):
     return prod(range(a + 1 - r, a + 1))
 
 
-def formulas():
+def formulas(m=18):
+    u, t, s, eta, scale, inner, outer = extension_data(m)
     for r in range(4):
 
         def at_one(piece):
@@ -34,12 +38,15 @@ def formulas():
         assert at_one(inner) == at_one(outer)
     assert inner[m + 2] * falling(m + 3, 3) == -scale
     assert inner[m + 3] * falling(m + 4, 3) == scale
-    assert u == Q(11, 5) and t == Q(25, 66) and s == t * u / (1 + t * u**2)
-    assert eta == t / (1 + t * u * u) ** 2 / (1 - s) ** 2 == Q(25, 264)
+    assert t > 0 and u > 1 and s == t * u / (1 + t * u**2)
+    assert eta == t / (1 + t * u * u) ** 2 / (1 - s) ** 2
+    if m == 18:
+        assert (u, t, eta) == (Q(11, 5), Q(25, 66), Q(25, 264))
     assert 2 * eta < 1
 
 
-def forms(mixed):
+def forms(mixed, m=18):
+    _, t, _, _, _, inner, outer = extension_data(m)
     # Optional reciprocal only AFTER differentiating. A monomial x^(i+1)y^(j+1)
     # contributes falling factorials along (x, b*y), then is divided by xy.
     co = {(0, 0): Q(1)}
@@ -100,27 +107,27 @@ def certify(c, strict=False):
     assert min(map(min, Z)) >= int(strict)
 
 
-def nonnegative(C, mixed):
+def nonnegative(C, mixed, test=certify):
     for j, c in enumerate(C):
         if j != 3 or not mixed:
-            certify((-1) ** j * c)
+            test((-1) ** j * c)
     if mixed:
         assert not C[5] and not C[6]
-        certify(4 * C[2] * C[4] - C[3] ** 2)
-        certify(4 * C[0] * C[2] - C[1] ** 2)
+        test(4 * C[2] * C[4] - C[3] ** 2)
+        test(4 * C[0] * C[2] - C[1] ** 2)
     for co in (C, C[::-1]):
         c0, c1, c2, c3, c4, c5, c6 = co
         assert c2
-        certify(6 * c4 + c5)
+        test(6 * c4 + c5)
         if c0:
-            certify(6 * c2 + 5 * c3)
-            certify(4 * c0 * (4 * c2**2 - 5 * c3 * c1) - 4 * c1**2 * c2)
+            test(6 * c2 + 5 * c3)
+            test(4 * c0 * (4 * c2**2 - 5 * c3 * c1) - 4 * c1**2 * c2)
         else:
             assert not c1
-            certify(6 * c2 + c3)
+            test(6 * c2 + c3)
         # Substitute b=(1/6+r)/(1+r) with r nonnegative.
         for j in range(7):
-            certify(
+            test(
                 sum(
                     c
                     * 6 ** (6 - i)
@@ -139,7 +146,7 @@ def witness(halving=False):
     z = Q(".46")
     if halving:
         z, c, d = map(Q, [".468", ".12401217", "1.33754423"])
-    k = z * eta
+    k = z * extension_data(18)[3]
 
     def data(x, y):
         r = x * y + k

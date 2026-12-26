@@ -9,13 +9,13 @@ residual $r(x)=f(x)-f^\star$ at the start of the block.
 | Question | Result and proof |
 | --- | --- |
 | Fixed-step gradient descent | [Every fixed normalized step below 2 has a dimension-free bound. The sharp leading constant as the step approaches 2 is 1/2 in every fixed dimension at least two.](gradient-blocks.md) |
-| Exact-search tail | [Two rays give 0.844 from the current step and 0.868 from the next](coupled-rays.md). [The next-step guarantee reaches 0.87, and closedness gives 0.87 from the current step](closed-rays.md). [Midpoint refinement to 0.873 for closed functions and 0.875 with one step of delay](midpoint.md). [Open obstruction below 0.851311](triangle.md), [explicit square root and logarithm](radial.md), [simpler shifted log](shifted-log.md), [closed extension below 0.9569655](closed-extension.md), [earlier polynomial perturbation](exact-witness.md) |
-| Exact-search residual halving | [Common comparison](exact-tail.md), [0.79](exact-checkpoint.md), [0.80](exact-transport.md), [0.825 by free endpoint comparison](coupled-rays.md), [0.83 for closed objectives, reduction of both thresholds to four dimensions](horizon.md), [closed obstruction below 0.94146](closed-extension.md), [sharp separable threshold between 0.94823090 and 0.94823092](separable.md), [same sharp result for affine slices and hyperbolic barriers](slices.md) |
+| Exact-search tail | [Two rays give 0.844 from the current step and 0.868 from the next](coupled-rays.md). [The next-step guarantee reaches 0.87, and closedness gives 0.87 from the current step](closed-rays.md). [Midpoint refinement to 0.873 for closed functions](midpoint.md). [Delayed guarantees up to 0.8885 after one step and 0.932 after two](delayed-tail.md). [Open obstruction below 0.851311](triangle.md), [explicit square root and logarithm](radial.md), [simpler shifted log](shifted-log.md), [closed extension below 0.9565759](larger-extension.md), [earlier polynomial perturbation](exact-witness.md) |
+| Exact-search residual halving | [Common comparison](exact-tail.md), [0.79](exact-checkpoint.md), [0.80](exact-transport.md), [0.825 by free endpoint comparison](coupled-rays.md), [0.83 for closed objectives, reduction of both thresholds to four dimensions](horizon.md), [closed obstruction below 0.9409696](larger-extension.md), [sharp separable threshold between 0.94823090 and 0.94823092](separable.md), [same sharp result for affine slices and hyperbolic barriers](slices.md) |
 | Closed objectives on the whole space | [Finite data realization, equality of sharp thresholds and validity at the endpoints](realization.md) |
 | Closed interpolation | [A strict analytic germ passes all forward trials but fails a reverse trial](reverse-jets.md) |
 | One-step control | [Smooth saturated arcs are impossible even as limits of closed line data](saturated-arc.md). [Local realization and strict closed gap for the next decrement](local-control.md) |
 | Prescribing third derivatives | [Complete one-point planar classification](point-jets.md), [a three-dimensional obstruction](tetrahedron.md), [arbitrary assignments at a finite set with a strict realization of the lower jets](assign-jets.md) |
-| Small-decrement asymptotics | [Sharp fourth-order ratio of consecutive decreases](ratio.md), [Sharp hexagon deficit](hexagon.md), [matching pointwise linear modulus](critical-jet.md), [closed and local orders](decrement-order.md), [strict separation of all three classes](attained-order.md) |
+| Small-decrement asymptotics | [Joint tradeoff at fourth order](joint.md), [Sharp fourth-order ratios of consecutive decreases and residuals](ratio.md), [Sharp hexagon deficit](hexagon.md), [matching pointwise linear modulus](critical-jet.md), [closed and local orders](decrement-order.md), [strict separation of all three classes](attained-order.md) |
 | Exploratory calculation | [Relaxed ray control and its limitations](relaxation.md) |
 | Isolated failures | [A new proof of F019 and an asymptotic count on one separable logarithm](isolated.md) |
 | Simplex family | [The tilt criterion is necessary and sufficient, including the critical endpoint](simplex-sharp.md) |
@@ -56,6 +56,7 @@ Run from the repository root with Python 3, NumPy, SymPy, mpmath and python-flin
     python3 checks/check_closed_rays.py
     python3 checks/check_closed_band.py
     python3 checks/check_midpoint.py
+    python3 checks/check_delayed_tail.py
     python3 checks/check_reverse_jets.py
     python3 checks/check_saturated_arc.py
     python3 checks/check_point_jets.py
@@ -63,6 +64,7 @@ Run from the repository root with Python 3, NumPy, SymPy, mpmath and python-flin
     python3 checks/check_decrease_ratio.py
     python3 checks/check_closed_horizon.py
     python3 checks/check_closed_extension.py
+    python3 checks/check_larger_extension.py
     python3 checks/check_closed_identities.py
     python3 checks/check_exact_progress.py
     python3 checks/check_failure_cost.py
@@ -76,7 +78,7 @@ Run from the repository root with Python 3, NumPy, SymPy, mpmath and python-flin
     python3 paper/verify/check_fB_remaining.py
     cd paper && latexmk -pdf -halt-on-error main.tex
 
-The first twenty-six scripts check the new identities, rational witnesses,
+The first twenty-eight scripts check the new identities, rational witnesses,
 enclosures and finite polynomial tests. The other two recompute the
 first-order data on which the simplex proof builds.
 The archived controller and verifier records apply to their original
@@ -119,6 +121,15 @@ the extra datum is a lower bound for the decrement on a complete ray
 segment up to its minimizing point. A residual at that point supplies
 such a lower bound, independently of the initial decrement.
 
+The [consecutive ratio](ratio.md) and [joint bound](joint.md) concern
+two consecutive exact searches and the limit of small initial decrement.
+The parabolic comparison is inside the triangle of those searches.
+The single-segment control in Hildebrand concerns a prescribed
+damping coefficient. Its control set gives an upper bound here
+for prescribed steps even though a thin local realization need not
+have a closed extension. The distinction between the three classes
+does not invalidate such an upper bound.
+
 These comparisons are based on a targeted search. Priority across
 the full literature has not been established.
 
@@ -130,7 +141,7 @@ the full literature has not been established.
 * The optimal exact-search tail threshold belongs to $[0.844,0.851311)$
   on existing trajectories if closedness is optional. The first comparison
   determines it. The corresponding interval with closedness imposed is
-  $[0.873,0.9569655)$. It remains to test realizability of near-extremal
+  $[0.873,0.9565759)$. It remains to test realizability of near-extremal
   contractions by the Hessian of a single function on a convex domain.
 * The sharp halving threshold for affine slices and hyperbolic barriers is known. The corresponding
   sharp threshold for monotonicity of decreases is open.

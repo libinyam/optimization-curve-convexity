@@ -68,10 +68,77 @@ $U_0-L_1-\rho_1 U_1$. The experiment uses only the orthogonal endpoint.
 
 With 80 cells the forward trials alone gave 0.87504160 and adding
 the trial at the other end gave 0.88259459. These are local objective
-values in a discretization. They neither certify improvements over
-0.87 nor exhibit actual counterexamples. To use the extra trial for a
-proof one still needs to control the two frame variables and endpoint
-ratios in the differential comparison.
+values in a discretization. With a fourth control for the remaining
+cubic entry and the directional cubic bounds sampled at 42 equally
+spaced angles in $[0,\pi)$, the latter objective becomes 0.88288339.
+
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 experiments/relaxed_rays.py --cubic
+
+No value from the discretization is a universal bound or an example.
+In particular the improvement to [0.873](midpoint.md) is from the
+midpoint cap and a forward trial. The [saturation obstruction](saturated-arc.md)
+illustrates a restriction applying even in the continuous control problem.
+
+## Two exact ways to use the reverse trial
+
+The following are analytic necessary conditions, independent of IPOPT.
+In the reverse inequality use the radial conjugate lower bound
+$$
+ \omega(\sqrt{S^2+T^2})\ge p S+\eta T-\omega_*(\sqrt{p^2+\eta^2}),
+ \qquad p^2+\eta^2<1.
+$$
+For $p=\lambda$, set $x=0$ and minimize over $|y|<1$, using
+$y=-(z_1-\eta/B)/(1+|z_1-\eta/B|)$. This gives
+$$
+ q+\omega(|z_1-\eta/B|)\le\omega_*(\sqrt{\lambda^2+\eta^2}).
+$$
+This projection, derived during the accompanying mathematical review, removes
+the longitudinal frame variables. It weakens the full trial by
+discarding the longitudinal discrepancy. No external model endorsement
+is implied.
+
+A stronger transport needs only one extra scalar state. Set $p=\lambda-g$
+and use $x=-\kappa(1+d)$, $y=dV_1$ with fixed nonnegative $d,\kappa$
+such that $s^2=\kappa^2(1+d)^2+d^2V_1^2<1$. Define $W$ by
+$$
+ X_1-\kappa e_1-X=W e,\qquad
+ \dot W=-1+uW,\qquad W_1=-\kappa.
+$$
+Here $W$ is a scalar and not the trial point used above. Direct
+substitution gives $S=(1+d)W_0-dU_0$, $T=dV_0$. Consequently
+$$
+ -d z_1 V_1\le
+ G:=g((1+d)W_0-dU_0)-\eta d V_0+
+ \omega_*(s)+\omega_*(\sqrt{(\lambda-g)^2+\eta^2})-q.
+$$
+For any $\nu\ge0$ subtract $\nu d(z_1 V_1-zV)$ from the comparison
+$K$ of [(G)](closed-rays.md), with general multiplier $k$ on $q-D$.
+Under a first-comparison failure this modified function starts at most at
+$$
+ J_0+(k-2)q+\mu(q+C_0-\alpha\lambda)V_0+\nu G
+$$
+and ends at least at $\mu\beta\rho V_1$. A comparison function
+$L(a,U,V,W)$ therefore suffices if it dominates the displayed starting
+bound, is strictly below the ending bound and satisfies
+$$
+ \dot L+ka+\gamma(a)\frac{UR+P}{1+R}
+       +2(\mu\beta-\nu d)abV\ge0,
+$$
+where $P=uU^2-2bUV+cV^2$ as in (C) and $\dot L$ includes
+$(-1+uW)L_W$. This follows by differentiation using
+$d(zV)/d\ell=2abV$ and $J>2q$. The term
+$\nu\omega_*(s)$ can equivalently be moved to the end by
+subtracting it from both endpoint bounds, since $V_1$ is constant
+along the comparison. Feasibility of $s<1$ must hold throughout
+any endpoint interval on which this argument is used.
+
+A trial spline with only separable terms in $W,W^2$ gave spurious
+positive margins when intermediate values of $W$ were not tested.
+Adding cross terms $WU,WV$ improved sampled margins on some bands
+but has not given a rational covering of the full state space and
+the endpoint ranges. No stronger threshold is inferred. The parabolic
+tests in [the fourth-order proof](ratio.md) give another way to use
+off-ray points, one that can also work inside an open triangle.
 
 ## Rejected routes and checks
 
@@ -95,3 +162,30 @@ ratios in the differential comparison.
   with symbolic spline data, and sample tensor interpolation and both
   subdivision halves. The global sign checks are separate. No external
   proof assistant or independent reviewer endorsement is implied.
+
+## Follow-up from the joint tradeoff and delayed comparison
+
+The targeted literature check compared the prescribed-step control in
+Hildebrand (arXiv:2003.08650), single-step decrease bounds in Ivanova
+and Hildebrand (arXiv:2202.06909), and the univariate interpolation
+in Rubbens et al. (arXiv:2506.22764). The [joint result](joint.md)
+uses a weighted family of two-step comparisons inside the actual
+convex triangle. A separate symbolic audit re-expanded (T) into (U).
+The uniform $O(L^2\log(1/L))$ discrepancy in $H[D,W]$ is multiplied
+by a weight of order $L^2$ and integrated over length $L$. The
+$O(L^5\log(1/L))$ error is therefore $o(L^4)$.
+
+The sampled forward fits for moving the immediate closed guarantee
+past 0.873 lost their margin on finer grids. The reverse constraint
+still lacks a certified comparison on the full set of reachable
+states. The improved delayed bounds come from comparisons with the
+attained minimizer. They leave the immediate comparison open.
+
+Adding a positive rank-one quadratic, a third affine log, and a
+single switched scalar curvature to two logarithms did not improve
+the closed witness in local numerical trials. Failure of a sampled
+fit gives no exclusion theorem for these families. In the
+[larger polynomial extension](larger-extension.md), tests at
+$m=26,27$ did not pass the same mixed-region coefficient checks at
+$t=1/(u(u-1))$. The accepted $m=25$ data are certified independently
+of the numerical proposals.

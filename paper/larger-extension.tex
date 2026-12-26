@@ -1,0 +1,46 @@
+\subsection{Improved closed counterexamples}
+\begin{proposition}\label{prop:larger-extension}
+The optimal uniform exact-search tail threshold for closed objectives
+in dimensions at least two is below $0.9565759$. The analogous
+residual-halving threshold is below $0.9409696$.
+\end{proposition}
+\begin{proof}
+Use the construction of Theorem~\ref{thm:extension} with $m=25$ and
+$u=2(m+4)/(m+2)=58/27$. At $t=1/(u(u-1))$ the coefficient in
+the agreement rectangle is $\eta=729/7192$.
+The value and first three derivatives of $P$ match at~$1$ by the
+same integration identities, and $0\le P(x)\le ux$. The outer
+region test uses $2\eta<1$. In the inner and mixed regions use the
+same determinant and cubic coefficient tests with dyadic subdivision
+in the spatial variables. The polynomials on the two halves of an
+axis of degree $n$ are $2^n p(x/2)$ and $2^n p((1+x)/2)$.
+The tests accept 41 terminal sign boxes in the mixed region and 64 in
+the inner square, counted over
+the determinant and cubic conditions. Hence the construction is
+closed with positive Hessian. A positive affine tilt gives compact
+sublevels.
+
+In the agreement rectangle $X\ge1,Y\ge B$ use
+$-\log(XY+\eta B)+cX+dY$ and start at $(1,1)$.
+The data $(B,c,d)$ for the two cases are
+\[
+ (0.45996978,0.10667023,1.33362206),\qquad
+ (0.46797412,0.12443805,1.33676619).
+\]
+Use the trial on the second Newton ray at time $2.6615931$ in the
+first case and the comparator $(7.97221,0.742124)$ in the second.
+All the decimals are rational. We use the interval and
+polynomial tests implemented in the following script.
+\begin{center}
+\texttt{check\_larger\_extension.py}
+\end{center}
+The script brackets the first stationary point, checks membership in
+the agreement rectangle and verifies the gap
+\[
+ 2f(X_1)-f(X_0)-f(Y)>2.8\cdot10^{-6}.
+\]
+The first decrements belong to $(0.9565758,0.9565759)$ and
+$(0.9409695,0.9409696)$, respectively. The exact second search in
+the first case and the global minimum in the second case give the
+respective violations. Quadratic lifting preserves them.
+\end{proof}
