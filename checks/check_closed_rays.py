@@ -3,7 +3,9 @@
 from fractions import Fraction as Q
 from math import isqrt
 from pathlib import Path
-from check_coupled_rays import data, coefficients, split, boxes, log_hi, z_bounds, OK, prune
+from check_coupled_rays import (
+    OK, boxes, ceil_frac, coefficients, data, log_hi, prune, split, tangent, z_bounds,
+)
 
 
 def corridor_outside(box, vlo_end, vhi_end):
@@ -21,10 +23,21 @@ def corridor_outside(box, vlo_end, vhi_end):
             or Ulo>a1/(1-a1)+margin or Uhi<a0/(1+a0)-margin)
 
 
-def cap_boxes(C, box, zs, lo, cap, second_length_cap, depth=0):
+def trace_box(C):
+    """Bernstein test using the planar cubic bound on the scalar part."""
+    for r,u,b,c in C.reshape(-1,4):
+        norm_squared = (u-c)**2+b*b
+        residual = 100*r-77*abs(u+c)
+        if (r < 0 or r*r < norm_squared or residual < 0
+                or residual*residual < 23**2*norm_squared):
+            return False
+    return True
+
+
+def cap_boxes(C, box, zs, lo, cap, second_length_cap, depth=0, *, use_trace=False):
     if (box[1][0]>cap(box[0][1]) or
         corridor_outside(box,Q(".5"),second_length_cap) or
-        OK(C,"move",box) or prune(box,zs,lo)):
+        (trace_box(C) if use_trace else OK(C,"move",box)) or prune(box,zs,lo)):
         return 1
     if depth>=52:
         raise AssertionError([[float(t) for t in interval] for interval in box])
@@ -32,13 +45,58 @@ def cap_boxes(C, box, zs, lo, cap, second_length_cap, depth=0):
     j=lengths.index(max(lengths))
     a,b=box[j]
     m=(a+b)/2
-    return sum(cap_boxes(A,box[:j]+[I]+box[j+1:],zs,lo,cap,second_length_cap,depth+1)
+    return sum(cap_boxes(A,box[:j]+[I]+box[j+1:],zs,lo,cap,second_length_cap,
+                         depth+1,use_trace=use_trace)
                for A,I in zip(split(C,j),[(a,m),(m,b)]))
+
+
+def linked_start_boxes(C, box, lo, hi, depth=0):
+    """Compare on the joint initial states J >= 2*q."""
+    a,(t0,t1),(_,w1) = box
+    p, log_cost = tangent((t0+t1)/2)
+    cosine_max = 2*w1/(1+w1*w1)
+    slope = max(value*cosine_max for value in a)-p
+    t = t1 if slope >= 0 else t0
+    upper_J = slope*t/(1-t)+log_cost-p
+    hi = min(hi, upper_J/2)
+    if hi < lo:
+        return 1
+    den = p.denominator*log_cost.denominator
+    A = (C[...,0]*den + C[...,1]*p.numerator*log_cost.denominator
+         - C[...,2]*log_cost.numerator*p.denominator)
+    B = C[...,3]*den
+    if all((A*q.denominator+B*q.numerator).min() >= 0 for q in (lo,hi)):
+        return 1
+    assert depth < 48, [[float(x) for x in row] for row in box]
+    j = max(range(3),key=lambda j:(box[j][1]-box[j][0])*2**j)
+    left,right = box[j]
+    mid = (left+right)/2
+    return sum(linked_start_boxes(A,box[:j]+[I]+box[j+1:],lo,hi,depth+1)
+               for A,I in zip(split(C,j),[(left,mid),(mid,right)]))
+
+
+def linked_terminal_boxes(rows, mu, beta, rho, lower, upper):
+    """Orthogonal terminal polynomial on the feasible second-length interval."""
+    coefficients0 = [(x+y)/2 for x,y in zip(*rows[:2])]
+    c0,c1,_,c3,*_ = coefficients0
+
+    def value(t):
+        return mu*beta*rho*t-c0*(1-t)-c1*t-c3*t*t
+
+    def check(a,b,depth=0):
+        x,y = value(a),value(b)
+        mid = (a+b)/2
+        if min(x,y,2*value(mid)-(x+y)/2) > 0:
+            return 1
+        assert depth < 20, (float(a),float(b))
+        return check(a,mid,depth+1)+check(mid,b,depth+1)
+
+    return check(lower/(1+lower),upper/(1+upper))
 
 
 def one(
     path, top, lo, hi, mu, v, *, bottom=Q(".844"), orthogonal=True,
-    trial=None, cap=Q(1), second_length_cap=None
+    trial=None, cap=Q(1), second_length_cap=None, linked_floor=None, shift=Q(0)
 ):
     alpha, beta, rho, fee = map(Q, [".37", ".39", ".27", ".27843"])
     if trial is not None:
@@ -52,6 +110,12 @@ def one(
     # This length cap refers to a failed first comparison with Y=X2.
     # The separate nonorthogonal cap refers to Y=x^star.
     assert second_length_cap is None or orthogonal and second_length_cap > 0
+    if linked_floor is not None:
+        from check_axial_bound import log_lo
+        assert second_length_cap is not None and 0<linked_floor<1
+        inverse = 1/(1-linked_floor)
+        assert inverse-1-log_lo(inverse) < lo
+        assert 27*Q(".77")**2 > 16
 
     def radius_cap(a):
         if not orthogonal:
@@ -71,17 +135,27 @@ def one(
         # enforce the start comparison at both endpoints of the q range.
         A[2] += 2 * mu * beta * a * Y * d
         A[5] += mu * beta * rho * Y * d
-        A.append(A[4] - mu * ((fee - alpha * a) * Y + hi * (Y - v * (1 - t))) * d)
-        A[4] -= mu * ((fee - alpha * a) * Y + lo * (Y - v * (1 - t))) * d
+        if linked_floor is None:
+            A.append(A[4] - mu*((fee-alpha*a)*Y+hi*(Y-v*(1-t)))*d)
+            A[4] -= mu*((fee-alpha*a)*Y+lo*(Y-v*(1-t)))*d
+        else:
+            X = t*2*w/(1+w*w)
+            A[4] += ((1-gamma)*a*X-mu*(fee-alpha*a)*Y)*d
+            A[6] *= gamma
+            A[7] *= gamma
+            A.append(-((k-2*gamma)*(1-t)+mu*Y)*d)
         return A
 
     rows = [list(map(Q, line.split())) for line in path.read_text().splitlines()]
     n = len(rows) - 2
     assert n > 0 and all(len(row) == 7 for row in rows)
+    for row in rows:
+        row[0] += shift
     assert 0 <= rows[0][-1] <= rows[-1][-1] <= 1
     assert all(x[-1] <= y[-1] for x, y in zip(rows, rows[1:]))
     h = top / n
-    zs = z_bounds(16000, top)
+    zs = z_bounds(16000,Q(ceil_frac(16000*top),16000))
+    gamma = (rows[-1][-1]+rows[-2][-1])/2
     # At the start J >= 2*lo.  Use a rational upper bound on omega(top).
     # log(1+top) = log(2)-log(2/(1+top)).
     # A one-sided bound for log(2) via the first 16 positive terms.
@@ -92,18 +166,33 @@ def one(
         A = coefficients(rows[i : i + 3], i, h, k, Q(0), closed)
         box = [(h * i, h * (i + 1)), (Q(0), radius_cap(h * (i + 1))), (Q(-1), Q(1))]
         if i == 0:
-            C = A[0:1, :, :, 5:6]
-            sub = [(Q(0), Q(0)), box[1], box[2]]
-            if orthogonal:
-                C = split(C, 2)[0][:, :, -1:, :]
-                sub[2] = (Q(0), Q(0))
-            total += boxes(C, "end", sub, zs, lo, bottom)
-        for j in [4, 8]:
-            total += boxes(A[:, :, :, [j, 6, 7]], "start", box, zs, initial, bottom)
+            if linked_floor is None:
+                C = A[0:1, :, :, 5:6]
+                sub = [(Q(0),Q(0)),box[1],box[2]]
+                if orthogonal:
+                    C = split(C,2)[0][:,:,-1:,:]
+                    sub[2] = (Q(0),Q(0))
+                total += boxes(C,"end",sub,zs,lo,bottom)
+            else:
+                total += linked_terminal_boxes(rows,mu,beta,rho,linked_floor,second_length_cap)
+        if linked_floor is None:
+            for j in [4,8]:
+                total += boxes(A[:,:,:,[j,6,7]],"start",box,zs,initial,bottom)
+        elif box[0][1] >= bottom:
+            start_lo = max(bottom,box[0][0])
+            s0 = start_lo/h-i
+
+            def start_eval(s,t,w,co,i,h,mode,m):
+                return closed(s0+s*(1-s0),t,w,co,i,h,mode,m)
+
+            start = coefficients(rows[i:i+3],i,h,k,Q(0),start_eval)
+            total += linked_start_boxes(start[:,:,:,[4,6,7,8]],
+                                        [(start_lo,box[0][1]),*box[1:]],lo,hi)
         if second_length_cap is None:
             total += boxes(A[:, :, :, :4], "move", box, zs, lo, bottom)
         else:
-            total += cap_boxes(A[:, :, :, :4], box, zs, lo, radius_cap, second_length_cap)
+            total += cap_boxes(A[:,:,:,:4],box,zs,lo,radius_cap,second_length_cap,
+                               use_trace=linked_floor is not None)
     return total
 
 

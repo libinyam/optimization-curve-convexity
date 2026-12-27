@@ -1,0 +1,69 @@
+\subsection{Coupling the axial cost and transverse motion}
+\begin{proposition}\label{prop:axial-shear}
+In the frame of (C), assume $Y-X_1=-V_1w_1$, with $V_1>0$.
+At a point $X$ of the first search use the remaining affine
+coordinate $t\in[0,T]$ with unit initial curvature. With $p$
+and $p_*$ the actual and clipped reciprocal curvatures of (AX),
+set $\rho=p(T)$, $M=(1+\rho+T)/2$ and
+$\varepsilon=\int_0^T t(p^{-2}-p_*^{-2})\,dt$. For $a>0$ take
+$S=\max\{|U-T|,|z_1 V_1-zV|/a\}$ with $z=g^\top w$. Then
+\[
+ S^3\le
+ 1536 M^3(VV_1)^{3/2}e^{3\sqrt{aT}/2}\,\varepsilon .
+\]
+In a first comparison failure $z_0=0$ and $z_1V_1>q+\omega(V_1)$,
+so the cost gap at the start is positive.
+The estimate applies on open restrictions with the specified
+attained endpoint.
+\end{proposition}
+\begin{proof}
+Matrix contraction gives $b^2\le1-p'^2$ since $p'=-u$.
+The identities $\frac{d}{d\ell}(Vw)=-2bVe$,
+$e=p(t)e(0)$ and $d\ell=dt/p(t)$ give
+$U-T=2\int_0^T b(t)V(t)\,dt$. Since
+$|\dot V|\le V$ and the intrinsic length satisfies
+$s=\int_0^T p^{-1}\,dt\le\sqrt{aT}$, the bounds from both
+ends give $V(t)^2\le VV_1e^s$.
+Also $\frac{d}{d\ell}(zV)=2abV$ by (G).
+In the affine coordinate its integral has weight $a(t)/p(t)$
+in place of $1$ in the formula for $U-T$. This weight is the
+negative axial derivative and decreases from $a$ to zero.
+So $S\le2\sqrt{VV_1e^s}\int_0^T |b|\,dt$. In the first
+comparison the lower model at $X_1$ gives
+$z_1V_1\ge\delta_1+\omega(V_1)$.
+
+The clipping has slopes $-1,+1,-1$ separated by switches
+$l,r$. The difference $p-p_*$ is nonnegative before $l$,
+nonpositive after $r$, and nonincreasing between them.
+Pick a crossing $t_c\in[l,r]$. Both reciprocals lie in
+$(0,M]$. Equality of the gradient integrals gives
+\[
+ \varepsilon\ \ge\ \frac{2}{M^3}
+        \int_0^T |t-t_c|\,|p-p_*|\,dt .
+\]
+Put $E=1-p_*'p'$, so $b^2\le2E$. On
+$[0,l],[l,t_c],[t_c,r],[r,T]$ respectively, $|p-p_*|$ is the
+integral of $E$ from its vanishing end $0,t_c,t_c,T$. On
+exchanging integrals the resulting weight of $E(\tau)$ is at
+least $d(\tau)^2/2$, where $d$ is the distance to $l$ on the
+first two intervals and to $r$ on the last two. For example,
+the first weight is
+$\int_\tau^l(t_c-t)\,dt\ge(l-\tau)^2/2$. The other integrations
+give the same estimate in the respective directions.
+Thus $\int d^2b^2\le2M^3\varepsilon$. If the clipping has
+a single slope of unit magnitude, the endpoint constraints
+force $p=p_*$ and $b=0$, yielding the claim directly.
+
+For $d_0>0$ use
+\[
+ |b|\le \frac{d^2 b^2}{2d_0^2}+
+      \sup_{0\le z\le1}\left(z-\frac{d^2z^2}{2d_0^2}\right).
+\]
+On the half-line $d\ge0$ the supremum equals
+$1-d^2/(2d_0^2)$ for $d\le d_0$, and $d_0^2/(2d^2)$ otherwise.
+It integrates to $4d_0/3$. Apply this bound on each of the four
+intervals and minimize
+$M^3\varepsilon/d_0^2+16d_0/3$ to get
+$(\int|b|)^3\le192 M^3\varepsilon$. For $\varepsilon=0$ let
+$d_0\downarrow0$. The transport bounds give the conclusion.
+\end{proof}

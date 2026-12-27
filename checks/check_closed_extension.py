@@ -47,11 +47,16 @@ def formulas(m=18):
 
 def forms(mixed, m=18):
     _, t, _, _, _, inner, outer = extension_data(m)
+    return extension_forms(t, inner, outer if mixed else inner)
+
+
+def extension_forms(t, inner, vertical):
+    """Hessian determinant and cubic inequality for two polynomial profiles."""
     # Optional reciprocal only AFTER differentiating. A monomial x^(i+1)y^(j+1)
     # contributes falling factorials along (x, b*y), then is divided by xy.
     co = {(0, 0): Q(1)}
     for i, v in inner.items():
-        for j, w in (outer if mixed else inner).items():
+        for j, w in vertical.items():
             co[i, j] = t * v * w
     den = lcm(*(c.denominator for c in co.values()))
 

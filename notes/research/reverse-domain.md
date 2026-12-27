@@ -176,7 +176,7 @@ interval, use the residual cap and the bounds $0.31<q<0.57$ and
 $0.5<V_1<2.66$. Apply the same forward trial and the same ten
 comparison splines as in the earlier proof, adding the constant
 $1/20000$ to the fifth spline and rescaling the $a$ grid
-rescaled to the new threshold. On each spline interval replace
+to the new threshold. On each spline interval replace
 the compactified radius cap by the smaller of (MC) and
 $1-(1-a)/3.66$, evaluated at its largest $a$. The cap is
 constant on that interval. In adaptive subdivision, exclude a
@@ -199,3 +199,58 @@ is orthogonal. The Bernstein degree is still $(2,3,8)$.
 | `mid9` | $[0.50,0.57]$ | 3861 |
 
     python3 checks/check_midpoint_refinement.py
+
+## Linked comparison up to 0.87315625
+
+The same attained-search and radius-$0.567$ ball assumptions give
+a nonincreasing tail at every $\lambda_N\le0.87315625$. The only
+additional comparison to check is the first one, with
+$\lambda_N\in[0.873125,0.87315625]$.
+
+In the [forward comparison](closed-rays.md), use the actual
+restriction $2q<J_0$. Since $\gamma$ is nondecreasing, take
+$\bar\gamma=\gamma(T)$ at the upper endpoint of the $a$ grid.
+The starting bound for $K$ becomes
+$$
+ \bar\gamma J_0+(k-2\bar\gamma)q
+ +\mu(q+C_0-\alpha a)V_0.
+$$
+On each starting box, bound $J_0=aU_0-\omega(R)$ above using
+$\omega(R)\ge pR-\omega_*(p)$ for a rational $p$ and a rational
+upper bound for $\omega_*(p)$. Narrow the admissible cost
+interval to $q\le \operatorname{upper}(J_0)/2$. The inequality
+for $L_0$ is affine in $q$ and checked at both endpoints.
+The Bernstein chart in $a$ is restricted to the actual starting
+interval. The transverse bound used for motion is computed to the
+next $1/16000$ grid point to cover the chosen upper decrement.
+
+In a cost band $q\ge l$, a terminal second length $V_1\le v_-<1$
+would give
+$$
+ \delta_1\le \int_0^{v_-}\frac{t}{(1-t)^2}\,dt
+ =v_-/(1-v_-)+\log(1-v_-).
+$$
+When this is less than $l$, restrict the terminal polynomial to
+the compactified radius interval corresponding to
+$V_1\in[v_-,2.66]$ and check its strict sign there.
+
+For motion, test the cubic at $(\sqrt{3}/2,\pm1/2)$ and average
+to get $|u+c|\le8/(3\sqrt3)$. A contracted symmetric matrix with
+such trace has scalar part of magnitude at most $0.77$, and
+this magnitude plus the norm of its trace-free part is at most
+one. Thus for each Bernstein coefficient vector $(d_0,d_1,d_2,d_3)$,
+write $N=\sqrt{(d_1-d_3)^2+d_2^2}$ and check
+$$
+ d_0\ge N,\qquad 100d_0\ge77|d_1+d_3|+23N .
+$$
+This bounds the maximum over all admissible controls; the code
+checks the two nonnegative remainders and their squares.
+
+The ten original midpoint tables are rescaled to the new $a$
+grid. Add the constants $0.00014$, $0.00013$, and $0.00017$
+to tables 3, 4, and 5, respectively. The other tables are used
+without a constant shift. The ten subdivisions have 77,316
+terminal boxes in total. The rational terminal floors and
+the endpoint, motion and initial tests are reproducible with
+
+    python3 checks/check_midpoint_linked.py

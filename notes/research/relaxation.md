@@ -223,3 +223,50 @@ reverse trial kept its previous objective, 0.88259459
 (0.88288339 with sampled cubics). These are numerical comparisons
 of relaxations. No bound on the optimal Newton threshold follows
 from their solver objectives.
+
+## Two-power profiles and further reverse trials
+
+The [two-power extension](power-extension.md) replaces $1-x$ by
+$1-x^{20}$ and uses a slightly smaller coupling than the
+unconstrained shift-maximizing weight. A mixed-region Newton
+endpoint then improves the bounds for both comparisons. Using
+the full mixed patch of the earlier profile also improves the
+halving example. This identifies the agreement-rectangle
+constraint in the earlier witness search as a consequential
+restriction, especially for halving.
+
+The axial mixed-region test rejected the trial piecewise-linear
+pulses concentrated near the seam and the tested mixtures of a
+certified pulse with a higher-degree pulse. The second pulse
+improved the nominal shift while increasing the axial cubic
+before the seam. The reflected Fenchel conjugate of the complete
+two-power extension and its explicit outer formula were also
+tested numerically. The resulting feasible candidates had
+higher decrements than the certified primal witnesses.
+
+For a three-state reverse comparison we replaced the initial
+longitudinal state $W_0$ in the projected reverse trial by a
+cost-dependent scalar cap derived from (AX). With the tested
+trial parameters, the sampled optimization typically set the
+reverse multiplier to zero. Denser first-ray grids exposed
+the motion boundary at small $a$ and near spline knots. The
+tests at $0.874$ left retained boxes unverified. They include
+boxes where the reflection inequality, rather than the trace
+bound, was active.
+
+The trace restriction follows by testing the planar cubic at
+$(\sqrt{3}/2,\pm1/2)$ and averaging. In the frame of (C) it gives
+$|u+c|\le8/(3\sqrt{3})$. Together with matrix contraction it
+bounds the support function for coefficients $(d_1,d_2,d_3)$ by
+the larger of $N$ and $0.77|d_1+d_3|+0.23N$, where
+$N=\sqrt{(d_1-d_3)^2+d_2^2}$. This follows by writing the
+matrix as a scalar part of magnitude at most $0.77$ and a
+trace-free part whose norm plus the scalar magnitude is at most
+one. The tested reflection constraints remain unchanged by that
+restriction.
+
+The [axial shear inequality](axial-shear.md) makes the
+longitudinal and transverse bounds dependent: achieving the
+scalar minimum cost forces $U=T$. The cubic modulus in that
+result applies to continuous ray data. The spline trials and
+conjugate witness searches above are numerical evidence.

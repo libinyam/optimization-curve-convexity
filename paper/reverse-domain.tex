@@ -182,3 +182,44 @@ which now ends at $0.57$. The checker
 \texttt{check\_midpoint\_refinement.py} verifies all boxes and
 the auxiliary state bounds. This rules out the first increase.
 \end{proof}
+
+\begin{corollary}\label{cor:linked-midpoint}
+The conclusion of Theorem~\ref{thm:midpoint-refinement} holds
+up to $\lambda_N=0.87315625$.
+\end{corollary}
+\begin{proof}
+For the remaining first comparison, rescale the ten midpoint
+tables to $T=0.87315625$. Add $0.00014$, $0.00013$ and
+$0.00017$ to the fourth, fifth and sixth comparison functions,
+respectively. The motion test uses the same state restrictions.
+The planar cubic at $(\sqrt{3}/2,\pm1/2)$ implies
+$|u+c|\le8/(3\sqrt3)$ by averaging. Thus the magnitude of the
+scalar part of a contraction is at most $0.77$. For each
+Bernstein coefficient vector $(d_0,d_1,d_2,d_3)$, the conditions
+\[
+ d_0\ge N,\qquad 100d_0\ge77|d_1+d_3|+23N,\qquad
+ N^2=(d_1-d_3)^2+d_2^2
+\]
+suffice by bounding the norm of the trace-free part by one minus
+the scalar magnitude. The transverse envelope is rounded up to
+the next mesh endpoint in the maximal decrement.
+
+At the start use $\bar\gamma=\gamma(T)$ and
+\[
+ K_0\le\bar\gamma J_0+(k-2\bar\gamma)q+
+            \mu(q+C_0-\alpha a)V_0 .
+\]
+In each starting box an upper bound on $J_0$ from the tangent
+lower bound for $\omega(R)$ gives an upper bound on $q$ through
+$2q<J_0$. Check $L_0\ge K_0$ at the two remaining cost endpoints
+using the chart restricted to the actual starting interval.
+For each cost band, a lower bound $v_-$ on $V_1$ follows from
+$\delta_1\le v_-/(1-v_-)+\log(1-v_-)$ whenever $V_1\le v_-<1$.
+The terminal quadratic is tested on the compactification of
+$[v_-,2.66]$. The rational checks in
+\[
+\texttt{check\_midpoint\_linked.py}
+\]
+verify the motion, initial and terminal comparisons in 77316
+terminal boxes and exclude a first increase.
+\end{proof}

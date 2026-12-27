@@ -63,7 +63,7 @@ the given finite rational checks and makes no claim of optimality of
 the extension. The earlier $m=18$ examples and their checks remain
 available.
 
-## Largest shift in this polynomial family
+## Largest shift for the cutoff $1-x$
 
 The optimal shift of a standard self-concordant extension of this
 form is exactly $729/7192$. This holds over all integers $m\ge0$

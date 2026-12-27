@@ -1,0 +1,69 @@
+\subsection{Two-power closed extension and witnesses crossing its seam}
+\begin{proposition}\label{prop:power-extension}
+The optimal closed-class tail threshold is below $0.95656515$,
+and the optimal closed-class residual-halving threshold is below
+$0.94036874$. Both violations occur in dimension two on closed
+objectives with attained global and ray minima.
+\end{proposition}
+\begin{proof}
+For $m=19$ and $p=20$ prescribe
+\[
+ P'''(x)=-\frac{2(m+3)(m+p+3)}p x^m(1-x^p)
+\]
+on $[0,1]$ with $P(0)=P'(0)=P''(1)=0$. Integration gives
+$u=P'(1)=88/41$ and $u-P(1)=\frac12\int_0^1x^2(-P'''(x))\,dx=1$.
+Continue $P$ by $ux-1$ through third order. With $t=1681/4400$
+let $F(x,y)=xy+tP(x)P(y)$. Because $0\le P(x)\le ux$, the
+comparison $xy\le F\le(1+tu^2)xy$ gives boundary blow-up and
+compact sublevel sets after any strictly positive affine tilt.
+
+Use the determinant and sextic tests from
+Theorem~\ref{thm:extension}. The monomials of $P(x)/x$ have
+exponents $1,m+2,m+p+2$. Rational subdivision gives 49
+mixed-region and 39 inner-region sign boxes. The outer region
+agrees, up to normalization and an additive constant, with a
+shifted logarithm of normalized shift
+$t/[1+tu(u-1)]^2=42025/413996<1/2$. This proves positive
+Hessian and standard self-concordance throughout the quadrant.
+The shift exceeds $729/7192$ because the cutoff $1-x^p$
+allows a different curvature profile. Compactness and strict
+convexity give attained global and exact search minima.
+
+With $s=tu/(1+tu^2)$ take $x=s+(1-s)X$, $y=s+(1-s)Y/B$.
+Add $cX+dY$ and start at $(X,Y)=(1,1)$. The rational inputs
+are as follows.
+\[
+\begin{array}{c|rrr|l}
+ & B & c & d & \text{First minimizing time bracket}\\ \hline
+ \text{Tail} &0.460322986&0.106671159&1.333576992&
+ [1.45265403538,1.45265403540]\\
+ \text{Halving} &0.520275847&0.12441217&1.334244909&
+ [1.42118840190,1.42118840192]
+\end{array}
+\]
+In each case the endpoint of the first search is in
+$x>1$, $0<y<1$. The checker verifies the directional derivative signs
+and evaluates the actual inner piece at the bracketed endpoint.
+In the first row use time $2.6611373$ on the second Newton ray.
+In the second row take the feasible point $(X,Y)=(7.96670384,0.74285831)$.
+Rational interval bounds give
+$2f(X_1)-f(X_0)-f(\mathrm{comparator})>3.8\cdot10^{-6}$
+and respectively
+\[
+ 0.95656513<\lambda_0<0.95656515,\qquad
+ 0.94037191<\lambda_0<0.94037194.
+\]
+The exact second search and global minimum, respectively, can only
+improve on their comparators. For the earlier profile of
+Proposition~\ref{prop:larger-extension}, take
+$(B,c,d)=(0.521327536,0.124411469,1.334229954)$ in the same coordinates.
+The bracket $[1.42116564355,1.42116564357]$ places the first
+iterate in the mixed region. The comparator $(7.96670974,0.742863)$
+gives the same strict halving margin with
+$0.94036870<\lambda_0<0.94036874$. Independent quadratic coordinates
+at zero preserve each calculation. The sign boxes and witnesses
+are verified by
+\[
+\texttt{check\_power\_extension.py}.
+\]
+\end{proof}
