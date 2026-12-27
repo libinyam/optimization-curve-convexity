@@ -52,7 +52,7 @@ def cap_boxes(C, box, zs, lo, cap, second_length_cap, depth=0, *, use_trace=Fals
                for A,I in zip(split(C,j),[(a,m),(m,b)]))
 
 
-def linked_start_boxes(C, box, lo, hi, depth=0, *, use_gap=False):
+def linked_start_boxes(C, box, lo, hi, depth=0, *, use_gap=False, coupling=None):
     """Compare on the joint initial states J >= 2*q."""
     a,(t0,t1),(_,w1) = box
     p, log_cost = tangent((t0+t1)/2)
@@ -70,22 +70,34 @@ def linked_start_boxes(C, box, lo, hi, depth=0, *, use_gap=False):
     A = (C[...,0]*den + C[...,1]*p.numerator*log_cost.denominator
          - C[...,2]*log_cost.numerator*p.denominator)
     B = C[...,3]*den
-    if (A*lo.denominator+B*lo.numerator).min() >= 0:
-        if (A*hi.denominator+B*hi.numerator).min() >= 0:
+    low_good = (A*lo.denominator+B*lo.numerator).min() >= 0
+    if low_good and (A*hi.denominator+B*hi.numerator).min() >= 0:
+        return 1
+    if use_gap == "targeted" and depth>=16:
+        from check_chord_gap import chord_gap
+        cost = min(Q(x,-y) for x,y in zip(A.flat,B.flat) if y<0) if low_good else lo
+        desired = (1+(10**7*(upper_J-2*cost)).__floor__())*Q(1,10**7)
+        if 0 < desired <= Q(".004") and chord_gap(box,cost,hi,refined=True,
+                                                   coupling=coupling,desired=desired):
             return 1
-        if use_gap and depth >= 16:
-            from check_chord_gap import chord_gap
-            for lower in (lo,max(lo,hi-Q(".0008"))):
-                gap = chord_gap(box,lower,hi) if lower <= hi else 0
-                if gap:
-                    hi = min(hi,max(lower,(upper_J-gap)/2))
-            if (A*hi.denominator+B*hi.numerator).min() >= 0:
-                return 1
+    elif use_gap and depth >= 16 and (low_good or coupling is not None):
+        from check_chord_gap import chord_gap
+        for lower in (lo,max(lo,hi-Q(".0008"))):
+            gap = (chord_gap(box,lower,hi,refined=use_gap in ("refined","coupled"),
+                              coupling=coupling) if lower <= hi else 0)
+            if gap:
+                cap = (upper_J-gap)/2
+                hi = min(hi,cap if lower==lo and coupling is not None else max(lower,cap))
+                if hi < lo:
+                    return 1
+        if low_good and (A*hi.denominator+B*hi.numerator).min() >= 0:
+            return 1
     assert depth < 48, [[float(x) for x in row] for row in box]
     j = max(range(3),key=lambda j:(box[j][1]-box[j][0])*2**j)
     left,right = box[j]
     mid = (left+right)/2
-    return sum(linked_start_boxes(A,box[:j]+[I]+box[j+1:],lo,hi,depth+1,use_gap=use_gap)
+    return sum(linked_start_boxes(A,box[:j]+[I]+box[j+1:],lo,hi,depth+1,use_gap=use_gap,
+                                  coupling=coupling)
                for A,I in zip(split(C,j),[(left,mid),(mid,right)]))
 
 
@@ -227,8 +239,11 @@ def one(
                 return closed(s0+s*(span-s0),t,w,co,i,h,mode,m)
 
             start = coefficients(rows[i:i+3],i,h,k,Q(0),start_eval)
+            coupling = (((alpha,beta,rho,fee),linked_floor,second_length_cap)
+                        if start_gap in ("coupled","targeted") else None)
             total += linked_start_boxes(start[:,:,:,[4,6,7,8]],
-                                        [(start_lo,box[0][1]),*box[1:]],lo,hi,use_gap=start_gap)
+                                        [(start_lo,box[0][1]),*box[1:]],lo,hi,use_gap=start_gap,
+                                        coupling=coupling)
         if second_length_cap is None:
             total += boxes(A[:, :, :, :4], "move", box, zs, lo, bottom)
         else:

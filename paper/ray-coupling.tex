@@ -1,0 +1,96 @@
+\subsection{A shared endpoint test for two exact searches}
+\label{sec:coupled-stationarity}
+
+Let $a,T,U,V$ be the initial first-ray coordinates, with $q$ its
+decrease, $v=V_1$ the second length and $z_1$ its starting
+decrement. Use the same forward trial (F), with parameters
+$(\alpha,\beta,r,C_0)$, to write
+\[
+ (z_1+r)v\le D=(q+C_0-\alpha a)V/\beta .
+\]
+A first-comparison failure gives $z_1 v>q+\omega(v)$. Therefore
+$q+\omega(v)+rv<D$, providing an upper bound $v_+$.
+The sharp gradient bands of Section~\ref{sec:spectral-rays} can
+further reduce it. On a short length interval $[v_-,v_+]$,
+choose a lower-gradient comparator with switch $\ell\le v_-$
+and $Q_+(\ell,v_+)\le q$. Its cost at fixed switch increases with
+length, so $z_1v\ge v_- z_+(\ell,v_-)$ on the whole interval.
+
+\begin{proposition}\label{prop:coupled-stationarity}
+Let $T\le T_+<U$, and assume that the full unit Hessian ball
+at $X_1$ is feasible. Set $A_+=a(U-T_+)-D$ and let
+$b_-=r+A_+/v_+$ if $A_+\ge0$, and zero otherwise. Then the
+first terminal reciprocal $\rho$ satisfies
+\[
+ \rho^2\le P_+^2
+   =a^{-2}\{\omega^{-1}(aT_+-q)^2-b_-^2\}.
+\]
+The right side must be at least $(1+a)^{-2}$.
+With $\Delta=q-\omega(a)$,
+$E_+=(1+a)\exp(\sqrt{\Delta\log((1+a)P_+)})$ and
+$v\ge v_{\rm floor}$, one also has
+\[
+ (U-T_+)^2\le
+ V^2(P_+^2E_+^2-1)\left(1-\frac{v_{\rm floor}^2}{V^2 E_+^2}\right).
+\]
+Both factors on the right must be nonnegative. A violation
+excludes every first distance at most $T_+$.
+\end{proposition}
+
+\begin{proof}
+The first gradient difference in the terminal dual metric has
+squared norm $N^2=a^2\rho^2+(z_1-a(U-T)/v)^2$.
+From the available unit ball at $X_1$, comparing its upper
+model with the affine support at $X_0$ gives
+$\omega(N)\le aT-q$ by conjugacy. The forward trial bounds
+$z_1-a(U-T)/v\le-r-A_+/v$, proving the first inequality.
+The conditional moments of Proposition~\ref{prop:conditional-arc}
+give $L_1-\log(1+a)\le\sqrt{C\Delta}$ by Cauchy--Schwarz, with
+$C=\log((1+a)\rho)$. Thus $e^{L_1}\le E_+$. The first
+determinant in \eqref{eq:spectral-ray}, with the same terminal
+metric for $N$ and the shear, yields the second inequality.
+\end{proof}
+
+Suppose the diagonal loss is at most $\epsilon_0$. If $A<0$ and
+$B_0>y C_+$, where $K=(A/T+B_0)/y$ in
+Proposition~\ref{prop:chord-gap} and $C_+$ bounds the transverse
+gradient magnitude, then $T\le-A/(B_0-yC_+)$. Otherwise the
+stationarity projection would exceed $C_+$. Excluding this whole
+distance interval by Proposition~\ref{prop:coupled-stationarity}
+certifies larger loss. A retained box near
+$a=0.874$ and $q=0.41$ has certified loss above $1/320000$
+from this coupled test. The diagonal-only test yields zero for
+that box.
+
+The full terminal metric can be shared with a further
+second-ray interpolation test. Write $x=U/R$, $y=V/R$,
+$n=x e-yw$ and $m=y e+xw$. With $S=(U-T)/V$ and $B=v/V$,
+the second unit frame $(e_2,m_2)$ has columns
+$((Sx+y)/B,(Sy-x)/B)$ and $(\rho x,\rho y)$ in $(n,m)$.
+The terminal $H_2$ in $(n,m)$ has entries
+$P^{-2},k_dP^{-2}, k_d^2P^{-2}+B_d^2$ from the diagonal.
+Thus the reciprocal and shear for second-ray interpolation are
+$(e_2^\top H_2 e_2)^{-1/2}$ and
+$e_2^\top H_2m_2/(e_2^\top H_2e_2)$.
+The conjugate model uses the inverse of this same matrix.
+In the initial frame
+$g_2=-a e+A_d n+G_d m$ and $g_1=Bz_1w$, where $A_d,G_d$ are
+the diagonal transports. In particular the signed second-ray
+transverse component is $\rho(-a+xA_d+yG_d)$. Its scalar
+decrease satisfies $Q_2=J_0-q-\epsilon$ exactly. These
+identity-based constraints preserve shared variables in both
+primal and dual interpolation.
+
+\begin{corollary}\label{cor:refined-diagonal-band}
+Under the attained minima and starting ball assumptions of
+Corollary~\ref{cor:transport-corridor}, a first comparison failure
+at $\lambda_N\le0.874$ requires $0.4<q<0.439$.
+\end{corollary}
+
+\begin{proof}
+Retain the comparison polynomial and use the piecewise
+stationarity loss obtained from Proposition~\ref{prop:diagonal-interior}.
+The rational checker covers the band $[0.39,0.4]$ in
+33,999 terminal boxes. The previously certified outer bands
+cover the rest of the claimed exclusion.
+\end{proof}

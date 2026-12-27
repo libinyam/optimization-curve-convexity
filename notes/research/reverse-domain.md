@@ -316,3 +316,19 @@ All spline shifts, last-coefficient increments and trial values
 are given as exact rationals in the checker.
 
     python3 checks/check_transport_corridor.py
+
+## A refined diagonal certificate at 0.874
+
+The [exact interior curvature estimate](diagonal-interpolation.md)
+gives a piecewise rational bound for the diagonal transverse
+gradient. With the same forward trial and spline comparison,
+the check for $[0.39,0.4]$ uses 33,999 terminal boxes at
+$\lambda_N\le0.874$. Combined with the earlier verified bands,
+any failed first comparison there requires $0.4<q<0.439$.
+
+The [coupled endpoint shear test](ray-coupling.md) additionally
+forces a positive diagonal loss in a retained middle-cost start
+box where the direct stationarity test is silent. The full
+middle-cost band remains open.
+
+    python3 checks/check_ninth_corridor.py

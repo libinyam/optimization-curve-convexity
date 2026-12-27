@@ -1,0 +1,111 @@
+\subsection{Sharp interior curvature and a common two-direction loss}
+\label{sec:diagonal-interpolation}
+
+On a chord of unit-start length $R$ write $p>0$ for its reciprocal
+axial curvature, normalized by $p(0)=1$. This is the reciprocal
+square root of the axial Hessian. Let $\epsilon$ be the forward
+Bregman divergence minus $\omega(R)$.
+
+\begin{proposition}\label{prop:diagonal-interior}
+For $0\le t\le R$ put $h=(1+t-p(t))/(1+t)$ and $r=(R-t)/(1+t)$.
+The sharp lower bound in the closure of scalar chord data is
+\begin{equation}\label{eq:diagonal-interior}
+ \epsilon\ge-\log(1-h)-\frac{h}{1-h/2}
+ +\frac{r h^2}{(1-h)(2-h)}
+ +\omega\left(\frac r{1-h}\right)-\omega(r).
+\end{equation}
+In particular the following expression is a rational lower bound:
+\[
+ \frac{h^3}{12}+\frac{h^4}{8}+\frac{11h^5}{80}
+       +\frac{r h^2}{(1-h)(2-h)}+\frac{h r^2}{1+r}.
+\]
+\end{proposition}
+
+\begin{proof}
+The greatest reciprocal consistent with its prescribed value at
+$t$ is $\min(1+s,p(t)+|s-t|)$. It minimizes the chord loss pointwise
+in curvature. On the prefix, scale $t-s$ by $1+t$.
+The excess prefix loss is
+$\int_0^{h/2}x[(1-h+x)^{-2}-(1-x)^{-2}]\,dx$.
+The excess prefix curvature integral is
+$h^2/[(1+t)(1-h)(2-h)]$ and carries the extra weight $R-t$.
+On the tail, scaling $s-t$ by $1+t$ gives the difference of the
+two $\omega$ terms. This proves \eqref{eq:diagonal-interior}.
+Positive 1-Lipschitz envelope profiles can be approximated by
+smooth scalar profiles. The first two terms have coefficients
+$1/j-2^{1-j}>0$ for $j\ge3$, and the tail is convex in $h$ with
+derivative at zero $r^2/(1+r)$. This proves the rational bound.
+\end{proof}
+
+For the Cauchy--Schwarz estimate of Proposition~\ref{prop:chord-gap},
+use the normalized curvature mass $u=s(1+R)/(R(1+s))$.
+Then $r=R(1-u)$. Under $\epsilon\le\epsilon_0$, invert the rational
+bound at each right node to give nondecreasing defect bounds
+$\eta_j$ on intervals in $u$. With $\eta=\eta_{\rm last}$, the
+original radius estimate $B(s)\le(1+s)e^\sigma$ holds for
+$\sigma=\sqrt{\epsilon_0\eta}/(1-\eta)$.
+The ratio $I/I_0$ is bounded by the tail average of the piecewise
+profile $(1-\eta_j)^{-2}$, which increases with $u$. If $C_j$ is
+the average at each right node (with the final limit at one), the
+squared transverse gradient change is at most
+\[
+ \frac{8\epsilon_0e^{2\sigma}}{3(1+R)}
+       \sum_j C_j^2[(1+s_j)^3-(1+s_{j-1})^3].
+\]
+Indeed $I_0^2/W=1/(1+R)$ in that proof, and the remaining integral
+is bounded by the piecewise averages against $(1+s)^2ds$.
+On a length interval $[R_-,R_+]$, use $R_-$ in the inversions and
+the factor $(1+R)^{-1}$, and $R_+$ in each bracket. The latter
+is increasing with $R$ at fixed nodes because
+$(1+s)^2ds/du=R(1+R)^3/[1+R(1-u)]^4$ is increasing.
+All these bounds can be evaluated with rational arithmetic.
+
+\begin{proposition}\label{prop:two-direction-budget}
+At fixed terminal reciprocal $P$, put $c=(R+P-1)/2$,
+$M=1+c$ and $p_*=\min(1+s,P+R-s)$. It simultaneously
+minimizes both directed Bregman divergences. Let $D_+,D_-$
+be the two excesses above this common envelope and put
+$\mathcal A=(D_++D_-)/R$. In the chord frame, the mixed cubic
+coefficient satisfies $\int_0^R |s-c| b^2\,ds\le M^3\mathcal A$.
+In particular the terminal shear and both normalized transverse
+gradient changes are $O(\sqrt{\mathcal A\log(1/\mathcal A)})$
+at fixed geometry and bounded state factors. This order is sharp
+for isolated local chords with an interior switch.
+\end{proposition}
+
+\begin{proof}
+The minimum follows from $p\le p_*$. The two envelope moments
+are $R-2-\log P+2P/M$ and $R/P-2+\log P+2/M$ by integration.
+The sum of the two excesses is $R\int_0^R(p^{-2}-p_*^{-2})$.
+For $E=1-p_*'p'$,
+the profile deficit is $\int_0^s E$ before $c$ and $\int_s^R E$
+after $c$. Therefore
+$\int(p_*-p)=\int|s-c|E$. The curvature difference is at least
+$2(p_*-p)/M^3$, and $b^2\le2E$. This gives the claimed budget.
+In the frame of Proposition~\ref{prop:chord-gap},
+$k=H[n,m]/H[n,n]$ has derivative $2bB$ in the affine coordinate.
+With $A=\int p^{-2}$ and $I(s)=\int_s^R p^{-2}$, the two
+transverse expressions are $2\int bBI$ and $2\int bB(A-I)$
+with the reverse metric conversion by $B(R)$. To bound any of
+these integrals or the shear, split at $|s-c|=d$. Use $|b|\le1$
+inside and Cauchy--Schwarz with the derived budget outside.
+The integral of $1/|s-c|$ on the outer region is at most
+$2\log(R/d)$. Choose $d=\sqrt{\mathcal A}$ for sufficiently small
+positive loss. At zero loss the profiles coincide and $b=0$.
+
+For sharpness choose a smooth harmonic cubic with nonnegative
+$b=\tau/|s-c|$ on fixed symmetric annuli
+$2\tau\le|s-c|\le d_0$, tapering to zero outside a fixed
+neighborhood and continuing smoothly to $b=1$ at the switch.
+Take $p'$ odd around the switch and positive to its left, with
+$p'^2+b^2=1$; an odd smooth angle gives this interpolation
+on the unit semicircle. Scale the cubic by $1-\tau^3$ for
+strictness, pre-adjusting the unscaled endpoint to
+$1+(P-1)/(1-\tau^3)$ to preserve $P$ exactly after scaling.
+The compatible jets have a local convex tube realization.
+The weighted curvature surplus is of order
+$\tau^2\log(1/\tau)$ since $1-|p'|\asymp b^2$ on the annuli,
+while all three transport integrals have order
+$\tau\log(1/\tau)$. At a boundary switch the endpoint Lipschitz
+constraint instead forces the single affine profile.
+\end{proof}

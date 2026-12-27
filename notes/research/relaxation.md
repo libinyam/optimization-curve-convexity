@@ -298,3 +298,18 @@ initial endpoint could improve the starting sign but introduced
 motion failures around axial decrements $0.71$–$0.73$. The retained
 boxes in these trials are gaps of the certificates, not objective
 counterexamples.
+
+The interior reciprocal interpolation test refines the diagonal
+stationarity bound with 16 rational mass intervals. It certifies
+the additional left-cost interval through $q=0.4$ at $0.874$.
+The shared endpoint test also proves positive loss at a retained
+middle-band box where the signed diagonal estimate alone gives zero.
+
+Extending the previous potential directly to $0.8733$ leaves an
+initial comparison box near $(a,t,w)=(0.8733,0.784751,0.671875)$.
+A trial extending the right band down to $0.4385$ at $0.874$
+also leaves an initial box, near $(0.874,0.788764,0.693357)$.
+An uncovered box records a gap in the certificate and gives no
+realizable objective by itself. The complete shared $H_2$ system
+in the coupling note is an analytic necessary system; the checked
+middle-box exclusion uses its first endpoint subset.
