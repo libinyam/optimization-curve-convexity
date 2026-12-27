@@ -36,14 +36,15 @@ NODES = tuple(1-(1-Q(j,16))**2 for j in range(17))
 
 
 @lru_cache(maxsize=2048)
-def stratified_constant(R0, R1, eps):
-    """Squared transverse transport bound per unit loss on a length interval."""
+def stratified_pieces(R0, R1, eps):
+    """Upper weighted pieces of the squared transport numerator."""
     assert 0 < R0 <= R1 and 0 < eps <= Q(".004")
     upper = tuple(relative_defect_cap(eps,R0*(1-u)) for u in NODES[1:])
     eta = upper[-1]
     twice_sigma = 2*sqrt_upper(eps*eta)/(1-eta)
     assert twice_sigma < 1
-    tail = total = Q(0)
+    tail = Q(0)
+    pieces = []
     for l,h,d in reversed(list(zip(NODES,NODES[1:],upper))):
         tail += round_up((h-l)/(1-d)**2,10**10)
         # The reciprocal-curvature average is increasing in the node.
@@ -52,8 +53,31 @@ def stratified_constant(R0, R1, eps):
         cap = round_up(cap,10**10)
         # For fixed u, (1+s(u))^2 ds/du increases with R.
         P = lambda u: (1+R1)/(1+R1*(1-u))
-        total += round_up(cap**2*(P(h)**3-P(l)**3)/3,10**10)
+        pieces.append((l,round_up(cap**2*(P(h)**3-P(l)**3)/3,10**10)))
+    return tuple(pieces),twice_sigma
+
+
+@lru_cache(maxsize=2048)
+def stratified_constant(R0, R1, eps):
+    """Squared transverse transport bound per unit loss on a length interval."""
+    pieces,twice_sigma = stratified_pieces(R0,R1,eps)
+    total = sum(weight for _,weight in pieces)
     return 8*total/((1+R0)*(1-twice_sigma))
+
+
+def signed_stationarity_upper(R0,R1,gamma,eps):
+    """Upper K=G-gamma*(A-A0), retaining the axial excess."""
+    gamma = Q((10**6*gamma).__floor__(),10**6)
+    if gamma<=0:
+        return sqrt_upper(eps*stratified_constant(R0,R1,eps))
+    pieces,twice_sigma = stratified_pieces(R0,R1,eps)
+    scale = 2/((1+R0)*(1-twice_sigma))
+    # These values bound W_A/W from below on their entire mass intervals.
+    ratios = [(1+2/(R1*(1-u)))/(1+R1) for u,_ in pieces]
+    central = sqrt_upper(scale*sum(weight for _,weight in pieces)/eps)
+    return min(round_up(lam*eps+scale*sum(round_up(weight/(lam+gamma*r),10**10)
+                                        for (_,weight),r in zip(pieces,ratios)),10**10)
+               for lam in (3*central/4,7*central/8,central))
 
 
 def check_identities():

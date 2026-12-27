@@ -1,0 +1,129 @@
+\subsection{Centered transport and a shared terminal Gram entry}
+\label{sec:terminal-moments}
+
+Use the chord and envelope of Proposition~\ref{prop:two-direction-budget}.
+Let $I_*=\int_c^R p_*^{-2}=P^{-1}-M^{-1}$, let $k$ be the
+terminal shear, and let $G$ be the transverse gradient change
+in the initial frame. If $B_{\max}$ bounds the Schur radius,
+the common budget gives the following centered estimate.
+
+\begin{proposition}\label{prop:centered-transport}
+With the preceding notation,
+\[
+ |G-I_*k|\le
+ 2B_{\max}\left[
+ \sqrt{M\mathcal A\{\omega(c)+\omega((R-c)/P)\}}
+ +R\mathcal A\right].
+\]
+The square-root order is sharp for isolated local chords with
+an interior switch and fixed axial endpoint curvatures.
+\end{proposition}
+
+\begin{proof}
+Set $I_0(s)=\int_s^R p_*^{-2}$. In the transport integral
+$G-I_*k=2\int bB(I-I_*)$, replacing $I$ by $I_0$ costs at most
+$2B_{\max}R\mathcal A$. The remaining integral uses
+$\int|s-c|b^2\le M^3\mathcal A$. The weight
+$(I_0(s)-I_*)^2/|s-c|$ integrates to
+$(\omega(c)+\omega((R-c)/P))/M^2$: on the two sides its
+integrands are $(c-s)/(M^2(1+s)^2)$ and
+$(s-c)/(M^2(P+R-s)^2)$. Cauchy--Schwarz gives the estimate.
+In particular neither individual logarithmic bound is needed for
+the centered combination. At zero budget all transport vanishes.
+One may use $B_{\max}\le\exp(\sqrt{R A})$ with $A=\int p^{-2}$.
+If the terminal radius is at most $B_+$, comparison from both
+ends gives the sharper $\sqrt{B_+}\exp(\sqrt{R A}/2)$.
+
+For sharpness choose smooth mirrored bumps of $b$ of size $\tau$
+supported away from the switch and with opposite sign on its two
+sides. Take $p'$ with the envelope sign and $p'^2+b^2=1$ there,
+and smooth the switch over a symmetric interval of width
+$O(\tau^3)$. Use the harmonic cubic and scale by $1-\tau^3$,
+pre-adjusting the terminal reciprocal exactly as in
+Proposition~\ref{prop:two-direction-budget}. The two bumps have
+matching opposite axial defects, and the shift of the switch
+is $O(\tau^3)$. The strict smooth compatible jets have a local
+convex-tube realization. The common axial surplus is of order
+$\tau^2$, and the two bumps contribute with the same sign and
+order $\tau$ to the centered transport. Replacing $I_0$ by $I$
+and smoothing the switch gives lower-order errors.
+\end{proof}
+
+\begin{proposition}\label{prop:terminal-gram}
+For two noncollinear successive exact searches, set
+$d_i=X_2-X_i$, $p_i=g_2-g_i$, $C_i=(p_i^\top d_0,p_i^\top d_1)$
+and $H_{ij}=d_i^\top H_2d_j$ for $i,j=0,1$.
+Fix candidate diagonal entries $D_i=H_{ii}$.
+A dual-radius bound $s_i>0$ is equivalent to nonnegative
+diagonal residuals and the interval restriction
+\begin{equation}\label{eq:dual-gram-interval}
+ H_{01}\in
+ \frac{C_{i0}C_{i1}}{s_i^2}
+ \ \pm\sqrt{\left(D_0-\frac{C_{i0}^2}{s_i^2}\right)
+             \left(D_1-\frac{C_{i1}^2}{s_i^2}\right)}
+\end{equation}
+on a positive definite Gram matrix. In addition,
+the diagonal and second-ray centered transport estimates
+constrain this same scalar entry.
+\end{proposition}
+
+\begin{proof}
+The dual condition is the positive semidefiniteness of the
+Gram matrix minus $C_iC_i^\top/s_i^2$. In two dimensions this
+requires the displayed interval and the diagonal conditions.
+The intersection must contain a point with
+$|H_{01}|<\sqrt{D_0D_1}$. A zero radius requires $C_i=0$.
+At a closed objective the dual radius follows from the full
+unit Hessian ball at $X_2$. The Bregman budgets are
+$aU-q-Q_2$ and $m-Q_2$, where $m=z_1v$ on the second ray.
+Writing $J_y=Tg_2^\top e$, stationarity gives
+$C_0=(J_y+aU,a(U-T))$ and $C_1=(J_y+m,m)$.
+
+Let $t=H_{01}$. With $x=U/R$, $y=V/R$, the two terminal
+reciprocals are $R/\sqrt{D_0}$ and $v/\sqrt{D_1}$.
+The two terminal shears are
+\[
+ k_d=\frac{R-Tx-Rt/D_0}{Ty},\qquad
+ k_2=\frac{\rho v}{T}\left(\frac t{D_1}-1\right).
+\]
+For the first use $d_1=(R-Tx)n-Ty\,m_d$.
+For the second use $e_2=d_1/v$ and
+$m_2=\rho(d_0-d_1)/T$. The two signed transports are
+$(g_2-g_0)^\top m_d$ and $\rho J_y/T$.
+Therefore Proposition~\ref{prop:centered-transport} on each
+chord imposes an interval on precisely the same entry as
+\eqref{eq:dual-gram-interval}. At a vanishing coefficient
+$I_*$ it gives a gradient test without division.
+The scalar moment tests use the same axial scales, with
+$Q_2=J_0-q-\epsilon$. The argument is on the planar slice
+of the actual searches, which preserves their directions
+and stationarity.
+\end{proof}
+
+The same Gram matrix gives terminal Schur radii through
+\[
+ B_{d,2}^2=\frac{D_1-t^2/D_0}{T^2y^2},\qquad
+ B_{2,2}^2=\frac{\rho^2}{T^2}(D_0-t^2/D_1).
+\]
+Use these bounds in Proposition~\ref{prop:centered-transport}
+and intersect again. The rational checker also verifies both
+sharp scalar clipped moments at each specified terminal
+reciprocal. In a restricted rational terminal slice near
+$a=0.874$, $q=0.438805$, the second centered interval is
+disjoint from the preceding intersection. This excludes that
+slice of the terminal variables.
+
+A two-search trajectory also satisfies the exact identity
+\begin{equation}\label{eq:nonsaturation}
+ a y=G_d-\frac{R-Tx}{V\rho}G_2 .
+\end{equation}
+In fact $g_2^\top w=Sg_2^\top e$ by second-search stationarity.
+Also $G_2=\rho g_2^\top e$ and
+$G_d=a y+(y+xS)g_2^\top e$, with $y+xS=(R-Tx)/V$.
+Zero forward diagonal loss gives $G_d=0$ and zero second
+common surplus gives $G_2=0$. These cannot hold together for
+$a>0$, $V>0$. Over compact families with a positive lower bound
+on $a y$ and bounded state factors, the two transport bounds
+quantitatively separate the origin from the feasible pair of
+losses. This restriction concerns the two actual searches on
+open or closed domains.

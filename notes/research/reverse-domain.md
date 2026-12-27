@@ -332,3 +332,7 @@ box where the direct stationarity test is silent. The full
 middle-cost band remains open.
 
     python3 checks/check_ninth_corridor.py
+
+The [signed stationarity extension](signed-stationarity.md) for
+the closed class covers another 16,002 terminal boxes and
+shrinks the remaining interval to $0.4<q<0.43895$.

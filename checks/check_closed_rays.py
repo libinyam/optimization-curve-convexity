@@ -73,12 +73,13 @@ def linked_start_boxes(C, box, lo, hi, depth=0, *, use_gap=False, coupling=None)
     low_good = (A*lo.denominator+B*lo.numerator).min() >= 0
     if low_good and (A*hi.denominator+B*hi.numerator).min() >= 0:
         return 1
-    if use_gap == "targeted" and depth>=16:
+    if use_gap in ("targeted","targeted-signed") and depth>=16:
         from check_chord_gap import chord_gap
         cost = min(Q(x,-y) for x,y in zip(A.flat,B.flat) if y<0) if low_good else lo
         desired = (1+(10**7*(upper_J-2*cost)).__floor__())*Q(1,10**7)
         if 0 < desired <= Q(".004") and chord_gap(box,cost,hi,refined=True,
-                                                   coupling=coupling,desired=desired):
+                                                   coupling=coupling,desired=desired,
+                                                   signed=use_gap=="targeted-signed"):
             return 1
     elif use_gap and depth >= 16 and (low_good or coupling is not None):
         from check_chord_gap import chord_gap
@@ -240,7 +241,7 @@ def one(
 
             start = coefficients(rows[i:i+3],i,h,k,Q(0),start_eval)
             coupling = (((alpha,beta,rho,fee),linked_floor,second_length_cap)
-                        if start_gap in ("coupled","targeted") else None)
+                        if start_gap in ("coupled","targeted","targeted-signed") else None)
             total += linked_start_boxes(start[:,:,:,[4,6,7,8]],
                                         [(start_lo,box[0][1]),*box[1:]],lo,hi,use_gap=start_gap,
                                         coupling=coupling)

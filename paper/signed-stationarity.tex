@@ -1,0 +1,66 @@
+\subsection{A signed projection test retaining the axial excess}
+\label{sec:signed-stationarity}
+
+In Proposition~\ref{prop:chord-gap} retain
+$\Gamma=(R-Tx)/(Ty)\ge0$, $A_0=R/(1+R)$ and $A=\int p^{-2}$.
+Exact stationarity reads $K=G-\Gamma(A-A_0)$. Set
+$F=1-p'$, $W=(R-s)^2/((1+s)^2(1+R))$ and
+$W_A=(1+s)^{-2}-(1+R)^{-2}$. Integrating the linearized
+curvature excess gives $A-A_0\ge\int W_A F$, just as the
+first moment gives $\epsilon\ge\int WF$. Thus for $\lambda>0$,
+\begin{equation}\label{eq:stationarity-signed-bound}
+ K\le \lambda\epsilon+
+ \int_0^R\frac{2B(s)^2I(s)^2}{\lambda W(s)+\Gamma W_A(s)}\,ds .
+\end{equation}
+Indeed $b^2\le2F$ and the maximum of
+$2bBI-(\lambda W+\Gamma W_A)b^2/2$ is the displayed integrand.
+The terminal endpoint has measure zero.
+In the curvature mass $u$ from Section~\ref{sec:diagonal-interpolation},
+\[
+ \frac{W_A}{W}=\frac{1+2/[R(1-u)]}{1+R}.
+\]
+It increases in $u$ and decreases in $R$. Thus
+\eqref{eq:stationarity-signed-bound} uses the previous rational
+stratified numerator and the lower left-node ratios in its
+denominator. The absolute bound first places an upper bound
+on $T$ under a proposed loss budget. That distance bound
+gives a lower bound on $\Gamma$, so using the signed estimate
+can reduce the upper bound on $T$.
+
+The first-endpoint check in Proposition~\ref{prop:coupled-stationarity}
+can retain the second length in both determinant factors.
+On each subinterval $[v_-,v_+]$, the reciprocal estimate
+uses $v_+$ and the spectral estimate uses $v_-$.
+At $X_1$ the lower bound for a dual gradient difference gives
+$Q_2\ge\omega(z_1)$, using the full unit Hessian ball there.
+With a certified $Q_2\le Q_{2,+}$ this supplies the additional
+bound, for $T\le T_+<U$,
+\[
+ |z_1-a(U-T)/v|
+ \ge \max\{0,a(U-T_+)/v_+-\omega^{-1}(Q_{2,+})\}.
+\]
+Keep the stronger lower bound in the first-endpoint dual norm.
+Use $Q_2\le J_0-q$ and the sharp second gradient band to
+initialize the second length interval. Together these tests
+certify positive diagonal loss above $1/50000$ in a retained
+right-cost box near $q=0.4388$. Its upper bound on $J_0-2q$
+is less than $1/50000$, excluding a failure on the whole box.
+The test uses the original forward trial.
+
+\begin{corollary}\label{cor:signed-stationarity-band}
+For a closed standard self-concordant objective with an attained
+minimum and attained ray minima, a first comparison failure at
+$\lambda_N\le0.874$ requires $0.4<q<0.43895$.
+\end{corollary}
+
+\begin{proof}
+Use the tuned row 7 of the transport comparison with linked
+floor $0.5555$. The targeted initial-state test requires a
+strict loss exceeding the upper bound on $J_0-2q$ wherever
+the linked polynomial inequality needs improvement. Use
+\eqref{eq:stationarity-signed-bound} and the linked
+second-length partition for this step. The rational checker
+\texttt{check\_tenth\_corridor.py} covers $[0.43895,0.439]$ in
+16,002 terminal boxes. Corollary~\ref{cor:refined-diagonal-band}
+covers the other excluded costs.
+\end{proof}

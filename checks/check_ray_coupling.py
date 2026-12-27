@@ -5,7 +5,7 @@ from functools import lru_cache
 from math import factorial
 from check_axial_bound import log_lo
 from check_coupled_rays import ceil_frac, log_hi
-from check_diagonal_interpolation import stratified_constant
+from check_diagonal_interpolation import signed_stationarity_upper, stratified_constant
 from check_reachable_rays import coordinates, sqrt_upper
 
 
@@ -79,11 +79,11 @@ def exp_upper(x):
     return poly+x**7/(factorial(7)*(1-x/8))
 
 
-def shear_excludes(box,q0,q1,T,trial,floor,limit):
+def shear_excludes(box,q0,q1,T,trial,floor,limit,*,partitioned=False):
     """Exclude all first-ray lengths at most T, with no new off-ray trial."""
     (a0,a1),_,_ = box
     alpha,beta,r,fee = trial
-    U0,_,_,V1 = coordinates(box)
+    U0,U1,_,V1 = coordinates(box)
     if U0<=T or V1<=0:
         return False
     budget = (q1+fee-alpha*a0)*V1/beta
@@ -92,31 +92,51 @@ def shear_excludes(box,q0,q1,T,trial,floor,limit):
     v_bound = second_length_upper(q0,Q(ceil_frac(budget*5000),5000),r,limit)
     if v_bound<floor:
         return True
-    signed = a0*(U0-T)-budget
-    transverse = max(Q(0),r+signed/v_bound) if signed>=0 else Q(0)
+    pairing = a0*(U0-T)
+    signed = pairing-budget
     moment = a1*T-q0
     if moment<0:
         return True
     J = omega_inverse_upper(Q(ceil_frac(moment*10000),10000))
-    rho_sq = (J**2-transverse**2)/a0**2
-    z = (1+a1)**2*rho_sq
-    if z<1:
-        return True
     defect = q1-a0+log_hi(1+a0)
     if defect<0:
         return True
-    x = sqrt_upper(log_hi(z)*defect/2)
-    if x>=1:
-        return False
-    E = (1+a1)*exp_upper(x)
-    if E*V1<floor:
+
+    def excludes(v_lo,v_hi,gradient_cap=None):
+        transverse = max(Q(0),r+signed/v_hi) if signed>=0 else Q(0)
+        if gradient_cap is not None:
+            transverse = max(transverse,pairing/v_hi-gradient_cap)
+        rho_sq = (J**2-transverse**2)/a0**2
+        z = (1+a1)**2*rho_sq
+        if z<1:
+            return True
+        x = sqrt_upper(log_hi(z)*defect/2)
+        if x>=1:
+            return False
+        E = (1+a1)*exp_upper(x)
+        if E*V1<v_lo:
+            return True
+        # Both factors here use the same band for the second length.
+        cap = (rho_sq*E**2-1)*(1-(v_lo/(V1*E))**2)
+        return cap<0 or (U0-T)**2>V1**2*cap
+
+    if excludes(floor,v_bound):
         return True
-    # The first determinant at the common endpoint Hessian.
-    cap = (rho_sq*E**2-1)*(1-(floor/(V1*E))**2)
-    return cap < 0 or (U0-T)**2>V1**2*cap
+    if not partitioned:
+        return False
+    _,(t0,_),_ = box
+    R0 = t0/(1-t0)
+    second_cost_hi = a1*U1-R0+log_hi(1+R0)-q0
+    if second_cost_hi<q0:
+        return True
+    if second_cost_hi>4:
+        return False
+    gradient_cap = omega_inverse_upper(Q(ceil_frac(second_cost_hi*10000),10000))
+    nodes = [floor+(v_bound-floor)*j/8 for j in range(9)]
+    return all(excludes(l,h,gradient_cap) for l,h in zip(nodes,nodes[1:]))
 
 
-def coupled_loss(box,q0,q1,T0,T1,trial,floor,limit,*,desired=None):
+def coupled_loss(box,q0,q1,T0,T1,trial,floor,limit,*,desired=None,signed=False):
     """Positive stationarity loss using the shared first-endpoint state."""
     (a0,a1),(t0,t1),(w0,w1) = box
     R0,R1 = t0/(1-t0),t1/(1-t1)
@@ -135,8 +155,13 @@ def coupled_loss(box,q0,q1,T0,T1,trial,floor,limit,*,desired=None):
         C = sqrt_upper(gap*stratified_constant(lower,upper,gap))
         if B<=C*y:
             continue
-        necessary = -A/(B-C*y)
-        if necessary<T0 or shear_excludes(box,q0,q1,min(necessary,T1),trial,floor,limit):
+        necessary = min(T1,-A/(B-C*y))
+        if signed:
+            for _ in range(2):
+                gamma = (R0/necessary-x)/y
+                C = min(C,signed_stationarity_upper(lower,upper,gamma,gap))
+                necessary = min(necessary,-A/(B-C*y))
+        if necessary<T0 or shear_excludes(box,q0,q1,necessary,trial,floor,limit,partitioned=signed):
             return gap
     return Q(0)
 
@@ -180,6 +205,31 @@ def check_frame_change():
     print("Common terminal Hessian directions and gradient components verified.")
 
 
+def check_signed_partition():
+    from check_chord_gap import chord_gap
+
+    box = [tuple(map(Q,interval)) for interval in (
+        (".8739968",".874"),(".7855910",".7855928"),(".6951847",".6951857"))]
+    q0,q1 = map(Q,(".4388",".43882"))
+    alpha,beta,r = map(Q,(".37405073",".43277927",".2784213"))
+    radius = sqrt_upper(alpha*alpha+beta*beta)
+    fee = log_hi(1/(1-radius))-radius+log_hi(1/(1-r))-r
+    coupling = ((alpha,beta,r,fee),Q(".5554"),Q("2.66"))
+    desired = Q(1,50000)
+    assert chord_gap(box,q0,q1,refined=True,coupling=coupling,desired=desired) == 0
+    assert chord_gap(box,q0,q1,refined=True,coupling=coupling,desired=desired,signed=True) == desired
+    (_,a),(_,t),(_,w) = box
+    x = 2*w/(1+w*w)
+    R = t/(1-t)
+    # At the largest a and x, J is increasing up to the radius cap here.
+    assert t<=a*x
+    J_hi = (a*x-1)*R+log_hi(1+R)
+    assert J_hi<2*q1
+    assert J_hi-desired<2*q0
+    print("The loss above 1/50000 excludes an entire retained right-cost start box.")
+
+
 if __name__ == "__main__":
     check_retained_middle_box()
     check_frame_change()
+    check_signed_partition()

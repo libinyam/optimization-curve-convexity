@@ -33,7 +33,7 @@ def chord_constant(R, gap):
     return 8*(A*A-1/A)/(3*(1-eta)**4*(1-z))
 
 
-def chord_gap(box, low, high, *, refined=False, coupling=None, desired=None):
+def chord_gap(box, low, high, *, refined=False, coupling=None, desired=None, signed=False):
     (a0,a1),(t0,t1),(w0,w1) = box
     if a0 < Q(".87") or w0 <= 0 or t0 <= Q(".65"):
         return Q(0)
@@ -49,10 +49,10 @@ def chord_gap(box, low, high, *, refined=False, coupling=None, desired=None):
     axial = t0-a1*x
     scalar = axial*(R0/T1 if axial>=0 else R1/T0)+a0-t1*x
     if refined:
-        gap = refined_chord_gap(box,T0,T1,R0,R1,scalar,desired)
+        gap = refined_chord_gap(box,T0,T1,R0,R1,scalar,desired,signed)
         if coupling is not None and (gap == 0 if desired else gap < Q(".0002")):
             from check_ray_coupling import coupled_loss
-            gap = max(gap,coupled_loss(box,low,high,T0,T1,*coupling,desired=desired))
+            gap = max(gap,coupled_loss(box,low,high,T0,T1,*coupling,desired=desired,signed=signed))
         return gap
     if scalar <= 0:
         return Q(0)
@@ -67,8 +67,8 @@ def chord_gap(box, low, high, *, refined=False, coupling=None, desired=None):
     return Q(0)
 
 
-def refined_chord_gap(box,T0,T1,R0,R1,scalar,desired):
-    from check_diagonal_interpolation import relative_defect_cap, stratified_constant
+def refined_chord_gap(box,T0,T1,R0,R1,scalar,desired,signed):
+    from check_diagonal_interpolation import relative_defect_cap, signed_stationarity_upper, stratified_constant
 
     (a0,a1),(t0,t1),(w0,w1) = box
     if w1 == 1:
@@ -95,6 +95,11 @@ def refined_chord_gap(box,T0,T1,R0,R1,scalar,desired):
             required = max(required,negative-gamma*excess)
         if required**2 > gap*stratified_constant(lower,upper,gap):
             return gap
+        if signed and positive:
+            x1 = 2*w1/(1+w1*w1)
+            gamma0 = (R0/T1-x1)/y
+            if positive > signed_stationarity_upper(lower,upper,gamma0,gap):
+                return gap
     return Q(0)
 
 
