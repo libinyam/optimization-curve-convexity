@@ -7,6 +7,7 @@ from check_axial_bound import log_lo
 from check_coupled_rays import bound_dot, log_hi, tangent
 
 
+@lru_cache(maxsize=2048)
 def arc_switch(top_cost, initial):
     """Round the maximizing switch up on a 1/1000 grid."""
     defect = top_cost-initial+log_hi(1+initial)
@@ -47,6 +48,43 @@ def arc_outside(box, switch, lower, upper):
     shear = V1*(B**2-B**-2)/2
     return (V1<V0 or V1<lower/B or U0>a1/(1-a1)+shear
             or U1<a0/(1+a0)-shear)
+
+
+def tangent_bounds(a0, a1, switch):
+    """Upper bounds for the reciprocal tangent scale and affine length."""
+    scale, length = Q(0), Q(0)
+    if a0 <= switch:
+        a = min(a1, switch)
+        scale, length = 1/(1-a), a/(1-a)
+    if a1 >= switch:
+        a = max(a0, switch)
+        offset = 2*switch**2/(1-switch)
+        scale = max(scale, (1+switch)/((1+a)*(1-switch)))
+        length = max(length, (a+offset)/(1+a), (a1+offset)/(1+a1))
+    return scale, length
+
+
+def joint_outside(box, switch, lower, upper):
+    """Use the full endpoint metric comparison in the ray corridor."""
+    a0,a1 = box[0]
+    U0,U1,V0,V1 = coordinates(box)
+    E = stretch(a1,switch)
+    V0,V1 = max(V0,lower/E),min(V1,upper*E)
+    if V0 > V1:
+        return True
+    rho,T = tangent_bounds(a0,a1,switch)
+    B0,B1 = max(1/E,lower/V1),min(E,upper/V0)
+    if B0 > B1:
+        return True
+    x,y = E**2,E**-2
+    p,q = max(y,1/(1+a1)**2),min(x,rho**2)
+    if p > q:
+        return True
+    z = min(q,max(p,(x+y)/2))
+    squared = min((q*x-1)*(1-B0**2/x), (1-p/x)*(B1**2*x-1), (z*x-1)*(1-z/x))
+    w = V1**2*max(0,squared)
+    return ((U0>T and (U0-T)**2>w)
+            or (U1<a0/(1+a0) and (a0/(1+a0)-U1)**2>w))
 
 
 SCALE = 10**9

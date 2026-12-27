@@ -1,0 +1,62 @@
+\subsection{The full endpoint metric of the remaining first ray}
+\label{sec:spectral-rays}
+
+Use the frame of (C), with the comparator $Y=X_2$, and write
+$S=(U-T)/V$, $B=V_1/V$ and $E=e^L$. Then $e_1=\rho e$ and
+$w=S e+B w_1$. The terminal Hessian in the initial unit frame
+has entries $\rho^{-2},S\rho^{-2},S^2\rho^{-2}+B^2$.
+Hessian comparison along the ray bounds its eigenvalues between
+$E^{-2}$ and $E^2$. The two determinant tests give
+\begin{equation}\label{eq:spectral-ray}
+ S^2\le\min\{(\rho^2E^2-1)(1-B^2/E^2),\,
+             (1-\rho^2/E^2)(B^2E^2-1)\}.
+\end{equation}
+The factors are nonnegative. The first product decreases and
+the second increases with $B^2$. They agree at $B^2=\rho^2$,
+so the right side is at most
+$(\rho^2E^2-1)(1-\rho^2/E^2)$. Maximizing over $\rho^2$ recovers
+$\sinh^2(2L)$, while keeping the two endpoint scales can give a
+strictly narrower corridor. For example $B=E$ forces $S=0$.
+
+The same state variables enter the dual chord comparison.
+Writing $G=(z_1V_1-zV)/V$, the endpoint gradient difference has
+coordinates $(a,G)$ at $X$ and $(a\rho,(G-aS)/B)$ at $X_1$.
+Let $M,N$ be their norms. With $Q=f(X)-f(X_1)$, the closed-domain
+dual chord gives
+\[
+ Q\ge\omega(M),\qquad aT-Q\ge\omega(N),\qquad
+ aT\ge M+N-\frac{4MN}{M+N+MN}.
+\]
+Indeed $Q$ and $aT-Q$ are the two Bregman divergences on the
+conjugate chord and $aT$ is the symmetric pairing. The first two
+inequalities also follow by taking the respective upper model
+on a full open unit ball and testing it against the affine lower
+model at the other endpoint. Together with
+Proposition~\ref{prop:conditional-arc} these inequalities retain
+the dependence between the two scales, the shear and the signed
+gradient transport.
+
+For a separate restriction on $Y=X_2$, fix the length $v=V_1$
+and decrease $Q_2$ of the second ray in its initial unit axial
+coordinate. Its initial gradient magnitude $z_1$ lies between the
+scalar values for reciprocal slopes $+1,-1$ and $-1,+1$, with the
+switch chosen to match $Q_2$. For the lower gradient comparator
+at switch $r$, put $P=1+2r-v>0$. The gradient and cost are
+\[
+ 1+P^{-1}-2/(1+r),\qquad \log P+(1+2r)/P-(1+3r)/(1+r).
+\]
+For the upper gradient comparator put $P=1-2r+v$ with $r<1$.
+The corresponding values are
+\[
+ -1+2/(1-r)-P^{-1},\qquad \log P+(1-2r)/P-1+2r/(1-r).
+\]
+The costs are strictly monotone in the switch, from the lower
+to the upper curvature-model integral. In the first comparison
+the curvature excess is nonnegative and then nonpositive. If
+$t_c$ separates the signs and $F$ is this curvature difference,
+then $\int tF=0$ gives $t_c\int F=\int|t-t_c||F|\ge0$.
+The reversed slopes reverse the signs. Equality implies
+identity of profiles, including a zero-length piece. Smooth
+closed scalar objectives approximate both bounds at fixed cost
+by smoothing and adjusting the switch. Thus these second-ray
+conditions do not depend on an unknown second endpoint curvature.

@@ -281,3 +281,20 @@ cost interval calls for more information linking the two rays.
 Sampled vertical perturbations of the current closed extension
 failed the sampled self-concordance test. Those trials give no
 lower bound on the best possible closed extension.
+
+The diagonal-chord approach uses stationarity of the second
+search to bound the slack of the scalar lower model at the first
+start. The [proof and rational exclusions](chord-gap.md) are
+independent of the numerical spline design. Two previously
+retained start boxes have a certified loss above $10^{-4}$.
+The complete endpoint metric also gives a
+[narrower motion corridor](spectral-rays.md).
+
+Trying an off-ray Dikin point at each position of the first ray
+gives local upper and lower bounds on the comparison potential.
+Those bounds did not address the first unresolved initial boxes
+in the tested $0.874$ middle bands. Raising the potential near its
+initial endpoint could improve the starting sign but introduced
+motion failures around axial decrements $0.71$–$0.73$. The retained
+boxes in these trials are gaps of the certificates, not objective
+counterexamples.

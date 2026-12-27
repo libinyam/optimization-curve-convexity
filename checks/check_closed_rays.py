@@ -52,28 +52,40 @@ def cap_boxes(C, box, zs, lo, cap, second_length_cap, depth=0, *, use_trace=Fals
                for A,I in zip(split(C,j),[(a,m),(m,b)]))
 
 
-def linked_start_boxes(C, box, lo, hi, depth=0):
+def linked_start_boxes(C, box, lo, hi, depth=0, *, use_gap=False):
     """Compare on the joint initial states J >= 2*q."""
     a,(t0,t1),(_,w1) = box
     p, log_cost = tangent((t0+t1)/2)
+    if use_gap and depth >= 18:
+        p = Q(round(16384*(t0+t1)/2),16384)
+        log_cost = log_hi(1/(1-p))
     cosine_max = 2*w1/(1+w1*w1)
     slope = max(value*cosine_max for value in a)-p
     t = t1 if slope >= 0 else t0
     upper_J = slope*t/(1-t)+log_cost-p
-    hi = min(hi, upper_J/2)
+    hi = min(hi,upper_J/2)
     if hi < lo:
         return 1
     den = p.denominator*log_cost.denominator
     A = (C[...,0]*den + C[...,1]*p.numerator*log_cost.denominator
          - C[...,2]*log_cost.numerator*p.denominator)
     B = C[...,3]*den
-    if all((A*q.denominator+B*q.numerator).min() >= 0 for q in (lo,hi)):
-        return 1
+    if (A*lo.denominator+B*lo.numerator).min() >= 0:
+        if (A*hi.denominator+B*hi.numerator).min() >= 0:
+            return 1
+        if use_gap and depth >= 16:
+            from check_chord_gap import chord_gap
+            for lower in (lo,max(lo,hi-Q(".0008"))):
+                gap = chord_gap(box,lower,hi) if lower <= hi else 0
+                if gap:
+                    hi = min(hi,max(lower,(upper_J-gap)/2))
+            if (A*hi.denominator+B*hi.numerator).min() >= 0:
+                return 1
     assert depth < 48, [[float(x) for x in row] for row in box]
     j = max(range(3),key=lambda j:(box[j][1]-box[j][0])*2**j)
     left,right = box[j]
     mid = (left+right)/2
-    return sum(linked_start_boxes(A,box[:j]+[I]+box[j+1:],lo,hi,depth+1)
+    return sum(linked_start_boxes(A,box[:j]+[I]+box[j+1:],lo,hi,depth+1,use_gap=use_gap)
                for A,I in zip(split(C,j),[(left,mid),(mid,right)]))
 
 
@@ -99,7 +111,8 @@ def linked_terminal_boxes(rows, mu, beta, rho, lower, upper):
 def one(
     path, top, lo, hi, mu, v, *, bottom=Q(".844"), orthogonal=True,
     trial=None, cap=Q(1), second_length_cap=None, linked_floor=None, shift=Q(0),
-    arc_reachability=False, spline_top=None
+    arc_reachability=False, spline_top=None, joint_motion=False, start_gap=False,
+    final_gamma_add=Q(0)
 ):
     alpha, beta, rho, fee = map(Q, [".37", ".39", ".27", ".27843"])
     if trial is not None:
@@ -121,12 +134,13 @@ def one(
         assert 27*Q(".77")**2 > 16
     reachable = None
     if arc_reachability:
-        from check_reachable_rays import arc_outside, arc_switch, deficit_outside, stretch
+        from check_reachable_rays import arc_outside, arc_switch, deficit_outside, joint_outside, stretch
         assert linked_floor is not None
         switch = arc_switch(hi,bottom)
 
         def reachable(box):
             return (arc_outside(box,switch,linked_floor,second_length_cap)
+                    or (joint_motion and joint_outside(box,switch,linked_floor,second_length_cap))
                     or deficit_outside(box,zs,lo,hi,bottom))
 
     def radius_cap(a):
@@ -165,6 +179,7 @@ def one(
     rows = [list(map(Q, line.split())) for line in path.read_text().splitlines()]
     n = len(rows) - 2
     assert n > 0 and all(len(row) == 7 for row in rows)
+    rows[-1][-1] += final_gamma_add
     for row in rows:
         row[0] += shift
     assert 0 <= rows[0][-1] <= rows[-1][-1] <= 1
@@ -213,7 +228,7 @@ def one(
 
             start = coefficients(rows[i:i+3],i,h,k,Q(0),start_eval)
             total += linked_start_boxes(start[:,:,:,[4,6,7,8]],
-                                        [(start_lo,box[0][1]),*box[1:]],lo,hi)
+                                        [(start_lo,box[0][1]),*box[1:]],lo,hi,use_gap=start_gap)
         if second_length_cap is None:
             total += boxes(A[:, :, :, :4], "move", box, zs, lo, bottom)
         else:

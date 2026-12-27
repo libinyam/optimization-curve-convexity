@@ -1,0 +1,94 @@
+\subsection{A loss in the diagonal lower model from stationarity}
+\label{sec:chord-gap}
+
+In the initial frame of two attained searches, let $X_1-X_0=T e$,
+$X_2-X_0=Ue-Vw$ and $a=\lambda(X_0)$, $V>0$.
+Put $R=\sqrt{U^2+V^2}$ and let $\epsilon$ be the nonnegative
+loss in the lower model from $X_0$ to $X_2$. Thus a failed first
+comparison requires $2q<J_0-\epsilon$ for $J_0=aU-\omega(R)$.
+The following test does not use closedness.
+
+\begin{proposition}\label{prop:chord-gap}
+Assume $R-TU/R\ge0$. For $0<\epsilon_0<1/12$ set
+$\eta=(12\epsilon_0)^{1/3}$ and
+$\sigma=\sqrt{\epsilon_0\eta}/(1-\eta)$. Define
+\[
+ K=\frac{R}{TV}\left(\frac{R^2}{1+R}-aU+T\left(a-\frac{U}{1+R}\right)\right).
+\]
+If $K>0$ and
+$K^2>8\epsilon_0 e^{2\sigma}((1+R)^2-(1+R)^{-1})/[3(1-\eta)^4]$,
+then $\epsilon>\epsilon_0$.
+\end{proposition}
+
+\begin{proof}
+Let $n=(Ue-Vw)/R$, $m=(Ve+Uw)/R$ and write the diagonal chord
+as $X_0+t n$, $0\le t\le R$. Let $p$ be its normalized reciprocal
+curvature, $F=1-p'\in[0,2]$, and $d(t)=1+t-p(t)=\int_0^t F$.
+Since $p^{-2}-(1+t)^{-2}\ge 2d(t)/(1+t)^3$, the lower model loss
+satisfies $\epsilon\ge\int WF$ with
+$W(s)=(R-s)^2/((1+s)^2(1+R))$ by exchanging integrals.
+For $s\le t$, $W(s)\ge(t-s)^2/(1+t)^3$. The least second moment
+of a density in $[0,2]$ of mass $d(t)$ fills the rightmost interval.
+This gives $\epsilon\ge d(t)^3/(12(1+t)^3)$. Under
+$\epsilon\le\epsilon_0$ we have $p\ge(1-\eta)(1+t)$ and, by
+Cauchy--Schwarz,
+\[
+ \int_0^R\left(p^{-1}-(1+t)^{-1}\right)dt
+ \le\frac{\int \sqrt W\,F}{(1-\eta)\sqrt{1+R}}\le\sigma.
+\]
+In the moving chord frame decompose $m$ into longitudinal and
+transverse components $(A,B)$. In intrinsic length,
+$\dot A=uA+2bB$ and $\dot B=cB$, so
+$B(t)\le(1+t)e^\sigma$ and $(pA)'=2bB$ in the affine coordinate.
+The transverse gradient change is $2\int b B I$, with
+$I(s)=\int_s^R p^{-2}\le (1-\eta)^{-2}I_0(s)$,
+$I_0(s)=(1+s)^{-1}-(1+R)^{-1}$. Using $b^2\le2F$ and
+$I_0^2=W/(1+R)$, Cauchy--Schwarz and $\int WF\le\epsilon_0$
+give the upper square bound stated in the proposition.
+
+The components of $X_2-X_1$ in $(n,m)$ are $R-TU/R$ and
+$-TV/R$. Also $(g_2-g_0)^\top n\ge R/(1+R)$. Substituting into
+$g_2^\top(X_2-X_1)=0$ gives $(g_2-g_0)^\top m\ge K$, the
+contradiction. No comparison with a global minimizer is used.
+\end{proof}
+
+A rational implementation uses the fixed-cost bounds on $T$
+and $e^{2\sigma}\le1/(1-2\sigma)$ for $2\sigma<1$. The certified
+loss is subtracted from the upper bound on $J_0$ in the starting
+comparison. The transport estimate itself has the sharp leading
+coefficient $8((1+R)^2-(1+R)^{-1})/3$ for isolated local chords.
+To see this, truncate the Cauchy--Schwarz optimizer away from $R$,
+using $1-p'=\tau^2(\chi(1+s)I_0/W)^2$ with a smooth nonnegative
+cutoff $\chi$. Use the harmonic cubic with $c=-u$, $d=-b$ and
+$b^2=1-u^2$, and multiply it by $1-\tau^3$ for strictness.
+The compatible jets have a local convex tube realization.
+For fixed cutoff the curvature loss has leading term
+$\int W(1-p')$, and the transverse transport has leading term
+$2\int b(1+s)I_0$. Let $\tau$ tend to zero before removing the
+cutoff. This sharpness assertion concerns isolated chords.
+
+\begin{corollary}\label{cor:transport-corridor}
+With attained global and ray minima and an open initial Hessian
+ball of radius $0.61$, the exact-search decreases are nonincreasing
+from the current step at $\lambda_N\le0.87325$.
+At $\lambda_N\le0.874$, any failed first comparison requires
+$0.3998<q<0.439$. This applies to the closed class.
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:reachable-midpoint} covers decrements through
+$0.8731875$ and the outer cost bands through $0.874$. The
+already proved delayed guarantee excludes all subsequent
+failures in this range. Retain the same forward potential from
+(G), but narrow its motion states by \eqref{eq:spectral-ray}
+and the fixed-cost affine distance. At the start bound $q$ by
+$(J_0-\epsilon_0)/2$ wherever Proposition~\ref{prop:chord-gap}
+certifies $\epsilon>\epsilon_0$. The rational checker evaluates
+the same initial, terminal and differential Bernstein conditions.
+It covers all ten cost bands through $0.87325$ in 118,568 terminal
+boxes, splitting the central two bands at $q=0.4198$. For $0.874$
+it extends the earlier
+covered bands using $[0.39,0.3998]$ and $[0.439,0.46]$,
+with 26,805 and 65,316 terminal boxes. The trial points remain
+inside the stated initial ball.
+\end{proof}

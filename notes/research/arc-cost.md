@@ -74,7 +74,12 @@ curvatures equal $a$, so the first moment of the actual curvature
 is at least the first comparator's. Against the other comparator
 the initial inequality and crossing are reversed, giving an
 upper bound on that moment. Inverting the monotone comparisons
-gives the displayed interval for $T$ at fixed cost.
+gives the displayed interval for $T$ at fixed cost. At either fixed-$T$
+comparison, if $t_c$ separates the crossing signs, the absolute
+first-moment difference equals $\int |t-t_c|\,|p^{-2}-p_*^{-2}|\,dt$
+by equality of the gradient integrals. Therefore equality forces
+identical continuous profiles, including when a piece has zero
+length. See also the [bounds at fixed terminal scale](conditional-arc.md).
 
 More generally the complete closed set of possible pairs
 $(L-\log(1+a),\log[(1+a)\rho])$ is the linear image of

@@ -1,0 +1,116 @@
+\subsection{Joint ray bounds at a fixed terminal tangent scale}
+\label{sec:conditional-arc}
+
+The scalar quantities of Proposition~\ref{prop:arc-cost} can also be
+compared after fixing $\rho$. Write $H(s)=\log((1+s)/(1-s))$,
+$D(s)=H(s)-2s$, $C=\log((1+a)\rho)$ and $d\mu=2\,ds/(1-s^2)$
+on $[0,a]$. With $B(s)=2s\theta(s)/(1-s^2)$ in that proposition,
+\[
+ C=\int\theta\,d\mu,\qquad \Delta=\int s^2\theta\,d\mu,\qquad
+ L-\log(1+a)=\int s\theta\,d\mu .
+\]
+
+\begin{proposition}\label{prop:conditional-arc}
+Suppose $0<a<1$ and $0<C<H(a)$. At fixed $a,C,\Delta$, the
+simultaneous sharp bounds on the affine and intrinsic lengths are
+\begin{align*}
+ e^{L_+}&=(1+a)\frac{1-l^2}{1-h^2},&
+ T_+&=1-\rho+\frac{2(h-l)(1+h)}{(1+a)(1-h)},\\
+ e^{L_-}&=\frac{1-h'^2}{(1-a)(1-l'^2)},&
+ T_-&=\rho-1+\frac{2(h'-l')(1-h')}{(1-a)(1+h')}.
+\end{align*}
+Here $[l,h]$ is the interval of mass $C$ and second moment $\Delta$
+for $\mu$, and $[l',h']$ is the interval for the complementary
+moments $H(a)-C,D(a)-\Delta$. For either interval of mass $m$
+and second moment $d$, set $w=(m-d)/2$ and $k=\tanh(m/2)$.
+Its endpoints are $(\sqrt{w^2+4(1-w/k)}-w)/2$ and that value plus
+$w$. The optimal controls are $\theta_+=1_{[l,h]}$ and
+$\theta_-=1-1_{[l',h']}$. They are sharp in the closure of scalar
+closed $C^3$ ray data with attained minima. Zero and full mass
+have the unique constant controls $0$ and $1$.
+\end{proposition}
+
+\begin{proof}
+In the coordinate $H(s)$ the measure is uniform. The second
+moment of an interval of mass $C$ strictly increases as it
+slides from the leftmost to the rightmost position. These extreme
+intervals minimize and maximize the moment among all admissible
+controls of that mass by monotone rearrangement. This proves
+existence and uniqueness and likewise for the complement. The
+endpoint equations are $h-l=w$ and $(h-l)/(1-hl)=k$.
+
+The function $s-(s^2+lh)/(l+h)$ is positive inside $[l,h]$ and
+negative outside. Subtracting the two fixed moments gives
+\begin{equation}\label{eq:conditional-length-loss}
+ (l+h)(L_+-L)=\int |(s-l)(s-h)|\,|\theta-\theta_+|\,d\mu .
+\end{equation}
+The complement gives the analogous exact lower loss with $L-L_-$.
+Integration gives the two formulas for $L$. The reciprocal-curvature
+slopes are $-1,+1,-1$ for the upper profile and reversed for the
+lower one. The middle affine speeds in the backward clock are
+$(1+h)/((1+a)(1-h))$ and $(1-h')/((1-a)(1+h'))$. The endpoint
+reciprocal difference is the signed sum of the three affine
+lengths. These facts give the formulas for $T$.
+
+To justify the bounds for $T$, first fix $T$ and both reciprocal
+curvatures. Clip an affine line of slope $+1$ between the endpoint
+envelopes. The intercept varies the gradient integral between
+its possible extremes and can be chosen to match $a$.
+If the lower envelope vanishes, its reciprocal-square integral
+is infinite and no finite matching integral uses a zero.
+The actual reciprocal curvature starts above the clipped profile,
+ends below it, and has nonincreasing difference on the middle
+piece. The two curvature integrals agree, so for a crossing $t_c$
+the first-moment excess equals
+$\int |t-t_c||p^{-2}-p_*^{-2}|\,dt$. It vanishes only for the
+identical profile. A slope $-1$ comparator gives the reverse bound.
+For the upper family at fixed $C$, its middle time is
+$k(1+h)^2/((1+a)(1-kh))$, strictly increasing with $h$ and with
+its cost. For the lower family the corresponding time is
+$k'(1-h')^2/((1-a)(1-k'h'))$ for $k'=\tanh((H(a)-C)/2)$.
+Both this time and the cost strictly decrease with $h'$.
+Thus inverting the two fixed-$T$ cost comparisons gives the
+stated simultaneous bounds and their equality conditions.
+
+Smooth approximations of the two controls and the positive
+reciprocal extension in Proposition~\ref{prop:arc-cost} give
+sharpness. At interior moment pairs, one can preserve both
+moments exactly: choose three smooth controls whose moment
+vectors enclose the desired pair, then mix the approximations
+with their convex hull by a factor tending to zero. Such smooth
+controls exist by smoothing three densities chosen with moment
+vectors in the interior of the feasible region. Boundary moment
+pairs are interpreted in the closure of the full ray data.
+\end{proof}
+
+\begin{corollary}[Signed transport near a length extremum]\label{cor:conditional-arc-rigidity}
+In the frame of Proposition~\ref{prop:axial-shear}, put
+$S=\max\{|U-T|,|z_1V_1-zV|/a\}$. Write $l,h$ for the interval
+of either comparator, $E=|\theta-\theta_*|$ and
+$F=\int|(s-l)(s-h)|E\,d\mu$ for its loss in
+\eqref{eq:conditional-length-loss} or the complementary identity.
+Then
+\[
+ S\le \frac{16}{1-a}\sqrt{\frac{1+a}{1-a}}
+       \sup_{s}(p(s)V(s)) F^{1/3}.
+\]
+For distinct fixed switches, the bound improves near $F=0$ to
+$O(\sqrt{F\log(1/F)})$ times the same state factor $\sup(pV)$.
+\end{corollary}
+
+\begin{proof}
+Matrix contraction and the expression for $u$ in terms of $\theta$
+give $b^2\le1-u^2\le4(1+a)E/(1-a)$. Put
+$d(s)=\min(|s-l|,|s-h|)$. The region $d<r$ has length at most
+$4r$, while $\int_{d\ge r}d^{-2}\,ds\le4/r$. Since
+$\int d^2 E\,ds\le F/2$, Cauchy--Schwarz gives
+$\int\sqrt E\,ds\le4r+\sqrt{2F/r}$. Take $r=F^{1/3}/2$ and
+use the exact transport integrals, with
+$dt/d(-s)=p/(1+s u)$ and $1+s u\ge1-a$. If $h>l$, the farther
+switch is at distance at least $(h-l)/2$, so the same argument
+with $\int_{d\ge r}d^{-1}\,ds\le4\log(a/r)$ gives
+$4r+\sqrt{4F\log(a/r)/(h-l)}$ for $0<r<a$. In particular either
+length extremum forces zero transverse shear and signed gradient
+transport. At a failed first comparison, $z=0$ initially and
+$z_1V_1>q+\omega(V_1)$, so both length losses are strictly positive.
+\end{proof}

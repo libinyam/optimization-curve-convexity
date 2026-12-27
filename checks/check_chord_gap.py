@@ -1,0 +1,92 @@
+"""Rational start-state exclusions using second-ray stationarity."""
+
+from fractions import Fraction as Q
+from functools import lru_cache
+from check_axial_bound import log_lo
+from check_coupled_rays import ceil_frac, log_hi
+from check_reachable_rays import arc_switch, cube_upper, sqrt_upper, tangent_bounds
+
+
+@lru_cache(maxsize=2048)
+def distance_lower(a, q):
+    """Round the switch in the sharp lower-distance comparator up."""
+    target = log_hi(1/(1-a))-a-q
+    left,right = 0,999
+    while right-left > 1:
+        middle = (left+right)//2
+        b = Q(middle,1000)
+        if log_lo((1+b)/(1-b))-2*b >= target:
+            right = middle
+        else:
+            left = middle
+    b = Q(right,1000)
+    assert log_lo((1+b)/(1-b))-2*b >= target
+    return b
+
+
+@lru_cache(maxsize=2048)
+def chord_constant(R, gap):
+    eta = cube_upper(12*gap)
+    z = 2*sqrt_upper(gap*eta)/(1-eta)
+    assert 0 < eta < 1 and z < 1
+    A = 1+R
+    return 8*(A*A-1/A)/(3*(1-eta)**4*(1-z))
+
+
+def chord_gap(box, low, high):
+    (a0,a1),(t0,t1),(w0,w1) = box
+    if a0 < Q(".87") or w0 <= 0 or t0 <= Q(".65"):
+        return Q(0)
+    R0,R1 = t0/(1-t0),t1/(1-t1)
+    x = 2*w1/(1+w1*w1)
+    b = distance_lower(a1,low)
+    T0 = max(a0/(1+a0),(a0-2*b*b/(1+b))/(1-a0))
+    high_rounded = Q(ceil_frac(high*10000),10000)
+    a_rounded = Q((a0*16000).__floor__(),16000)
+    _,T1 = tangent_bounds(a0,a1,arc_switch(high_rounded,a_rounded))
+    if R0 < T1*x or T0 > T1:
+        return Q(0)
+    axial = t0-a1*x
+    scalar = axial*(R0/T1 if axial>=0 else R1/T0)+a0-t1*x
+    if scalar <= 0:
+        return Q(0)
+    y = (1-w0*w0)/(1+w0*w0)
+    if y == 0:
+        return Q(0)
+    required = (scalar/y)**2
+    R = Q(ceil_frac(R1*1000),1000)
+    for gap in map(Q,(".0016",".0008",".0004",".0002",".0001",".00005",".000025")):
+        if gap*chord_constant(R,gap) < required:
+            return gap
+    return Q(0)
+
+
+def check_identities():
+    import sympy as sp
+
+    r,s,t = sp.symbols("R s t", positive=True)
+    A=1+r
+    primitive = -A/(1+t)**2+2/(1+t)
+    weight = (r-s)**2/((1+s)**2*A)
+    assert sp.cancel(primitive.subs(t,r)-primitive.subs(t,s)-weight) == 0
+    I = 1/(1+s)-1/A
+    assert sp.cancel(I**2-weight/A) == 0
+    print("Chord weight, curvature-defect comparator, and transport weight agree.")
+
+
+def check_retained_states():
+    cases = (
+        (((".8739968",".874"),(".7703847",".7703865"),(".6522092",".6522103")),
+         ".3995",".40"),
+        (((".8732490",".87325"),(".7874635",".7874645"),(".6713786",".6713792")),
+         ".41",".42"),
+    )
+    for intervals,lo,hi in cases:
+        box = [tuple(map(Q,interval)) for interval in intervals]
+        assert chord_gap(box,Q(lo),Q(hi)) >= Q(".0001")
+    print("Two retained start boxes have a certified diagonal loss above 1/10000.")
+
+
+if __name__ == "__main__":
+    check_identities()
+    check_retained_states()

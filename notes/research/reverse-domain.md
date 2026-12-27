@@ -291,3 +291,28 @@ only the indicated middle cost interval at the larger decrement.
 The comparison parameters and band counts are exact source data.
 
     python3 checks/check_reachable_midpoint.py
+
+## Combined transport comparison past 0.8731875
+
+Use the same attained minimizer and exact-search assumptions as
+above and an open starting Hessian ball of radius $0.61$. The
+[full endpoint metric](spectral-rays.md) restricts the motion
+states by the determinant tests and the fixed-cost upper affine
+length. The [diagonal chord loss](chord-gap.md) sharpens the
+initial requirement $2q<J_0$ to $2q<J_0-\epsilon_0$ wherever its
+strict stationarity test holds. Both changes are verified with
+rational bounds on entire boxes. Combining them with (G) proves
+closed-class tail monotonicity at least up to $0.87325$.
+The ten bands take 118,568 terminal boxes, with the central
+endpoint $0.42$ replaced by $0.4198$.
+The proof still only needs the starting ball, since the chord
+loss uses the two feasible ray segments and their diagonal.
+
+At $\lambda\le0.874$, the added checks extend the already verified
+outer bands to $q\le0.3998$ and $q\ge0.439$. In particular any
+remaining failed first comparison requires $0.3998<q<0.439$.
+The two extra band checks use 26,805 and 65,316 terminal boxes.
+All spline shifts, last-coefficient increments and trial values
+are given as exact rationals in the checker.
+
+    python3 checks/check_transport_corridor.py
