@@ -9,7 +9,7 @@ $\varepsilon=\int_0^T t(p^{-2}-p_*^{-2})\,dt$. For $a>0$ take
 $S=\max\{|U-T|,|z_1 V_1-zV|/a\}$ with $z=g^\top w$. Then
 \[
  S^3\le
- 1536 M^3(VV_1)^{3/2}e^{3\sqrt{aT}/2}\,\varepsilon .
+ \tfrac{675}{2} M^3(VV_1)^{3/2}e^{3\sqrt{aT}/2}\,\varepsilon .
 \]
 In a first comparison failure $z_0=0$ and $z_1V_1>q+\omega(V_1)$,
 so the cost gap at the start is positive.
@@ -41,29 +41,45 @@ $(0,M]$. Equality of the gradient integrals gives
  \varepsilon\ \ge\ \frac{2}{M^3}
         \int_0^T |t-t_c|\,|p-p_*|\,dt .
 \]
-Put $E=1-p_*'p'$, so $b^2\le2E$. On
+Put $E=1-p_*'p'$, so $b^2+(1-E)^2\le1$. On
 $[0,l],[l,t_c],[t_c,r],[r,T]$ respectively, $|p-p_*|$ is the
-integral of $E$ from its vanishing end $0,t_c,t_c,T$. On
-exchanging integrals the resulting weight of $E(\tau)$ is at
-least $d(\tau)^2/2$, where $d$ is the distance to $l$ on the
-first two intervals and to $r$ on the last two. For example,
-the first weight is
-$\int_\tau^l(t_c-t)\,dt\ge(l-\tau)^2/2$. The other integrations
-give the same estimate in the respective directions.
-Thus $\int d^2b^2\le2M^3\varepsilon$. If the clipping has
-a single slope of unit magnitude, the endpoint constraints
-force $p=p_*$ and $b=0$, yielding the claim directly.
+integral of $E$ from its vanishing end $0,t_c,t_c,T$. Exchanging
+integrals gives the exact weights $d^2/2+g d$, where
+$(d,g)=(|t-l|,t_c-l)$ on the first two intervals and
+$(|t-r|,r-t_c)$ on the others. Therefore
+$\int(d^2+2gd)E\le A:=M^3\varepsilon$. At each switch
+the two integrals of $E$ are equal because each equals
+$|p-p_*|$ at the switch. A single slope of unit magnitude
+forces $p=p_*$ and $b=0$ by the endpoint constraints.
 
-For $d_0>0$ use
+Cauchy--Schwarz gives $|b|-yE\le\Phi(y):=\sqrt{1+y^2}-y$ for
+all real $y$. For reference, using $y=d^2/d_0^2$ on four
+half-lines gives
+$\int|b|\le A/d_0^2+4Cd_0$, where
+$C=\int_0^\infty \Phi(x^2)\,dx=\Gamma(1/4)^2/(6\sqrt\pi)$.
+Integration by parts reduces the integral to
+$(2/3)\int_0^\infty(1+x^4)^{-1/2}\,dx$. The ninth-order
+binomial upper polynomial for $\sqrt{1+t}$ on $[0,1]$
+gives $C\le2161497777187/1748334182400$ and $864C^2<1321$.
+
+For each switch write $x=d/d_0$, $G=g/d_0$. Use
+$y=x^2+2Gx+\nu$ on the outer interval and
+$y=x^2+2Gx-\nu$ on the middle interval, of length $G$ in the
+scaled coordinate. The contributions of $\nu E$ cancel.
+For every $G\ge0$ some rational $\nu\ge0$ satisfies
 \[
- |b|\le \frac{d^2 b^2}{2d_0^2}+
-      \sup_{0\le z\le1}\left(z-\frac{d^2z^2}{2d_0^2}\right).
+ \int_0^\infty\Phi(x^2+2Gx+\nu)\,dx+
+ \int_0^G\Phi(x^2+2Gx-\nu)\,dx<5/4 .
 \]
-On the half-line $d\ge0$ the supremum equals
-$1-d^2/(2d_0^2)$ for $d\le d_0$, and $d_0^2/(2d^2)$ otherwise.
-It integrates to $4d_0/3$. Apply this bound on each of the four
-intervals and minimize
-$M^3\varepsilon/d_0^2+16d_0/3$ to get
-$(\int|b|)^3\le192 M^3\varepsilon$. For $\varepsilon=0$ let
-$d_0\downarrow0$. The transport bounds give the conclusion.
+The checker \texttt{check\_axial\_shear.py} covers $[0,6/5]$
+with 34 rational intervals, using upper left sums and the outer
+tail bound $\Phi(x^2+2Gx+\nu)\le1/(2(x^2+2Gx))$ past $x=4$.
+For larger $G$ take $\nu=0$. The outer integral decreases and
+the middle integral is bounded by
+$3^{-3/4}\log(2+\sqrt3)$ using $x=Gv$ and
+$\sqrt{y}\Phi(y)\le3^{-3/4}$ for $y\ge0$.
+
+The two switches give $\int|b|\le A/d_0^2+(5/2)d_0$.
+Minimizing gives $(\int|b|)^3\le(675/16)A$. For $A=0$ take
+$d_0\downarrow0$. The transport bounds yield the conclusion.
 \end{proof}

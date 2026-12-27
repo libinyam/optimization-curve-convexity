@@ -25,7 +25,7 @@ $$
 Then
 $$
  S^3\ \le\
- 1536 M^3(VV_1)^{3/2}\exp(3\sqrt{aT}/2)\,\varepsilon.
+ \frac{675}{2} M^3(VV_1)^{3/2}\exp(3\sqrt{aT}/2)\,\varepsilon.
 $$
 Thus the lower scalar cost envelope can only be approached while
 the transverse displacement and the signed gradient transport both
@@ -74,36 +74,77 @@ $$
  \varepsilon=\int_0^T |t-t_c|\,|p^{-2}-p_*^{-2}|\,dt
  \ \ge\ \frac{2}{M^3}\int_0^T |t-t_c|\,|p-p_*|\,dt.
 $$
-Write $E(t)=1-p_*'(t)p'(t)$, so $0\le b^2\le2E$. On each of
+Write $E(t)=1-p_*'(t)p'(t)$. Then $b^2+(1-E)^2\le1$. On each of
 $[0,\ell], [\ell,t_c], [t_c,r], [r,T]$, $|p-p_*|$ is the
 integral of $E$ from its vanishing end. These ends are
-$0,t_c,t_c,T$, respectively. After exchanging integrals, the
-weight of $E(\tau)$ is at least $d(\tau)^2/2$, where $d$ is
-distance to $\ell$ on the first two intervals and to $r$ on
-the last two. For example the first weight is
-$\int_\tau^\ell(t_c-t)\,dt\ge(\ell-\tau)^2/2$.
-The three other cases follow by the same integration in their
-respective directions. Hence
+$0,t_c,t_c,T$, respectively. After exchanging integrals the
+weights are exactly $d^2/2+g d$. The first two intervals use
+$d=|t-\ell|$ and $g=t_c-\ell$, and the last two use
+$d=|t-r|$ and $g=r-t_c$. For example the first weight is
+$\int_\tau^\ell(t_c-t)\,dt=(\ell-\tau)^2/2+(t_c-\ell)(\ell-\tau)$.
+Thus, writing $A=M^3\varepsilon$,
 $$
- \int_0^T d^2 b^2\,dt\le 2M^3\varepsilon.
+ \int_0^T (d^2+2gd)E\,dt\le A.
 $$
+The two integrals of $E$ on opposite sides of each switch are
+equal. Both are the value of $|p-p_*|$ at that switch.
 
-On a half-line with distance $d\ge0$, for each $z\in[0,1]$ and
-$d_0>0$ use
+For any real $y$, the pointwise inequality
 $$
- z\le \frac{d^2 z^2}{2d_0^2}
-       +\sup_{0\le w\le1}\left(w-\frac{d^2w^2}{2d_0^2}\right).
+ |b|-yE\le \Phi(y):=\sqrt{1+y^2}-y
 $$
-The supremum equals $1-d^2/(2d_0^2)$ for $d\le d_0$ and
-$d_0^2/(2d^2)$ otherwise. Its integral is $4d_0/3$.
-Each of the four intervals is part of one such half-line.
-Taking $z=|b|$ gives
+follows from Cauchy--Schwarz on the disk $(1-E)^2+b^2\le1$.
+Equality requires $1-E=y/\sqrt{1+y^2}$ and
+$|b|=1/\sqrt{1+y^2}$. Using only $d^2$ in the weight and
+integrating with $y=d^2/d_0^2$ over four half-lines gives
 $$
- \int_0^T |b|\,dt\le \frac{M^3\varepsilon}{d_0^2}+\frac{16d_0}3.
+ \int |b|\le A/d_0^2+4Cd_0,\qquad
+ C=\int_0^\infty\Phi(x^2)\,dx
+   =\frac{\Gamma(1/4)^2}{6\sqrt\pi}.
 $$
-Minimizing in $d_0$ yields $(\int|b|)^3\le192 M^3\varepsilon$,
-also valid at $\varepsilon=0$ by letting $d_0$ go to zero.
-Combine with the two transport bounds.
+For the evaluation, integration by parts gives
+$3C=2\int_0^\infty(1+x^4)^{-1/2}\,dx$, which is a beta integral.
+The ninth-order binomial upper polynomial on $[0,1]$ in
+$\sqrt{1+t}$, with $t=x^4$ on $[0,1]$ and $t=x^{-4}$ on the
+other half, gives
+$C\le2161497777187/1748334182400$. The resulting transport
+constant is $864C^2<1321$.
+
+To use the full weights, fix $d_0>0$. At one switch use
+$y=x^2+2gx/d_0+\nu$ on its outer interval and
+$y=x^2+2gx/d_0-\nu$ on its middle interval, where $x=d/d_0$.
+The term with $\nu$ cancels by equality of the two integrals of
+$E$. With $G=g/d_0$, the remaining integrals are bounded by $d_0$
+times
+$$
+ B(G,\nu)=
+ \int_0^\infty\Phi(x^2+2Gx+\nu)\,dx+
+ \int_0^G\Phi(x^2+2Gx-\nu)\,dx .
+$$
+For every $G\ge0$ there is a rational $\nu\ge0$ with
+$B(G,\nu)<5/4$. The exact check uses 34 rational intervals for
+$G\in[0,6/5]$, replacing $G$ by its lower endpoint in the
+decreasing integrands and by its upper endpoint in the second
+integration limit. Each upper Riemann sum uses a rational
+square-root bound. The outer tail after $x=4$ is bounded by
+integrating $1/(2(x^2+2Gx))$.
+
+For $G\ge6/5$ take $\nu=0$. The first integral decreases in
+$G$. In the second integral put $x=Gv$ and use
+$\sqrt{y}\Phi(y)\le3^{-3/4}$ for $y\ge0$, whose maximum
+occurs at $y=1/\sqrt3$. This bounds that integral by
+$3^{-3/4}\log(2+\sqrt3)$. The rational check bounds the sum
+at the edge $G=6/5$ using this middle-integral bound.
+
+Together the two switches give
+$\int |b|\le A/d_0^2+(5/2)d_0$. Optimization gives
+$(\int |b|)^3\le(675/16)A$, valid also at $A=0$ by
+$d_0\downarrow0$. The two transport bounds yield the result.
+A zero-length side or crossing interval uses the same equal-mass
+identity. For a single slope of unit magnitude, the endpoint
+constraints force $p=p_*$ and $b=0$.
+
+    python3 checks/check_axial_shear.py
 
 This is an additional simultaneous restriction on the axial
 and transverse parts of a ray. Its scalar cost term is the

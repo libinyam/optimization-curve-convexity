@@ -254,3 +254,40 @@ terminal boxes in total. The rational terminal floors and
 the endpoint, motion and initial tests are reproducible with
 
     python3 checks/check_midpoint_linked.py
+
+## Reachability comparison up to 0.8731875
+
+Assume an attained global minimum, attained exact searches and
+the initial open Hessian ball of radius $0.61$. Then the
+nonincreasing-tail guarantee holds for $\lambda_N\le0.8731875$.
+For $\lambda_N\le0.874$, a first comparison failure must have
+$0.3995<q<0.44$. Later comparisons are already covered by the
+delayed guarantee. The ball assumption holds in the closed class.
+
+Use the same forward comparison (G) and the ten cost bands.
+Retuning the trial changes $\alpha,\beta,\rho,C_0,\mu,v$ while
+preserving $k=2-\mu v$ and $\mu\beta$, so the dependence of
+the motion inequality on those parameters is preserved. Constant
+shifts of the comparison splines affect their endpoint tests.
+For index 4 at $0.8731875$ and indices 1, 2 and 7 at $0.874$,
+keep the grid for $0.87315625$ and extend the last quadratic piece.
+The derivative of $gamma$ is linear there. The endpoint tests
+preserve monotonicity and $gammale1$. The longer checks of indices
+1 and 2 also increase the final tabulated $gamma$ coefficient
+by $0.0013$ and $0.0008$, respectively.
+
+Use the [cost-dependent arc cap](arc-cost.md) on the radius and
+the transverse corridor. In the $U-T$ corridor use the bound
+$|U-T|/V\le\sinh(2L)$. The same proof also gives the small-defect
+test, using a rational upper bound on the defect from the current
+motion box. The start and terminal comparisons are the linked
+tests above. The actual trial radii are less than $0.61$.
+
+Starting at $0.87315625$, the checker covers all ten bands up to
+$0.8731875$ in 79,650 terminal boxes. Up to $0.874$ it covers
+$[0.31,0.3995]$ and $[0.44,0.57]$ in another 54,062 terminal boxes.
+Together with $0.31<q<0.57$ established above, this leaves
+only the indicated middle cost interval at the larger decrement.
+The comparison parameters and band counts are exact source data.
+
+    python3 checks/check_reachable_midpoint.py

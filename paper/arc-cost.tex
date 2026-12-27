@@ -1,0 +1,148 @@
+\subsection{Ray lengths and tangent scale at a fixed ray cost}
+\begin{proposition}\label{prop:arc-cost}
+On a remaining exact Newton ray use its initial unit axial
+coordinate, with length $T$ and curvature $h$. Let $0<a<1$
+be the local axial decrement, $L=\int_0^T\sqrt h$,
+$\rho=h(T)^{-1/2}$, and $\Delta=\int_0^T t h(t)\,dt-\omega(a)$.
+Put $D(x)=\log((1+x)/(1-x))-2x$. Then $0\le\Delta\le D(a)$.
+The simultaneous sharp lower and upper limits of $(T,L,\rho)$ are
+\[
+ \begin{aligned}
+ T_-&=\frac{a-2\zeta^2/(1+\zeta)}{1-a},
+ &T_+&=\frac{a+2\xi^2/(1-\xi)}{1+a},\\
+ L_-&=\log\frac{(1+a)(1-\zeta^2)}{1-a^2},
+ &\rho_-&=\frac{1-\zeta}{(1-a)(1+\zeta)},\\
+ L_+&=\log\frac{1+a}{1-\xi^2},
+ &\rho_+&=\frac{1+\xi}{(1+a)(1-\xi)},
+ \end{aligned}
+\]
+where $D(\xi)=\Delta=D(a)-D(\zeta)$. These limits apply on
+open restrictions containing the search. Closed $C^3$
+one-dimensional objectives approximate both triples at fixed cost.
+\end{proposition}
+\begin{proof}
+Use the backward decrement variable $s$, running from zero to
+$a$. With $u$ the axial cubic from (C), put
+$B=1/(1+s u)-1/(1+s)$ and $W=2s/(1-s^2)$. Then $0\le B\le W$
+and
+\[
+ \Delta=\int_0^a s B,\quad
+ L-\log(1+a)=\int_0^a B,\quad
+ \log[(1+a)\rho]=\int_0^a B/s.
+\]
+The last identity integrates $(\log p)'_s=u/(1+s u)$ in the
+reverse direction. Relative to the cost measure $sB\,ds$,
+the two weights $1/s,1/s^2$ decrease. Both moments maximize
+when the cost fills $[0,\xi]$ at $B=W$ and minimize when it
+fills $[\zeta,a]$. Subtracting the weight at the switch proves
+each comparison pointwise.
+
+For the maximizing control the affine reciprocal curvature has
+slopes $-1,+1$ in forward order. Integrating $p/(1+s u)$
+gives $(a-\xi)/(1+a)+\xi(1+\xi)/((1+a)(1-\xi))$.
+For the minimizing control the slopes are $+1,-1$, and the
+integral is $(a-\zeta)/(1-a)+\zeta(1-\zeta)/((1-a)(1+\zeta))$.
+At fixed $T$ each family has a comparator of that length because
+the two parametrizations cover $[a/(1+a),a/(1-a)]$. For the first
+comparator, the actual reciprocal is above the initial piece
+$1-t$, and its difference from the rising final piece is
+nonincreasing. The curvature therefore shifts mass to the right,
+increasing its first moment. The second comparator reverses
+those signs. Inverting the two monotone moment relations gives
+$T_-$ and $T_+$.
+
+In fact the closed pair set is the linear image of the weak-star
+compact constrained densities $0\le B/W\le1$ with cost $\Delta$.
+Its support in direction $(c,d)$ is achieved at $B=W$ on
+$c/s+d/s^2>\nu$ and zero elsewhere, with $\nu$ chosen to give
+the required cost. The level sets for a nonzero direction are
+finite, so the weighted volume is continuous. The support
+set consists of at most two intervals from a quadratic test.
+
+For realization, approximate $B/W$ by smooth densities in $[0,1]$,
+mixing with zero or one by vanishing factors to preserve any
+interior cost. The extremal costs use constant densities. The
+three integration weights after multiplying by $W$ are bounded.
+Writing $\theta=B/W$, set
+$u=(1-2\theta-s)/(1+(2\theta-1)s)$, integrate
+$p'_s=p u/(1+s u)$ with $p(a)=1$, and use $dt/ds=-p/(1+s u)$.
+In affine coordinates $p'_t=-u$, $f''=p^{-2}$ and
+$f'_t=-s/p$. Extend $p$ affinely with its existing derivative
+at each end as long as it stays positive. This gives a $C^1$
+positive reciprocal curvature with Lipschitz constant one.
+Its second primitive is a closed $C^3$ self-concordant objective,
+with logarithmic blow-up at any finite endpoint and its unique
+minimum at $s=0$.
+\end{proof}
+
+For a rational $b\le a$ with $D(b)\ge\Delta$, the proposition
+gives $e^L\le(1+a)/(1-b^2)$ for the two radius transports and
+$T\le[a+2b^2/(1-b)]/(1+a)$.
+Also $S=(U-T)/V$ satisfies
+$\dot S=(u-c)S-2b_{\rm cub}$, where $b_{\rm cub}$ is the mixed
+cubic in (C). Matrix contraction gives
+$|\dot S|\le2\sqrt{1+S^2}$ and $S$ vanishes at the endpoint.
+Thus $|S|\le\sinh(2L)$. Signed gradient transport satisfies
+\[
+ |z_1V_1-zV|^2\le8\Delta\int_0^a V(s)^2\,ds .
+\]
+This follows by Cauchy--Schwarz on
+$2\int_0^a s b_{\rm cub}V/(1+s u)\,ds$, using
+$\Delta=\int_0^a s^2(1-u)/((1+s)(1+s u))\,ds$ and
+$b_{\rm cub}^2\le(1+u)(1-u)$. The remaining factor
+$(1+s)(1+u)/(1+s u)$ is at most two.
+
+One small-defect exclusion uses $F=1-u$, $A=(1+a)^2\Delta$,
+$f=(12A)^{1/3}$, $m=\sqrt{fA}$ and $b_*=(11A)^{1/3}$.
+The gap gives $\int s^2F\le A$. Since $F\le2$, its smallest
+second moment at fixed mass fills an interval from zero, so
+$\int F\le f$ and $\int sF\le m$. The disk test of
+Proposition~\ref{prop:axial-shear} on one half-line gives
+$\int|b_{\rm cub}|\le b_*$.
+In the backward clock the ODEs for $S$ and $T-s/(1+s)$ have
+homogeneous coefficients bounded above by $F/(1-a)$.
+For the first ODE use $1/(1+s u)\le1+sF/(1-a^2)$ in its
+forcing term. For the second use
+$(s+s/(1+s))/((1+s)(1+s u))\le2s/(1-a)$.
+When $f<1-a$, bounding the integrating factor by
+$1/(1-f/(1-a))$ gives
+\[
+ |S|\le\frac{2(b_*+m/(1-a^2))}{1-f/(1-a)},\qquad
+ 0\le T-\frac{a}{1+a}\le
+       \frac{2m/(1-a)}{1-f/(1-a)}.
+\]
+Under a failed comparison the defect upper bound comes from
+the smaller of $q_h-\omega(\lambda)$ and
+$aU+Z(a)V-\omega(R)-q_{\rm lo}-\omega(a)$. The latter follows
+from $J>2q$.
+
+\begin{corollary}\label{cor:reachable-midpoint}
+Under the attainment assumptions, the initial Hessian ball
+of radius $0.61$ suffices for a nonincreasing tail at
+$\lambda_N\le0.8731875$. With the same ball, a first comparison
+failure at $\lambda_N\le0.874$ requires $0.3995<q<0.44$.
+The conclusions apply in particular to closed objectives.
+\end{corollary}
+\begin{proof}
+Only the first comparison above $0.87315625$ remains.
+Use the linked comparison of Corollary~\ref{cor:linked-midpoint}
+and retune its feasible Dikin trial while preserving $k$ and
+$\mu\beta$ in the transport inequality. The spline constants
+are adjusted in the endpoint tests. In selected bands
+the final quadratic piece is extended from the old
+grid with $\gamma$ nondecreasing and bounded by one. These
+conditions are checked using the linear derivative on the final piece.
+
+Use the cost-dependent bound on $e^L$ in the radius and
+transverse enclosures. Use $|U-T|\le V\sinh(2L)$ and the
+small-defect comparisons in the remaining motion boxes.
+The linked terminal and initial Bernstein tests retain the
+same coordinate convention. The checker
+\[
+ \texttt{check\_reachable\_midpoint.py}
+\]
+verifies all ten cost bands in 79650 terminal boxes up to
+$0.8731875$, and the bands $[0.31,0.3995]$ and $[0.44,0.57]$
+in 54062 terminal boxes up to $0.874$. These computations use
+one-sided rational logarithm and integer-root bounds.
+\end{proof}

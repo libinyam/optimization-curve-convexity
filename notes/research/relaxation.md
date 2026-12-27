@@ -270,3 +270,14 @@ longitudinal and transverse bounds dependent: achieving the
 scalar minimum cost forces $U=T$. The cubic modulus in that
 result applies to continuous ray data. The spline trials and
 conjugate witness searches above are numerical evidence.
+
+The next comparison used the exact switch weights and the new
+[fixed-cost length bounds](arc-cost.md). At $\lambda\le0.874$ the
+Bernstein certificate excludes a first failure for $q\le0.3995$
+and $q\ge0.44$, where $q$ is the first exact-line decrease. The
+standalone shear-deficit test did not discard the first retained
+motion boxes of the earlier $0.874$ trial. The remaining middle
+cost interval calls for more information linking the two rays.
+Sampled vertical perturbations of the current closed extension
+failed the sampled self-concordance test. Those trials give no
+lower bound on the best possible closed extension.
