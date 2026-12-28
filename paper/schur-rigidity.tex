@@ -1,0 +1,107 @@
+\subsection{Axial saturation restricts the transverse metric}
+\label{sec:schur-rigidity}
+
+Along a normalized feasible chord write $u=-p'$ and
+$(\log B)'=c_3/p$ with $c_3=T[e,w,w]$ in the moving unit
+frame. For $d\in[0,2]$ let $\eta(d)\in[0,1/2]$ solve
+$6\eta^2+4\eta^3=d$.
+
+\begin{proposition}\label{prop:schur-rigidity}
+At fixed $u$ the exact projected range of $c_3$ in the
+unit cubic ball is
+\[
+ -\tfrac12-\eta(1+u)\le c_3\le\tfrac12+\eta(1-u).
+\]
+With $L=\int_0^R p^{-1}$ and $P=p(R)$, the terminal Schur
+radius satisfies
+\[
+ -L\left[\tfrac12+\eta\left(1-\frac{\log P}{L}\right)\right]
+ \le \log B(R)\le
+ L\left[\tfrac12+\eta\left(1+\frac{\log P}{L}\right)\right].
+\]
+These are sharp local bounds for fixed $(L,P)$ when
+$|\log P|<L$ and the affine length may vary. They also give
+Loewner bounds on the transverse Schur complement in every
+dimension.
+\end{proposition}
+
+\begin{proof}
+Average the cubic at $(v,w)$ and $(v,-w)$ to retain
+$3c_3v+(u-3c_3)v^3$ on $0\le v\le1$. For $c_3=k\ge1/2$
+its maximum is $2k\sqrt{k/(3k-u)}$ and its minimum
+is $\min(0,u)$. The bound on the maximum is equivalent to
+$u\le3k-4k^3$. Odd transverse cubic entries can be chosen
+zero. Negation gives the other endpoint of the range.
+The inverse function $\eta$ is concave. Jensen's inequality
+with the intrinsic length measure and
+$\int p'\,ds/p=\log P$ proves the bounds on $B(R)$.
+
+For sharpness, choose constant $p'=\sigma=\log P/L$ and
+$R=(P-1)/\sigma$, with the continuous value $R=L$ at zero.
+Use the desired extreme $c_3$ and zero odd transverse entries.
+To approach it by strict cubics, multiply just $c_3$ by
+a factor tending up to one, interpolating toward $u v^3$.
+The strict smooth tube construction applies with the same
+$(L,P)$. The symmetric extension of the cubic is
+$u v^3+3c_3v\|w\|^2$. Each bound holds for every initially
+transverse unit vector, giving the asserted matrix bounds.
+\end{proof}
+
+For the two-ended envelope of the diagonal comparison, use
+$M=1+c$, $\Delta=M\mathcal A/2$, $d_*=\sqrt{M^3\mathcal A}$,
+and $L_*=\log(M/P)$. If $d_*<M$, an upper bound
+on $\log B(s)$ along the entire chord is
+\[
+ \log M+\tfrac12 L_*+\Delta+
+ \sqrt{(L_*+\Delta)(\Delta+\log(M/(M-d_*)))/6}.
+\]
+Indeed the switch deficit $M-p(c)$ equals the $E$ mass on
+each half, and each half has first distance moment at least
+one quarter of that mass squared since $0\le E\le2$.
+The common curvature budget therefore bounds the
+switch deficit by $d_*$. The excess intrinsic length is
+at most $\Delta$. Use $c_3\le1$ on the increasing half and
+$c_3\le1/2+\sqrt{E/6}$ on the decreasing half. There the
+intrinsic integral of $E$ is at most
+$\Delta+\log(M/(M-d_*))$. Cauchy--Schwarz bounds the square
+root term. These outward bounds can replace the forward
+radius cap in the centered transport estimate.
+
+\begin{proposition}\label{prop:symmetric-dikin-schur}
+For a closed objective and normalized chord with forward
+Bregman divergence $F$ and axial gradient change $A$,
+every $s,w$ with $s^2+w^2<1$ satisfies
+\[
+ \omega\left(\sqrt{(R-s)^2/P^2+B(R)^2 w^2}\right)
+ \le -F+A(R-s)+\omega_*(\sqrt{s^2+w^2}).
+\]
+If $F=\omega(R)$ then $P=1+R$ and $B(R)\le4\log P+8/5$.
+For $P\ge e^2$, $B(R)\le\log P+2\log\log P+8$.
+At $P=4$ one has $B(R)<3$.
+\end{proposition}
+
+\begin{proof}
+At the two feasible starting-ball trials with coordinates
+$(s,\pm w)$, compare the starting upper and terminal lower
+models. The affine terms average to $-F+A(R-s)$.
+The terminal squared norms are
+$(R-s\mp k w)^2/P^2+B(R)^2 w^2$ with the same shear $k$.
+The cost is convex in the first coordinate of the norm,
+so averaging eliminates the shear and proves the inequality.
+
+For exact axial saturation the curvature is $(1+s)^{-2}$,
+so $A=R/P$. At $(0,1/2)$ the right side equals
+$\log P-1+1/P+\log 2-1/2$ and the left side bounds
+$\omega(B(R)/2)$ below. The tangent to $\log(1+z)$ at
+one gives the first logarithmic bound. For $x=\log P\ge2$
+take $w=1-1/x$ and $s=0$. The cost is at most $x+\log x$,
+which is at most $\omega(x+2\log x+2)$ since
+$1+x+2\log x+2\le e^2 x$. Dividing the bound on $Bw$
+by $1-1/x$ gives the stated asymptotic estimate.
+The rational test at $(23/100,5/8)$ gives the bound at $P=4$.
+\end{proof}
+
+The reversed chord gives an analogous cap on $1/B(R)$.
+The rational terminal checks intersect both types of Schur
+radius bounds with the common Gram constraints and exclude
+two additional restricted states near $q=0.438804$.

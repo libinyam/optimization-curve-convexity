@@ -1,0 +1,94 @@
+\subsection{Eliminating the terminal cross entry by polynomial bounds}
+\label{sec:gram-elimination}
+
+Retain the terminal Gram diagonals $D_0,D_1$, cross entry $t$
+and positive determinant $D-t^2$ with $D=D_0D_1$.
+For a row of pairings divided by a positive dual-radius cap,
+write $w_i=(w_{i0},w_{i1})$, $S_i=w_{i0}w_{i1}$ and
+$K_i=D_1w_{i0}^2+D_0w_{i1}^2-D$. Its squared dual norm is at most
+one exactly when $q_i(t)=t^2-2S_i t+K_i\le0$.
+A zero radius instead requires zero pairings.
+
+\begin{proposition}\label{prop:quadratic-gram}
+For fixed Gram diagonals and at least one row, the common
+quadratic $\max_i q_i(t)$ has a unique minimizer on any
+nonempty compact interval $J$. One need only evaluate the
+endpoints, row vertices, and intersections of distinct affine
+parts in $J$. Moreover
+\[
+ \min_{t\in J}\max_i q_i(t)
+ =\max_{\theta}\left(K-S^2+\operatorname{dist}(S,J)^2\right),
+ \qquad (S,K)=\sum_i\theta_i(S_i,K_i),
+\]
+where $\theta_i\ge0$ and $\sum_i\theta_i=1$. A maximizing
+combination can be supported on two rows.
+\end{proposition}
+
+\begin{proof}
+The maximum is $t^2$ plus a convex piecewise affine function.
+This gives strict convexity and the finite candidate list.
+Every convex combination yields a lower bound by minimizing one
+quadratic. At the common minimizer a convex combination of at
+most two active affine slopes satisfies the one-dimensional
+optimality condition with the interval constraint. That
+quadratic has the same minimum, proving equality.
+\end{proof}
+
+Intersect with $t^2<D$ for actual metric feasibility. If a zero
+minimum on the closure is reached only at a singular endpoint,
+it gives no positive definite metric. A rational weighted
+certificate with positive margin extends to a box of external
+parameters by enclosing the slope and intercept and minimizing
+on each half of the interval with fixed sign of $t$.
+
+\paragraph{Dual-radius cap from the conjugate chord.}
+For the closed class, apply the two-ended inequality of
+Proposition~\ref{prop:dual-endpoints} to the diagonal and second
+chord. Their starting dual norms satisfy
+$M_0^2=A_d^2+G_d^2$, $M_1^2=(m/v)^2+G_2^2$.
+The symmetric pairings are $R A_d$ and $m$, respectively.
+If $M\in[M_-,M_+]$ and $N$ is the corresponding terminal dual
+norm, the pairing is at least
+\[
+ M_-+N-\frac{4M_+N}{M_++(1+M_+)N}.
+\]
+The fraction increases in $M_+$. The displayed lower bound
+increases for $N\ge M_+/(1+M_+)$. Testing a rational $N$ there
+gives a cap on the very same terminal Gram row whenever the
+bound exceeds the available pairing.
+
+\paragraph{Pointwise terminal Schur restriction.}
+Write $a_i+b_i t$ for the centered transport residual on a
+chord, $L_i$ for its factor multiplying $B_{\max}$, and
+$E_i\ge\exp(\sqrt{R_i A_i})$ for its forward radius bound.
+The common terminal Schur identities give
+\[
+ (a_i+b_i t)^4\le Q_i(D-t^2),\qquad
+ Q_0=\frac{L_0^4 E_0^2}{D_0(Ty)^2},\qquad
+ Q_1=\frac{L_1^4 E_1^2\rho^2}{D_1T^2}.
+\]
+Indeed $B_{\max}\le(E_i B_{i,2})^{1/2}$. These inequalities
+give convex sublevel intervals in $t$, including the
+zero-radius case. For outward rational box bounds use
+$r^4\ge4z^3r-3z^4$ at $r=a_i+b_i t$, for any rational $z$.
+The resulting lower quadratic can be minimized exactly, keeping
+the dependence on the same cross entry as the dual rows.
+
+For fixed data any strictly positive minimum of the maximum
+of the dual and Schur residuals on a compact interval admits
+a rational certificate using at most two active rows. Indeed
+pick their slopes at the common minimizer as in
+Proposition~\ref{prop:quadratic-gram}. For a quartic use the
+tangent at its residual there. Its lower quadratic agrees in
+value and derivative, so the weighted quadratic has the
+same minimum. Rational approximation of the weights and
+tangent parameters preserves the positive margin. The
+checker includes a mixed dual and Schur example in which each
+individual constraint is feasible.
+
+The checker excludes two new restricted state boxes left by
+the previous terminal checks. The conjugate cap excludes a
+box near $q=0.41$, and the pointwise Schur test excludes one
+near $q=0.438804$. Both calculations use outward rational
+arithmetic. They certify the stated boxes of terminal and ray
+data.

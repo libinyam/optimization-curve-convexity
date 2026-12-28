@@ -4,8 +4,10 @@ from fractions import Fraction as Q
 from check_axial_bound import log_lo, sqrt_lo
 from check_coupled_rays import ceil_frac, log_hi
 from check_exact_witness import Box
+from check_gram_elimination import dual_mass_upper, quartic_tangent
 from check_ray_coupling import exp_upper, omega_inverse_upper
 from check_reachable_rays import sqrt_upper
+from check_schur_rigidity import envelope_radius, radius_interval
 
 PRECISION = 10**10
 
@@ -81,7 +83,7 @@ def moment_lower(R,P,A):
     return (A+outward_log(P)+2*d/P).lo-correction
 
 
-def envelope(R,P,A,forward,reverse):
+def envelope(R,P,A,forward,reverse,*,schur_profile=False):
     """Bound the centered weight and the total curvature surplus."""
     if absolute_min(P-1)>R.hi:
         return None
@@ -110,7 +112,12 @@ def envelope(R,P,A,forward,reverse):
     radius = Q(ceil_frac(radius*PRECISION),PRECISION)
     term = (omega(c)+omega((R-c)/P)).hi
     loss_per_radius = 2*(sqrt_upper(M.hi*surplus*term)+R.hi*surplus)
-    return Istar,loss_per_radius,radius
+    if schur_profile:
+        forward_radius = envelope_radius(M,outward_log(M),outward_log(M/P),surplus,radius)
+        terminal_radii = radius_interval(log_scale,outward_log(P))
+    else:
+        forward_radius,terminal_radii = radius,None
+    return Istar,loss_per_radius,radius,forward_radius,terminal_radii
 
 
 def restrict_centered(t,I,loss,G,k_of_t,t_of_k):
@@ -122,7 +129,54 @@ def restrict_centered(t,I,loss,G,k_of_t,t_of_k):
     return intersect(t,t_of_k(k))
 
 
-def terminal_box(a,R,x,y,q,T,rho,v,m,A,P,pi,epsilon):
+def restrict_schur(t,determinant,scale,rad):
+    """Restrict t via B^2=(determinant-t^2)/scale."""
+    low,high = rad
+    cap2 = (determinant-scale*low**2).hi
+    if cap2 < 0:
+        return None
+    cap = sqrt_upper(cap2)
+    t = intersect(t,Box(-cap,cap))
+    if t is None:
+        return None
+    floor2 = (determinant-scale*high**2).lo
+    if floor2 <= 0:
+        return t
+    if floor2 > square(t).hi:
+        return None
+    floor = sqrt_lo(floor2)
+    if t.lo >= 0:
+        return intersect(t,Box(floor,max(floor,t.hi)))
+    if t.hi <= 0:
+        return intersect(t,Box(min(-floor,t.lo),-floor))
+    # When the interval straddles zero, retain the hull of both pieces.
+    return t
+
+
+def symmetric_trial_cap(R,P,A,forward):
+    """Upper Schur radius from symmetric start-ball trials on a closed chord."""
+    upper2 = None
+    for s,w in ((Q(0),Q(1,2)),(Q(21,100),Q(9,20)),(Q(23,100),Q(5,8))):
+        radius = sqrt_upper(s*s+w*w)
+        fee = log_hi(1/(1-radius))-radius
+        norm = norm_cap(-forward+A*(R-s)+fee)
+        if norm is None:
+            return Q(0)
+        cap2 = (norm*norm-square((R-s)/P).lo)/(w*w)
+        if cap2 <= 0:
+            return Q(0)
+        upper2 = cap2 if upper2 is None else min(upper2,cap2)
+    return sqrt_upper(upper2)
+
+
+def trial_radius_interval(R,P,A,forward,reverse):
+    high = symmetric_trial_cap(R,P,A,forward)
+    back = symmetric_trial_cap(R/P,1/P,P*A,reverse)
+    return (1/back,high) if back > 0 and high > 0 else None
+
+
+def terminal_box(a,R,x,y,q,T,rho,v,m,A,P,pi,epsilon,*,
+                 dual_chord=False,pointwise_schur=False,schur_profile=False,dikin_radii=False):
     """Necessary test for one shared state, with no independent Hessian choices."""
     U = R*x
     J = R*A-a*U
@@ -131,25 +185,48 @@ def terminal_box(a,R,x,y,q,T,rho,v,m,A,P,pi,epsilon):
         return "cost"
     D0,D1 = (R/P)**2,(v/pi)**2
     forward0,forward1 = omega(R)+epsilon,m-Q2
-    I0 = envelope(R,P,A,forward0,q+Q2+J)
-    I1 = envelope(v,pi,m/v,forward1,Q2)
+    I0 = envelope(R,P,A,forward0,q+Q2+J,schur_profile=schur_profile)
+    I1 = envelope(v,pi,m/v,forward1,Q2,schur_profile=schur_profile)
     if I0 is None or I1 is None:
         return "scalar"
     s0,s1 = norm_cap(forward0),norm_cap(forward1)
     if s0 is None or s1 is None:
         return "dual cost"
+    Gd = a*y+(R-T*x)*(A-a*x)/(T*y)
+    G2 = rho*J/T
+    if dual_chord:
+        start0 = square(A)+square(Gd)
+        start1 = square(m/v)+square(G2)
+        s0 = dual_mass_upper(Box(sqrt_lo(start0.lo),sqrt_upper(start0.hi)),(R*A).hi,s0)
+        s1 = dual_mass_upper(Box(sqrt_lo(start1.lo),sqrt_upper(start1.hi)),m.hi,s1)
     pairs = ((R*A,a*(U-T),s0),(J+m,m,s1))
     t = common_gram(D0,D1,pairs)
     if t is None:
         return "common dual metric"
-    Gd = a*y+(R-T*x)*(A-a*x)/(T*y)
+    if schur_profile or dikin_radii:
+        rad0,rad1 = I0[4],I1[4]
+        if dikin_radii:
+            b0 = trial_radius_interval(R,P,A,forward0,q+Q2+J)
+            b1 = trial_radius_interval(v,pi,m/v,forward1,Q2)
+            if b0 is None or b1 is None:
+                return "symmetric Dikin trial"
+            rad0 = b0 if rad0 is None else (max(rad0[0],b0[0]),min(rad0[1],b0[1]))
+            rad1 = b1 if rad1 is None else (max(rad1[0],b1[0]),min(rad1[1],b1[1]))
+        if rad0[0] > rad0[1] or rad1[0] > rad1[1]:
+            return "inconsistent terminal radii"
+        t = restrict_schur(t,D0*D1,D0*(T*y)**2,rad0)
+        if t is None:
+            return "diagonal terminal radius band"
+        t = restrict_schur(t,D0*D1,D1*(T/rho)**2,rad1)
+        if t is None:
+            return "second-ray terminal radius band"
     # T,y and both squared lengths are positive inputs here.
     for _ in range(2):
         schur0 = ((D1-square(t)/D0)/(T*y)**2).hi
         if schur0<=0:
             return "diagonal terminal Schur radius"
-        u,e,b = I0
-        loss = e*min(b,sqrt_upper(sqrt_upper(schur0)*b))
+        u,e,b,cap,_ = I0
+        loss = e*min(cap,sqrt_upper(sqrt_upper(schur0)*b))
         t = restrict_centered(t,u,loss,Gd,
             lambda h:(R-T*x-R*h/D0)/(T*y),
             lambda k:D0*(R-T*x-T*y*k)/R)
@@ -158,13 +235,23 @@ def terminal_box(a,R,x,y,q,T,rho,v,m,A,P,pi,epsilon):
         schur1 = ((rho/T)**2*(D0-square(t)/D1)).hi
         if schur1<=0:
             return "second-ray terminal Schur radius"
-        u,e,b = I1
-        loss = e*min(b,sqrt_upper(sqrt_upper(schur1)*b))
-        t = restrict_centered(t,u,loss,rho*J/T,
+        u,e,b,cap,_ = I1
+        loss = e*min(cap,sqrt_upper(sqrt_upper(schur1)*b))
+        t = restrict_centered(t,u,loss,G2,
             lambda h:(rho*v/T)*(h/D1-1),
             lambda k:D1*(1+T*k/(rho*v)))
         if t is None:
             return "second-ray centered transport"
+    if pointwise_schur:
+        determinant = (D0*D1).hi
+        u,e,b,_,_ = I0
+        if quartic_tangent(Gd-u*(R-T*x)/(T*y),u*R/(D0*T*y),
+                            (e**4*b*b/(D0*(T*y)**2)).hi,determinant,t):
+            return "diagonal pointwise Schur"
+        u,e,b,_,_ = I1
+        if quartic_tangent(G2+u*rho*v/T,-u*rho*v/(T*D1),
+                            (e**4*b*b*(rho/T)**2/D1).hi,determinant,t):
+            return "second-ray pointwise Schur"
     return None
 
 
@@ -214,7 +301,68 @@ def check_middle_terminal_box():
     print("Shared terminal transport excludes a rational slice near q=0.438805.")
 
 
+def check_dual_and_pointwise_boxes():
+    cases = (
+        (".0000001",
+         (".874", ".785592", ".695184", ".438804", ".87916224625",
+          ".94620150870", "1.27674718494", ".92468009832", ".78560086208",
+          "4.65486209140", "1.10866058848", ".00000544937"),
+         {"pointwise_schur": True}, "second-ray pointwise Schur"),
+        (".00001",
+         (".874", ".765", ".67", ".41", ".87943340288", ".74723233823",
+          ".87367584246", ".93675632938", ".76533134884", "4.23545191639",
+          "1.27045501967", ".00078416331"),
+         {"dual_chord": True}, "common dual metric"),
+    )
+    for radius, values, options, expected in cases:
+        radius = Q(radius)
+        a,t,w,q,T,rho,v,m,A,P,pi,eps = [Box(Q(x)-radius,Q(x)+radius) for x in values]
+        a = Box(a.lo,min(a.hi,Q(".874")))
+        R,x,y = t/(1-t),2*w/(1+w*w),(1-w*w)/(1+w*w)
+        args = (a,R,x,y,q,T,rho,v,m,A,P,pi,eps)
+        assert terminal_box(*args) is None
+        assert terminal_box(*args,**options) == expected
+        print(f"New terminal exclusion near q={values[3]}: {expected}.")
+
+
+def check_symmetric_trials():
+    R,P,A = Box(3),Box(4),Box(Q(3,4))
+    assert symmetric_trial_cap(R,P,A,omega(R)) < 3
+    print("Symmetric Dikin trials certify B<3 for a saturated chord with P=4.")
+
+
+def check_terminal_radius_boxes():
+    previous = {"pointwise_schur": True, "dual_chord": True}
+    cases = (
+        ((".874", ".785592", ".695184", ".438804", ".97399609572",
+          ".81082705876", "1.12295562619", "1.03549136835", ".78560111892",
+          "4.65936377778", "1.51298922951", ".00000546685"),
+         {"schur_profile": True}, "second-ray terminal radius band"),
+        ((".874", ".785592", ".695184", ".438804", ".86037970859",
+          ".86407177635", ".81472271285", ".80766686334", ".78560326567",
+          "4.65893660057", ".69079577556", ".00000319964"),
+         {"dikin_radii": True}, "diagonal terminal radius band"),
+    )
+    for values,option,expected in cases:
+        def interval(value, index):
+            radius = Q(".00000001") if index in (3,11) else Q(".000001")
+            return Box(Q(value)-radius,Q(value)+radius)
+
+        a,t,w,q,T,rho,v,m,A,P,pi,eps = [interval(x,j) for j,x in enumerate(values)]
+        a = Box(a.lo,Q(".874"))
+        R,x,y = t/(1-t),2*w/(1+w*w),(1-w*w)/(1+w*w)
+        args = (a,R,x,y,q,T,rho,v,m,A,P,pi,eps)
+        assert terminal_box(*args,**previous) is None
+        if "dikin_radii" in option:
+            assert terminal_box(*args,schur_profile=True,**previous) is None
+        assert terminal_box(*args,**previous,**option) == expected
+        print(f"Coupled terminal state excluded by {next(iter(option))}.")
+
+
 if __name__=="__main__":
     check_algebra()
     check_joint_box()
     check_middle_terminal_box()
+    check_dual_and_pointwise_boxes()
+    check_symmetric_trials()
+    check_terminal_radius_boxes()

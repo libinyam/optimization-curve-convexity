@@ -1,0 +1,82 @@
+\subsection{Finite scalar profiles for the first exact-search comparison}
+\label{sec:separable-immediate}
+
+\begin{theorem}\label{thm:separable-immediate}
+For affinely separable standard self-concordant functions
+with positive definite Hessian and two attained exact Newton
+searches, an immediate increase in decreases can be realized
+at the same initial decrement by a smooth closed affinely
+separable function with attained minima. In each fixed
+dimension the infimum decrement admitting an immediate
+failure is consequently the same in the two classes.
+The same conclusions hold for a sum of an affine term and
+finitely many scalar standard self-concordant functions of
+affine forms, with those forms fixed in the replacement.
+Before smoothing, suffice to use three reciprocal-curvature
+pieces with slopes $-1,+1,-1$ on each coordinate's first
+segment, and least curvature outside that segment through the
+second trial point.
+\end{theorem}
+
+\begin{proof}
+In the separating coordinates normalize the start to zero,
+curvatures to one and gradients to $-a_i\le0$. Zero
+components stay stationary for both steps. In a remaining
+coordinate let $T=s_1 a>0$ be the attained first displacement,
+$P$ the terminal reciprocal and $M$ the curvature integral.
+Clip $s+k$ to the endpoint envelopes
+$[\max(1-s,P-T+s),\min(1+s,P+T-s)]$ and vary
+$k\in[P-T,1]$ to recover $M$. This is the scalar clipped
+comparison of the earlier cost bound. The positive profiles
+have continuous mass as a function of $k$. A first limiting
+zero gives infinite mass by the Lipschitz condition and
+Fatou's lemma, so positivity does not obstruct the choice.
+The profile has the stated three slopes, with zero length
+pieces allowed.
+
+The original reciprocal minus $s+k$ is nonincreasing.
+After clipping, the original curvature minus the new curvature
+is nonpositive before the sign crossing and nonnegative
+afterwards. Equal total mass implies that every prefix
+contains at least as much curvature in the new profile.
+The first decrease is $aT-\int_0^T(T-v)H(v)\,dv$ and so
+decreases. The gradient $M-a$ and curvature $P^{-2}$ at the
+first endpoint are preserved. Thus the common minimizing
+time and the second Newton direction are preserved.
+
+For a second trial coordinate $Y\in[0,T]$, the nonlinear
+remainder based at $T$ is $\int_Y^T(v-Y)H(v)\,dv$, which
+decreases by the prefix order. If $Y<0$ use the same
+weight on $[0,T]$ and the lowest curvature from zero on
+the exterior piece. If $Y>T$, use the lowest curvature
+from $T$. The two exterior reciprocals are $1-v$ on the
+left and $P+v-T$ on the right. The second decrease at the
+original trial time therefore increases.
+
+Cap the exterior reciprocals by a constant beyond the
+coordinates used in the comparisons. Smooth them by convolution
+and subtract the smoothed value at zero minus one. They stay
+positive, bounded above, and 1-Lipschitz for sufficiently
+small smoothing. Integrating twice gives a smooth strongly
+convex separable objective on the whole space, with the
+same initial decrement. Its global and ray minima are attained.
+On compact sets the values, gradients and Hessians converge
+to the unsmoothed profiles. The first minimizing time converges
+by strict curvature, and the second direction and fixed
+trial converge as well. The strict margin survives.
+
+For arbitrary affine forms, normalize each scalar interval at
+the initial point and orient it so its first speed is
+nonnegative. Keep its initial scalar derivative fixed, with
+no condition relating it to this speed. The preceding prefix
+and second-remainder comparisons use only that the linear
+terms are fixed. A zero first speed may have a nonzero second
+speed. In that coordinate use the least curvature from zero,
+with reciprocal $1+|v|$, through the second trial point.
+The scalar gradients and Hessians at the first two iterates
+still agree before smoothing, so their sum preserves the two
+Newton directions on the slice. After smoothing the fixed
+linear forms and the positive scalar curvature lower bounds
+give a uniform positive definite Hessian in the original
+variables, since the original Hessian was positive definite.
+\end{proof}
