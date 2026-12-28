@@ -285,6 +285,8 @@ For $f(x)=\sum_{i=1}^3(a_ix_i-\log x_i)$ on $\R^3_{>0}$ with $a=(1600,\frac1{250
 \input{finite-slice-profiles}
 \input{weighted-profiles}
 \input{two-log-threshold}
+\input{weighted-two-logs}
+\input{log-profile-stability}
 \input{realization}
 \input{assign-jets}
 \input{isolated}
@@ -538,9 +540,10 @@ Theorem~\ref{thm:damped-tail} is unaffected: its quantifiers run only over traje
 \begin{question}
 Where in $[0.844,0.851311)$ is the supremal exact-search tail threshold
 on existing trajectories without requiring closedness? Where is the strictly
-larger closed-class threshold in $[0.87325,0.95656515)$? For affine
-sums, can monotonicity of decreases be guaranteed strictly beyond the
-sharp residual-halving threshold?
+larger closed-class threshold in $[0.87325,0.95656515)$? For affine sums,
+is the sharp threshold equal to the weighted two-log threshold of
+Theorem~\ref{thm:weighted-two-log}? Can profiles outside the local
+neighborhood of Proposition~\ref{prop:log-profile-stability} lower it?
 \end{question}
 \begin{question}
 For exact search across the full self-concordant class, what is the
@@ -567,6 +570,13 @@ The script \texttt{check\_decrement\_orders.py} verifies
 the paired hexagon calculations, the parabolic inequality,
 and the tetrahedral second variation. The compactness arguments
 and the uniform asymptotic estimates are analytic proofs.
+
+For Theorem~\ref{thm:weighted-two-log},
+\texttt{check\_weighted\_two\_logs.py} checks domination of weighted states
+and continuation. The isolated critical pair is checked by
+\texttt{check\_two\_log\_critical.py}. The profile and weak-term scores
+in Proposition~\ref{prop:log-profile-stability} are checked by
+\texttt{check\_log\_profile\_stability.py}.
 
 The script
 \texttt{checks/check\_simplex\_edge.py} verifies the critical Taylor

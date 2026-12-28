@@ -1,0 +1,85 @@
+\subsection{Local stability against scalar-profile perturbations}
+
+\begin{proposition}\label{prop:log-profile-stability}
+At the critical start of Theorem~\ref{thm:weighted-two-log}, the two
+logarithmic first profiles are strictly locally optimal for the best
+immediate gap at fixed decrement and first-length ratio. The same holds
+in a neighborhood of the critical decrement and ratio. Here locality of
+a first profile means small $L^1$ deviation of its reciprocal-curvature
+slope in the normalized first-segment coordinate.
+For the logarithmic leading pair at the critical start, adding finitely
+many weak terms with first lengths $\epsilon_j$ and restoring the
+decrement by a common scaling of the two leading lengths gives gap at
+most $-1.02 E+o(E)$, where $E=\sum_j\epsilon_j^2$. The error is uniform
+over the shapes and number of extra terms as $E\to0$.
+A strict negative coefficient persists for nearby leading profiles,
+so the two local perturbations may also be combined.
+\end{proposition}
+
+\begin{proof}
+Use the first-profile multiplier of Section~\ref{sec:finite-slice-profiles}.
+Let $a,b$ be the first and optimal second lengths, $y_i=a_i+b_i$,
+$S=\sum_i a_i^2$, $P_i=p_i(a_i)$, $h_i=a_i/P_i^2$,
+$s=\lambda/\sqrt S$, and $\phi_i'(y_i)=s a_i-\mu h_i$.
+The gap is $2\sum\phi_i(a_i)-\sum\phi_i(y_i)+s(a^Tb-S)$.
+Let $\kappa=G_\lambda$ at the critical start. At the logarithmic
+profiles, flipping slope $\sigma_i$ over an infinitesimal segment
+beginning at $\xi$ changes the subsequent curvature at rate
+$4\sigma_i/p_i(x)^3$. The envelope theorem with the mixed constraint
+$h^T b=0$ and fixed-decrement rescaling gives the gap variation
+\[
+ 4\sigma_i\left[2\int_\xi^{a_i}\frac{a_i-x}{p_i^3}\,dx
+ -\mathbf1_{\xi<y_i}\int_\xi^{y_i}\frac{y_i-x}{p_i^3}\,dx
+ +c_i\int_\xi^{a_i}\frac{dx}{p_i^3}
+ -\frac{\mu b_i a_i}{P_i^3}\right],\quad
+ c_i=\frac{(a^Tb-S-\kappa\sqrt S)a_i}{S}.
+\]
+For the positive profile the bracket is increasing, so takes its
+maximum at $a_+$. For the negative profile the bracket has its minimum
+at $a_-+c_-/2\in(y_-,a_-)$. These claims follow by differentiating the
+bracket in $\xi$, giving
+$[-2(a_i-\xi)+(y_i-\xi)_+-c_i]/p_i(\xi)^3$.
+Rational evaluation on the isolated critical rectangle bounds the
+scores strictly above by $-1.49$ and $-0.86$, respectively.
+
+To pass from infinitesimal flips to nearby profiles, write
+$p_i(a_i r)=1+a_i R_i(r)$ where
+$R_i'=\sigma_i(1-d_i)$ with $0\le d_i\le2$. Interpolate using
+$\theta d_i$ and adjust both lengths in their fixed ratio. The
+length-scale derivative of the decrement is positive at the log
+pair and continuous in the uniform norm on $R_i$, by the normalized
+curvature integrals. The same holds for continuity of the multiplier,
+whose defining equation has strictly negative derivative in $\mu$.
+The envelope variation along the interpolation integrates the score
+against $a_i d_i(r)/2$ by Fubini, with the locally adjusted coefficient
+$\kappa$ equal to the ratio of scale derivatives. The variation kernel
+is continuous in the profiles, scale, and integration endpoints on the
+positive reciprocal range. The strict signs therefore persist because
+$\|R_i-\sigma_i r\|_\infty\le\|d_i\|_1$. Integration proves the claim,
+using the least-curved exterior for the second comparison.
+
+For weak terms, $M_j=\epsilon_j+O(\epsilon_j^2)$ and
+$h_j=\epsilon_j+O(\epsilon_j^2)$. At unchanged leading lengths the
+perturbations in $s$ and $\lambda$ are $(1-s)E/S+o(E)$ and
+$(1-s/2)E/\sqrt S+o(E)$, respectively. With the old multiplier $\mu$
+use the Lagrangian as an upper bound. Each new scalar optimum has
+$y_j=(s-\mu)\epsilon_j+O(\epsilon_j^2+E\epsilon_j)$. Its Taylor
+contribution at order $\epsilon_j^2$ is $1-2s+\mu+(s-\mu)^2/2$.
+The sum of the remainders is $o(E)$ since
+$\sum_j\epsilon_j^3\le\sqrt E\,E$ and the reciprocal-curvature
+bound near zero is uniform. Zero first lengths contribute no
+improvement. The leading pair contributes $(a^Tb-S)(1-s)E/S$.
+Rescaling to restore the decrement subtracts
+$\kappa(1-s/2)E/\sqrt S$. The verifier gives
+\[
+ 1-2s+\mu+(s-\mu)^2/2+\frac{(a^Tb-S)(1-s)}{S}
+ -\frac{\kappa(1-s/2)}{\sqrt S}<-1.02,
+\]
+which proves the uniform estimate. For a nearby leading pair the
+coefficient is continuous in the shapes and first lengths. The
+defect restriction $\int_0^1d_i=1-\sigma_iR_i(1)$ gives a compact family
+in the uniform norm by the common Lipschitz bound. On a sufficiently
+small such neighborhood all relevant leading derivatives are
+uniformly continuous and the coefficient stays strictly negative.
+This gives the combined assertion.
+\end{proof}

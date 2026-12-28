@@ -1,0 +1,84 @@
+\subsection{The sharp threshold for two independently weighted logarithms}
+
+\begin{theorem}\label{thm:weighted-two-log}
+Consider two logarithms of independent positive affine forms with
+coefficients at least one, plus an affine tilt. Under the attained
+minimum and exact search assumptions, their optimal universal threshold
+for a nonincreasing exact Newton decrease tail is the same as for two
+unit-weight logarithms. It is the unique critical zero described below,
+with
+\[
+ 0.9623695308<\tau_{\log,2}<0.9623695309.
+\]
+The initial comparison at the threshold has equality only at unit
+weights and the isolated signed start, up to exchange and affine
+reparametrization. The upper endpoint is a strict closed counterexample.
+\end{theorem}
+
+\begin{proof}
+Scale the two independent affine coordinates so the objective is
+$\mu(x-\log x)+\nu(y-\log y)$, up to an additive constant. An attained
+minimum forces the tilts to be positive. An attained minimum on a convex
+open restriction is stationary, so gives the same minimizer as on the
+whole quadrant, both for the global and for the ray problems. The
+quadrant sublevels are compact.
+Write $p=1-x$, $q=1-y$, and $\lambda^2=\mu p^2+\nu q^2$. Order the
+weighted speeds and set $w=(1+v^2)^{-1}$, so that
+\[
+ p=\sigma_1\lambda\sqrt w\,u,\qquad
+ q=\sigma_2\lambda v\sqrt w\,z,\qquad 0\le v,u,z\le1,
+\]
+where $u=\mu^{-1/2}$ and $z=\nu^{-1/2}$. Values zero for the last two
+parameters are continuous limits. The unique feasible minimizing time
+solves $wt/(1+tp)+(1-w)t/(1+tq)=1$. The accessible quadratic root is
+\[
+ t=\frac{2}{1-p-q+\sqrt{(1+p-q)^2-4w(p-q)}}.
+\]
+It increases with either raw coordinate and is monotone in the share
+in the direction of $p-q$, by differentiating the stationarity identity.
+The root expression gives the same one-sided corner bounds at zero
+shares. Put $K=1-t(1-p)$, $L=1-t(1-q)$, $P=pK$, $Q=qL$,
+$M=wK^2$, and $N=(1-w)L^2$. The second time $T$ has the same formula at
+$(P,Q)$ with share $M/(M+N)$ whenever the second step is nonzero. For
+$I(s)=(s-\log(1+s))/s^2$ with $I(0)=1/2$ and $A(p,t)=t-t^2I(tp)$,
+the two decreases divided by $\lambda^2$ are
+\[
+ F=wA(p,t)+(1-w)A(q,t),\qquad H=MA(P,T)+NA(Q,T).
+\]
+The remaining scaled residual is $MI(-P)+NI(-Q)$, and
+$\lambda_1^2=\lambda^2(M+N)$.
+
+The rational verifier covers $0.953\le\lambda\le0.96236956$ in all four
+sign charts. Each comparison box proves $H-F<0$ or, for the $(+,-)$
+chart, strict domination at the same $(\lambda,v)$ by $u=z=1$ if either
+weight is nonunit. The domination test extends each weight interval
+up to one and proves positive partial derivatives on the extension.
+Projection onto a face in this chart is used only in a weight variable
+with strict derivative sign, preserving both $\lambda$ and $v$.
+The formula $A_t=1-t/(1+tp)$ bounds $A$ from the interval endpoints
+and the clipped peak $t=1/(1-p)$. The derivative tests use
+$A_p=-t^3 I'(tp)$, the envelope theorem on each ray, and the implicit
+first-time derivatives. They bound the remaining variations in the
+three unit intervals and the decrement interval by interval gradients.
+A separate cover shows $\lambda_1\le0.953$ or residual at most $0.815$.
+In both cases Theorem~\ref{thm:slice-stationarity} applies to the remaining
+tail. This theorem also covers initial decrements below $0.953$.
+
+Set $G(\lambda,v)=\lambda^2(H-F)$ at unit weights in the $(+,-)$ chart.
+
+Every other sign chart gives strict negativity on the decrement strip
+$[0.96236950,0.96236956]$. The $(+,-)$ chart also gives strict negativity
+for exterior angles $v\notin(0.392,0.395)$. On the remaining rectangle
+128 rational boxes verify $G_{vv}<-2$ and
+$G_\lambda>3$. The angular derivative has opposite signs at the two
+ends. Hence the angle maximizer is unique and interior and its value
+strictly increases with $\lambda$. With $v_0=0.393624296556$, the
+concavity bound $G(\lambda,v_0)+G_v(\lambda,v_0)^2/4$ is negative
+at $0.9623695308$, and $G(\lambda,v_0)>2.88\cdot10^{-10}$ at
+$0.9623695309$.
+The unique interior pair satisfying $G=G_v=0$ therefore defines the
+threshold, with its angle in $(0.39362426,0.39362432)$. The lower range
+for unit weights follows from Theorem~\ref{thm:two-log-threshold}.
+The domination and continuation tests give the result for unequal
+weights, and the strict endpoint comparison gives the upper example.
+\end{proof}
