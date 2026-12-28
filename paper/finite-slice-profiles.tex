@@ -1,0 +1,85 @@
+\subsection{Eliminating the second-ray coefficients in the slice problem}
+\label{sec:finite-slice-profiles}
+
+At a possible first failure the two displacement vectors
+are independent, by stationarity on the first ray.
+In their planar chart put the initial point at $(0,0)$,
+the first endpoint at $(1,0)$ and the second trial at $(1,1)$.
+After the scalar profile replacement, let $a_i>0$ be each
+first length, $P_i$ its terminal reciprocal, and $M_i$ its
+curvature mass. A zero first length gives only a nonnegative
+nonlinear remainder at the second trial and can be dropped
+from the worst-case optimization. Write
+\[
+ S=\sum_i a_i^2,\qquad s=\frac{\sum_i a_iM_i}{S},\qquad
+ r_i=M_i-sa_i,\qquad h_i=a_i/P_i^2 .
+\]
+With second coefficients $b_i$ the objective can be written
+$f(x,y)=\sum_i[\phi_i(a_i x+b_i y)-s a_i(a_i x+b_i y)]$,
+where $\phi_i$ is the scalar normalized remainder. The
+first direction is $(s,0)$, the first endpoint is stationary
+on that ray, and the initial decrement is $s\sqrt S$.
+The second trial is along a Newton ray when $h^\top b=0$
+and $r^\top b<0$.
+
+\begin{proposition}\label{prop:finite-slice-profiles}
+At fixed first profiles and $\lambda=s\sqrt S<1$, the optimal
+second slice among free affine forms is determined by a unique
+scalar equation. With
+$L_i(z)=\phi_i(a_i+z)-\phi_i(a_i)-M_i z$, its decrease is
+\[
+ \max_{h^\top b=0}\left[-r^\top b-\sum_i L_i(b_i)\right]
+ =\min_\mu\sum_i L_i^*(-r_i-\mu h_i).
+\]
+The scalar equation is
+\[
+ \sum_i h_i\big[(\phi_i')^{-1}(s a_i-\mu h_i)-a_i\big]=0 .
+\]
+Any strict gap above the first decrease from this construction
+gives a smooth closed example at the same initial decrement.
+\end{proposition}
+
+\begin{proof}
+Use the least-curvature exterior profiles. Then $\phi_i'$
+ranges from $-1$ to $M_i+1/P_i\ge1$. The common multiplier
+interval contains zero since $s a_i\le\lambda<1$. Its
+defining function is strictly decreasing from $+\infty$
+to $-\infty$ and thus has one root. The resulting primal
+coefficients meet the constraint and the Fenchel equality.
+If the second decrease is positive, $r^\top b<0$.
+With $h^\top b=0$ and $h^\top a>0$, a nonzero $b$ is
+independent of $a$. Hence the slice has positive definite
+Hessian. The closure and smoothing argument of
+Theorem~\ref{thm:separable-immediate} preserves the strict gap.
+\end{proof}
+
+On a piece of slope $\sigma=\pm1$ with initial reciprocal
+$P$, a derivative change $e$ gives displacement
+$eP^2/(1-\sigma Pe)$. Rational first data therefore give
+a piecewise rational multiplier equation. At this point the
+outer optimization retains only the first profiles.
+
+There is also an exact diagonal dominance within the pure
+matrix logarithm class. The two-ray diagonalization in the
+proof of Theorem~\ref{thm:slice-immediate} preserves the first
+decrease and admits the second trial with at least its
+original decrease. If $\lambda<1$, its tilted scalar
+logarithms have compact sublevels on the slice: each
+normalized tilt is at most $\lambda$, smaller than its
+infinite-tail slope in magnitude. For a strict failure the
+diagonal forms have rank two by the mixed entry and the
+nonzero directional derivative at the start of the second ray.
+Thus closed diagonal pencils realize all strict first
+failures below one that are possible with noncommuting pencils.
+
+\paragraph{A certified three-log slice.}
+Use $(a_1,a_2,a_3)=(1.3649909443816,0.5372934451057,0.0001)$
+and $\phi_i(u)=\sigma_i u-\log(1+\sigma_i u)$ with
+$(\sigma_1,\sigma_2,\sigma_3)=(1,-1,1)$.
+The checker \texttt{check\_slice\_profiles.py} brackets the
+scalar root and adjusts one rational coefficient to enforce
+$h^\top b=0$ exactly. The three affine forms are pairwise
+nonparallel. The closed tilted logarithms have compact
+sublevels on the rank-two slice. The exact trial gives
+$0.96236955<\lambda_0<0.96236956$ and
+$\delta_1-\delta_0>7.9\cdot10^{-8}$.

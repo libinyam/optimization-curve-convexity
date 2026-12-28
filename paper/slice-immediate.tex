@@ -1,0 +1,129 @@
+\subsection{A larger monotone-decrease threshold for affine slices}
+\label{sec:slice-immediate}
+
+\begin{theorem}\label{thm:slice-immediate}
+For the three types of summands in the affine-slice halving
+theorem, $\lambda_N\le0.95$ ensures $\delta_{j+1}\le\delta_j$
+for every $j\ge N$. This applies to arbitrary affine forms,
+positive definite affine pencils, and hyperbolic logarithms
+under the same weight and attainment assumptions.
+\end{theorem}
+
+\begin{proof}
+Normalize the scalar summands at the starting point and orient
+their first-ray speeds $p_i$ nonnegatively. By the Newton
+equation the linear term can be distributed as $-p_i u_i$,
+with $\sum p_i^2=\lambda^2$. For a matrix pencil on the
+two-ray plane, diagonalize the first increment and take the
+diagonal of the second in that basis. Along the first ray
+this preserves the value, the gradient on the plane and the
+first Hessian column by the trace derivative formulas.
+Hadamard's inequality makes the diagonalized value no larger
+at the second trial. In particular the original second
+displacement is still orthogonal to the first direction in
+the first endpoint's Hessian. Apply the ternary Lax theorem
+on the same plane for hyperbolic summands. The three-piece
+scalar replacement of Theorem~\ref{thm:separable-immediate}
+preserves these conditions and improves a possible violation.
+
+Use the resulting product objective with scalar curvature
+$\phi_i''$, scalar initial gradients $-p_i$, and first
+minimizing time $t$. The first endpoint is $t(p_i)_i$.
+Write $P_i=\phi_i''(t p_i)^{-1/2}$ and $h_i=p_i/P_i^2$.
+Every second trial displacement $b$ used here satisfies
+$h^\top b=0$. The scalar minima $u_i^*$ exist and satisfy
+$p_i/(1+p_i)\le u_i^*\le p_i/(1-p_i)$ by the scalar envelopes.
+Use $p=\max p_i$, $q=(\lambda^2-p^2)^{1/2}$ and let $m$ be
+the largest coordinate's scalar minimizer.
+
+The earlier scalar comparisons cover the short cases and
+give a comparison time $s\ge1$ with $sq<1$ and $m\ge2sp$
+in any remaining failure. Put $E=A_2(p,s)+B_2(q,s)$.
+If $D$ is the product ray decrease and $F$ the product
+objective, a failure requires
+\[
+ \underbrace{\omega_*(p-(1-p)m)}_{E_1}
+ +\underbrace{2(D(t)-D(s))}_{E_t}
+ +\underbrace{F(t(p_i)_i+b)-F(u^*)}_{E_2}+C<E .
+\]
+The first term is the deficit between the largest scalar's
+lower curvature model at $m$ and that model's maximum.
+It is retained in its $A_2$ comparison since $m\ge2sp$.
+The second term retains the first line's exact minimization.
+The third is the remaining product residual at the trial.
+Here $C$ is the nonnegative slack in the smaller group's
+comparison by $B_2(q,s)$.
+
+Given budgets for $E_1,E_t$, obtain
+$m\ge(p-\chi_+)/(1-p)$ and $t\le u$ as follows.
+Invert $\omega_*$ to bound the shortfall by $\chi_+$.
+For $t\ge s$, integrate the ray curvature lower bound
+$p^2/(1+v p)^2+q^2/(1+v q)^2$ with weight $2(v-s)$.
+If its integral on $[s,u]$ is at least the time budget,
+then $t\le u$.
+
+The same budget tightens the smaller group's time comparison.
+If $w_0$ is its largest speed, dispersion in the cubic term
+of $B_2$ alone costs at least
+$(s^3-1)q^2(q-w_0)/3$ in $C$.
+With $J=\omega_*-\omega$, the scalar comparisons force that
+coordinate's minimizing time to be at most $s$ whenever
+$J(sw_0)-J(w_0)>C$. Write $x=sw_0$ and let its reciprocal
+there be $\rho=1-x+d$. The weight of the upper-curvature
+comparison on the last $d/2$ of the segment is at least the
+distance to $x$, while the reciprocal is at least $\rho$
+minus that distance. Integrating the linearized curvature
+loss gives $C\ge d^3/[12(1-x+d)^3]$. Thus
+$\rho\le(1-x)/(1-(12C)^{1/3})$ for $12C<1$.
+After time $s$, this coordinate contributes curvature at
+least $w_0^2/(\rho+(v-s)w_0)^2$ at time $v$. Use this
+bound whenever its weighted integral strengthens the
+whole smaller group's earlier lower bound.
+
+For $uq<1$ put
+\[
+ \begin{gathered}
+ B_0=\frac{p-\chi_+}{1-p}-up,\qquad h_0=\frac p{(1+up)^2},\\
+ K=\frac{q^2(u-1/(1+q))_+}{(1-uq)^2},\qquad
+ U=\max\left\{\frac q{(1-uq)^2},\frac q{(1-q)^3}\right\}.
+ \end{gathered}
+\]
+The signed projection of $u^*-t(p_i)_i$ on $h$ is
+at least $h_1B_0-K$, with $h_1\ge h_0$, indexing the
+largest coordinate first. This uses the scalar position
+bounds and $P_i\ge1-t p_i$ in the smaller group.
+Their contribution to the dual norm of $h$ at $u^*$
+is at most $U$. For $t\ge1$, the reciprocal at $u_i^*$
+is at most $P_i+|u_i^*-t p_i|$. Its ratio to $P_i^2$
+is at most $(1-t p_i)^{-2}$ using $p_i\le q<1/2$
+and the two scalar position bounds. For $t<1$ this
+ratio is at most $(1-p_i)^{-3}$ directly. The first
+coordinate contributes at most $h_1/(1-p)$ in dual norm.
+The orthogonality condition and the lower model at $u^*$
+therefore give
+\[
+ E_2\ge \omega\left(
+   \frac{(B_0-K/h_0)_+}{\sqrt{(1-p)^{-2}+(U/h_0)^2}}
+                         \right).
+\]
+
+The rational checker
+\texttt{check\_slice\_immediate.py} uses the previous
+scalar time tests for $p\le0.75$ and short scalar searches.
+In the remaining range, use $0.94823090\le\lambda\le0.95$
+and partition the $p$ range at $0.86,0.90$. The outer
+bands take four boxes each where $E\le0$. The 15 central
+boxes bound $E$ by $M$ and test the displayed projection
+bound on a mesh of spacing $1/16$ in the triangle for
+$(E_1/M,E_t/M)$ whenever $M>0$. Scalar quadrature and
+inversion use outward rational bounds on $\omega$ and
+positive Taylor lower bounds on $\omega_*$. Each retained
+box contradicts the budget inequality. The same remaining budget bounds $C$.
+
+The earlier bound $r_{N+1}\le0.8$ holds throughout the
+larger initial interval using its same seven comparison
+times, rechecked at $0.95$. The small-coordinate and
+short-search portions of that bound use the short-case
+halving just checked. The low-residual halving theorem
+applies at all subsequent iterates and completes the tail.
+\end{proof}
