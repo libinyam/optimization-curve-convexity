@@ -12,11 +12,15 @@ def other_norm(p, bound=TOP):
     return root(max(0,bound**2-p**2))
 
 
-def trial(p):
+def trial(p, bound=TOP):
     """Choose a rational time. Its validity is checked on the whole box."""
-    q = other_norm(p).hi
+    q = other_norm(p,bound).hi
     if p > Q(".91"):
         return min(Q("2.2"), Q("1.88")+24*(p-Q(".91")))
+    return model_trial(p,q)
+
+
+def model_trial(p,q):
     lo,hi = Q(1),min(Q(7,2),Q("0.999")/q) if q else Q(7,2)
     for _ in range(32):
         s = (lo+hi)/2
@@ -28,20 +32,24 @@ def trial(p):
     return Q(round(10**7*(lo+hi)/2),10**7)
 
 
-def comparisons(p0,p1,s):
-    q = other_norm(p0).hi
+def comparisons(p0,p1,s,bound=TOP):
+    q = other_norm(p0,bound).hi
     if not 1<=s<=Q(7,2) or s*q>=1 or B(q,s).hi>=peak(p0).lo:
         return None
     # A and B are convex as functions of squared magnitude here.
-    return max(A(p,s).hi+max(0,B(other_norm(p).hi,s).hi) for p in (p0,p1))
+    return max(A(p,s).hi+max(0,B(other_norm(p,bound).hi,s).hi) for p in (p0,p1))
+
+
+def dominant_speed(q,s,slack):
+    beta=(s**3-1)/3
+    return max(0,q-slack/(beta*q*q)) if beta>0 and q>0 else Q(0)
 
 
 def dominant_small(q,s,slack):
     """A lower dominant speed and upper reciprocal at the trial."""
-    beta=(s**3-1)/3
-    if beta==0 or q==0 or 12*slack>=1:
+    if 12*slack>=1:
         return None
-    speed=max(0,q-slack/(beta*q*q))
+    speed=dominant_speed(q,s,slack)
     if not speed:
         return None
     x=s*speed

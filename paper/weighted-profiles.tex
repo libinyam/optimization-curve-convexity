@@ -1,0 +1,86 @@
+\subsection{Finite moments for a weighted slice relaxation}
+\label{sec:weighted-profiles}
+
+Fix a first time $t$ and an initial decrement $\lambda<1$.
+For a scalar profile of speed $p>0$ write $a=tp$, denote
+its first curvature mass and terminal reciprocal by $M,P$,
+and let $b$ be the second trial displacement. Define the
+three normalized entries
+\[
+ X=\frac{p(M-p)}{p^2},\qquad Y=\frac{p b/P^2}{p^2},\qquad
+ Z=\frac{2\phi(a)-\phi(a+b)+p(b-a)}{p^2}.
+\]
+Thus the physical weights $\nu_i=p_i^2/\lambda^2$ obey
+$\sum_i\nu_i=1$ and $\sum_i\nu_i X_i=\sum_i\nu_i Y_i=0$.
+The trial gap is $\lambda^2\sum_i\nu_i Z_i$.
+
+\begin{proposition}\label{prop:weighted-profiles}
+For any fixed finite list of profiles, the relaxation that
+frees the nonnegative weights has an optimal solution
+supported on at most three profiles. If one distinguished
+weight is fixed, at most three additional profiles suffice.
+The unrestricted weight relaxation admits a strict failure
+already at $\lambda=0.9$ even with $p_i\le\lambda$.
+\end{proposition}
+
+\begin{proof}
+Maximize $\sum_i\nu_i Z_i$ on the compact intersection of
+the probability simplex with the two moment constraints.
+At an extreme optimizer the columns $(1,X_i,Y_i)^\top$
+on the support are independent. With a distinguished weight
+fixed, apply the same argument to the remaining weights.
+Adding equality of the original gap instead gives a
+support of at most four.
+
+For strict failure at $0.9$, take first lengths $1.36499651672$
+and $0.53729379908$ with respective logarithmic signs $+1,-1$.
+Use the rational second trial from the scalar multiplier
+equation. Both speeds are below $0.9$ and the unscaled
+decrement $\lambda_0$ exceeds $0.9$. Scale both summands
+and the tilt by $0.9^2/\lambda_0^2$. The rays are unchanged
+and the exact weighted gap is greater than $10^{-6}$.
+In a direction moving just one affine form the normalized
+cubic ratio now exceeds one. This witness belongs to the
+weight relaxation.
+\end{proof}
+
+A free weight $\nu_i$ multiplies the original summand by
+$\nu_i\lambda^2/p_i^2$. Weights giving factors at least one
+would preserve standard self-concordance. This constraint
+does not follow from linear independence on the support.
+For instance, the five columns
+\[
+ (1,0,0,0),\quad(1,1,0,0),\quad(1,0,2,0),\quad
+ (1,1,-1,0),\quad(1,0,0,1)
+\]
+have rank four. Keeping their sum requires coefficients
+$(1+v,1+2v,1-v,1-2v,1)$, with $|v|\le1/2$ for nonnegativity.
+Dropping a column forces an endpoint and a coefficient $1/2$.
+Consequently the proposition supplies a relaxation, while
+preserving a distinguished physical weight excludes the
+common downscaling in its explicit witness.
+
+\paragraph{Compact parameter ranges.}
+An upper decrement $\Lambda<1$ bounds the initial time by
+$T_\Lambda=1/(1-\Lambda)$ from scalar stationarity.
+For $p_i\le1/(2T_\Lambda)$ the first reciprocal is at least
+$1/2$ and $M_i/p_i\le4T_\Lambda$. For larger speeds the
+stationarity sum gives $M_i/p_i\le4\Lambda^2 T_\Lambda^2$.
+The first reciprocal is uniformly positive, since its reciprocal
+is at most $1+M_i$ by the scalar Lipschitz bound.
+
+The optimizing multiplier in the speed coordinates lies
+between the individual values $(1-M_i/p_i)P_i^2$, so it is
+uniformly bounded. For sufficiently small $p_i$, inversion
+of the scalar derivative lower bound $|u|/(1+|u|)$ gives
+$|b_i|=O(p_i)$. For the remaining speeds the whole trial
+vector has norm at most $(1-\Lambda)^{-2}$ by the initial
+lower model and $\log(1+z)\le\sqrt z$. Thus $b_i/p_i$
+is bounded independently of the number of terms. At
+$p_i=0$, with $b_i/p_i=\xi_i$ fixed, the normalized atom
+has the continuous limit
+\[
+ (t-1,\ \xi_i,\ -(t-1)\xi_i-\xi_i^2/2-t+t^2/2).
+\]
+This permits a compact moment relaxation without assigning
+positive physical weight to a zero-speed atom.

@@ -1,0 +1,75 @@
+\subsection{A narrow threshold bracket for two logarithms}
+\label{sec:two-log-threshold}
+
+\begin{theorem}\label{thm:two-log-threshold}
+For $x-\log x+y-\log y$ the optimal universal threshold
+for a nonincreasing exact Newton decrease tail satisfies
+\[
+ 0.96236950\le\tau_{\log,2}<0.96236956.
+\]
+The same universal bracket holds over the class allowing
+two independent affine logarithms with any common weight
+at least one, an affine tilt, and attained minima.
+\end{theorem}
+
+\begin{proof}
+Put $p=1-x$, $q=1-y$, and $S=p^2+q^2$. The exact first
+time solves
+\[
+ At^2+Bt-S=0,\qquad
+ A=pq(p+q-S),\qquad B=S(1-p-q).
+\]
+This follows by multiplying the stationarity equation
+by the two positive ray factors. The first positive
+root is $2S/(B+\sqrt{B^2+4AS})$. The resulting signed
+coordinates and decrease are
+\[
+ \begin{gathered}
+ P=p[1-t(1-p)],\qquad Q=q[1-t(1-q)],\\
+ D(p,q)=\sum_{u=p,q}\big[\log(1+tu)-(1-u)tu\big].
+ \end{gathered}
+\]
+Apply the same formulas to $(P,Q)$ for the second decrease.
+The zero-direction case gives zero second decrease.
+
+By Theorem~\ref{thm:slice-immediate}, it suffices to
+check $0.95\le\lambda\le0.96236950$. Swap the variables
+to ensure $|p|\ge|q|$, then use $0\le v\le1$ and
+$(p,q)=\lambda(\epsilon_1,v\epsilon_2)/\sqrt{1+v^2}$.
+The rational checker encloses the positive roots and
+slacks. Where the exact second residual bound does not
+suffice, compare $D(P,Q)-D(p,q)$ by interval derivatives.
+The envelope derivative is
+$D_p=2tp-t^2p/(1+tp)$. The derivative of $t$ comes from
+the scalar stationarity equation with positive time
+derivative $p^2/(1+tp)^2+q^2/(1+tq)^2$.
+The checker verifies a face if a derivative has fixed
+sign and otherwise uses the mean-value bound from the
+box center or subdivides. The four sign charts use
+243, 346, 1653, and 59 terminal boxes.
+
+The continuation check gives $\lambda_1\le0.95$ or
+$r_1\le0.8$, with the exact residual
+$-P-\log(1-P)-Q-\log(1-Q)$. The four charts take
+98, 12, 194, and 6 boxes. Both alternatives enter
+previously certified persistence ranges.
+
+For the strict upper example use two first lengths
+$1.364992425595$ and $0.537293479095$ with logarithmic
+signs $+1,-1$ in the chart of
+Proposition~\ref{prop:finite-slice-profiles}. The rational
+second trial satisfies the mixed equation exactly.
+The computed values give
+$0.96236955<\lambda_0<0.96236956$ and
+$\delta_1-\delta_0>7.9\cdot10^{-8}$. The closed tilted
+product has compact sublevels.
+
+For the common weight $\mu\ge1$, divide the function
+by $\mu$ and use the two tilted positive affine
+coordinates. Attainment forces both tilts positive.
+After rescaling those coordinates the objective has
+the unit-weight form, its rays are unchanged, and its
+decrement is the original one divided by $\sqrt\mu$.
+For a fixed common weight the threshold therefore scales
+by $\sqrt\mu$.
+\end{proof}
