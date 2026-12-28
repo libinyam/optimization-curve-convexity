@@ -287,6 +287,9 @@ For $f(x)=\sum_{i=1}^3(a_ix_i-\log x_i)$ on $\R^3_{>0}$ with $a=(1600,\frac1{250
 \input{two-log-threshold}
 \input{weighted-two-logs}
 \input{log-profile-stability}
+\input{weak-profile-coalescence}
+\input{profile-fenchel-elimination}
+\input{returning-profile-concentration}
 \input{realization}
 \input{assign-jets}
 \input{isolated}
@@ -570,6 +573,11 @@ The script \texttt{check\_decrement\_orders.py} verifies
 the paired hexagon calculations, the parabolic inequality,
 and the tetrahedral second variation. The compactness arguments
 and the uniform asymptotic estimates are analytic proofs.
+The physical coalescence fixture in Theorem~\ref{thm:weak-profile-coalescence}
+is checked by \texttt{check\_profile\_coalescence.py}. The scalar identities
+and rational dual fixtures of Propositions~\ref{prop:profile-fenchel-elimination}
+and~\ref{prop:returning-profile-concentration} are checked by
+\texttt{check\_profile\_fenchel\_elimination.py}.
 
 For Theorem~\ref{thm:weighted-two-log},
 \texttt{check\_weighted\_two\_logs.py} checks domination of weighted states

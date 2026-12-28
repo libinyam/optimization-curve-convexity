@@ -1,0 +1,81 @@
+\subsection{Physical coalescence at a positive failure margin}
+
+\begin{theorem}\label{thm:weak-profile-coalescence}
+Fix $0<\Lambda<1$. An initial first-comparison failure with decrement
+$\lambda\le\Lambda$ in the attained affine-slice classes transfers to
+a closed smooth planar scalar affine sum at the same decrement. At any
+fixed positive normalized failure margin $\Delta/\lambda^2$, the
+required number of nonquadratic summands can be bounded solely in terms
+of $\Lambda$ and the margin. One extra physical scalar quadratic absorbs
+all sufficiently small first speeds. At a fixed decrement below one,
+if the supremum of first-comparison gaps is positive, it is attained in
+an extended $C^2$ family with square-summable ordered first speeds and
+one such quadratic.
+\end{theorem}
+
+\begin{proof}
+Use the finite-profile comparison and its optimizing second multiplier.
+In planar coordinates $(0,0),(t,0),(t,1)$, the terms are
+$\phi_i(u_i x+b_i y)-u_i(u_i x+b_i y)$, with
+$\sum u_i^2=\lambda^2$. The first time $t\le T=(1-\Lambda)^{-1}$,
+and $\sum u_i\phi_i'(tu_i)=\lambda^2$. If $u_i\le1/(2T)$ its
+first-segment reciprocal is at least $1/2$. For larger speeds use
+$u_i\phi_i'(tu_i)\le\Lambda^2$. These yield
+$\phi_i'(tu_i)\le C u_i$ for a common $C$. Integration of the
+inverse reciprocal derivative gives a positive lower bound on the
+reciprocals globally, including the least-curved exterior pieces.
+The curvatures are consequently uniformly bounded and Lipschitz.
+
+The optimizing multiplier is between the smallest and largest
+$(1-\phi_i'(tu_i)/u_i)P_i^2$, where $P_i$ is the reciprocal at
+$tu_i$. Thus $|\phi_i'(tu_i+b_i)|\le Uu_i$ for a uniform $U$.
+For $u_i\le1/(2U)$, invert the lower bound $|z|/(1+|z|)$ on the
+absolute scalar derivative. Otherwise use the product lower model
+$\omega(\|tu+b\|)\le\Lambda\|tu+b\|$, which gives
+$\|tu+b\|\le T^2$. This proves $|b_i|\le B u_i$ uniformly.
+
+For the group with $u_i\le\eta$, put
+$Q^2=\sum u_i^2$ and $\beta=\sum u_i b_i/Q^2$ when $Q>0$.
+Replace that group by
+$Q^2(x+\beta y)^2/2-Q^2(x+\beta y)$. Its initial axial and mixed
+Hessian entries and both initial gradient entries agree with the
+old group. The quadratic Taylor sum also has a nonnegative pure
+$y^2$ term, which can be dropped for the comparison.
+The uniform curvature Lipschitz bound gives pointwise errors
+$O(\eta Q^2)$ for values, first gradient, and first Hessian entries
+on the required bounded planar coordinates. The minimizing time
+moves by $O(\eta Q^2/\lambda^2)$ since the first curvature is
+uniformly bounded below by a positive multiple of $\lambda^2$ up
+to time $T$. At the new first point the mixed entry is $O(\eta Q^2)$.
+Move the trial's first coordinate by the time shift and by minus
+the mixed entry divided by the first curvature. This is a
+mixed-orthogonal trial and its net value error is $O(\eta Q^2)$,
+using the first coordinate derivative bound $O(\lambda^2)$.
+Explicit constants appear in the proof notes.
+
+If the gap is positive, the columns have rank two, since collinear
+columns give zero displacement in all forms on the mixed-orthogonal
+trial. A trial with decrease is on the positive second Newton ray by
+convexity and first stationarity. Cap and smooth the reciprocals
+while keeping their initial values and starting tilts. The resulting
+objectives have compact sublevels, attain their ray minima, and
+preserve the decrement and strict inequality. At most
+$\lfloor\Lambda^2/\eta^2\rfloor$ nonquadratic terms remain.
+
+For compactification, order and pad the speeds in a maximizing
+sequence and take a diagonal limit in the profiles and the two
+remaining total Gram entries. The $i$th speed is at most
+$\lambda/\sqrt i$. After subtracting the full quadratic Taylor
+terms, the tails in $C^2$ on any compact plane set are bounded
+by a constant times $\sum_{i>N}u_i^3\le\lambda^3/\sqrt{N+1}$.
+The remaining Gram matrix of lost terms is positive semidefinite,
+with tilt given by its first column. Decompose it into the same
+rank-one quadratic and a nonnegative pure $y^2$ term, which can
+be dropped. This preserves the initial decrement and first
+stationarity and mixed orthogonality. The positive limiting gap
+implies rank two. The countable scalar sum has compact sublevels
+because each summand is coercive in its form, the lower bounds
+$-\omega_*(u_i)$ are summable, and two forms are independent.
+The tail can again be coalesced and the finite profiles smoothed,
+so the limiting gap cannot exceed the finite supremum.
+\end{proof}

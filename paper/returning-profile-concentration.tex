@@ -1,0 +1,63 @@
+\subsection{Sharp concentration of a returning group in the dual}
+
+\begin{proposition}\label{prop:returning-profile-concentration}
+In Proposition~\ref{prop:profile-fenchel-elimination} fix $0<s\le1$,
+$\gamma\le0$, and $\mu\ge0$. Let $A\in(0,1)$ be the norm of a group
+of first lengths and suppose
+\[
+ s-\frac{\mu}{(1+A)^2}\le\frac1{1+A},\qquad
+ A\left(s-\frac{\mu}{(1-A)^2}\right)>-1.
+\]
+Their combined dual contribution is bounded by one descending
+unit logarithm of length $A$. The bound is sharp for the returning
+group in the dual and is strict if two lengths are positive.
+A trial with $y\ge\max(a,(2-\gamma)a)$ is individually bounded above
+by the ascending unit logarithm of the same length $a$.
+The returning bound also holds for $0<\gamma\le(1-A)/3$ if
+$\gamma^2/2\le\mu(1-r)$, where
+$r=k_+/(1-Ak_+)$ and $k_+=\max(0,s-\mu/(1+A)^2)$.
+\end{proposition}
+
+\begin{proof}
+For a trial coordinate $y\le a$, the first curvature weight
+$W(x)=(2-\gamma)a-2x-(y-x)_+$ is nonnegative. Since $a<1$,
+the descending reciprocal $1-x$ maximizes that integral and the
+positive mixed contribution $\mu a(a-y)/P^2$. The left exterior
+can use the same line. For a long-forward trial the weight is
+nonpositive, both on the first segment and the right exterior.
+The ascending reciprocal $1+x$ maximizes this contribution and
+the mixed term with $y-a\ge0$.
+
+Under the two hypotheses, for every $a\le A$ the uncapped
+maximizing gradient $\alpha=sa-\mu a/P^2$ lies strictly above
+$-1$ and at most $a/(1+a)\le M$. The upper bound follows from
+$P\le1+a$ and monotonicity in $a$ in the first hypothesis.
+The lower bound follows from $P\ge1-a$ and concavity of
+$a(s-\mu/(1-a)^2)$ on $[0,A]$. Therefore the maximizing trial
+returns to $y\le a$, and can be bounded by the descending log.
+Its dual value per $a^2$ is
+\[
+ 2I(-a)-(2-\gamma)s-\frac{\gamma}{1-a}+c+k^2 I(ak),
+ \quad c=\mu/(1-a)^2,\quad k=s-c,\quad
+ I(z)=\int_0^1\frac{1-r}{(1+rz)^2}\,dr .
+\]
+At fixed $c$ the derivative of $2I(-a)+k^2 I(ak)$ is positive:
+$-2I'(-a)+k^3I'(ak)>0$ since $I'$ is increasing and negative,
+and $k\le1$. The fixed-$a$ derivative in $c$ of the last two
+terms is $[1-(1-a)k]/(1+ak)>0$. The remaining $a$-dependent
+term $-\gamma/(1-a)$ is nondecreasing. Thus the normalized
+payoff is strictly increasing, and the sum is bounded by
+$A^2$ times its value at $A$. This bound can be attained by
+one scalar term of length $A$ in the dual.
+
+For positive $\gamma$ the lower derivative bound $y/(1+y)$ for
+positive $y$ gives $y/a\le r$. The integral of the negative part
+of $W$ is at most $\gamma^2a^2/2$. The curvature deficit from the
+descending logarithm on the first segment is bounded pointwise by
+$D=(1-a)^{-2}-P^{-2}$, using
+$1-x\le p(x)\le1-x+P-(1-a)$. Hence its possibly adverse
+contribution is at most $D\gamma^2a^2/2$, paid for by the mixed
+term $D\mu a(a-y)$. Finally $-I'(-a)\ge1/[3(1-a)]$ by its power
+series, so the same derivative argument absorbs
+$\gamma/(1-a)^2$ and yields strict increase in the interior.
+\end{proof}

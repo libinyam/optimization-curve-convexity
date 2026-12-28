@@ -1,0 +1,78 @@
+\subsection{Algebraic elimination for the coupled scalar dual}
+
+\begin{proposition}\label{prop:profile-fenchel-elimination}
+At fixed first lengths $a_i$, first rate $s$, and two real multipliers
+$\gamma,\mu$, the immediate comparison gap is bounded above by the sum
+of the separate scalar maxima of
+\[
+ 2\phi_i(a_i)-\phi_i(y_i)+sa_i(y_i-2a_i)
+ -\gamma a_i(M_i-sa_i)-\mu\frac{a_i}{P_i^2}(y_i-a_i).
+\]
+For a fixed endpoint reciprocal $P_i$ and bounded mass and trial
+coordinate intervals, each scalar maximum reduces to finitely many
+algebraic candidates in its first breakpoint. Stationary breakpoints
+in a fixed piece are roots of polynomials of degree at most five.
+An unconstrained interior maximizer with three positive first-piece
+lengths must satisfy $\mu(y_i-a_i)<0$.
+\end{proposition}
+
+\begin{proof}
+The first and mixed second stationarity conditions make both added
+multiplier sums zero. For one term write $a=a_i$ and $P=P_i$. Use
+first lengths $m,\ell,a-m-\ell$, with $\ell=(a+P-1)/2$ and
+$B=1-m>0$. When $\ell=0$ or $\ell=a$ the shape is a single line.
+Otherwise its mass is $M=1/P-1+2\ell/[B(B+\ell)]$, strictly
+increasing in $m$. This determines the allowed breakpoint interval.
+The minimum mass is $1+1/P-4/(1+a+P)$, exceeding $a/(1+a)$ by
+$(1+a-P)^2/[(1+a)P(1+a+P)]$.
+If $h=(1+a-P)/(1+a)$, the corresponding minimum first cost is
+$\phi_0(a)=\omega(a)-\log(1-h)-h/(1-h/2)$, by integrating the
+envelopes on their final differing portion. At prescribed $M,P$
+the clipped profile instead gives the maximal first weighted cost.
+Here the exact surcharge over $\phi_0(a)$ is
+\[
+ (a-1)(M-M_0)+4\ell\left(\frac1{B+\ell}-\frac1{1+\ell}\right),
+\]
+where $M_0$ is the minimum mass. To see this, differentiate in $m$:
+the cost derivative divided by the mass derivative is $a-\bar x$,
+where $\bar x=1-2B^2/(2B+\ell)$ is the inverse-cube mean below.
+This derivative decreases strictly as $M$ increases. The minimum
+cost at the same mass is $aM$ minus the maximum for reversed
+normalized data $(a/P,1/P,PM)$, by change of variables.
+
+For $\alpha=sa-\mu a/P^2$, optimize $\alpha y-\phi_m(y)$
+by inverting its strictly increasing derivative and clipping to the
+trial interval. This makes $y$ a piecewise rational function of $B$.
+With $D=p_m(y)$, on the middle ascendant one has
+$D=B/[2-(1+\alpha)B]$ and $y=2m-1+D$. On the final descendant
+$D=(\alpha-M+1/P)^{-1}$ and $y=a+P-D$, and on the right exterior
+$D=(M+1/P-\alpha)^{-1}$ and $y=a-P+D$. Before the middle segment
+$y=\alpha/(1+\alpha)$. A clipped $y$ is constant. All region
+tests are rational or polynomial.
+
+Let $V(m)$ be the scalar optimized expression. Its derivative is
+four times the integral of $W(x)p_m(x)^{-3}$ over $[m,m+\ell]$,
+where $W(x)=(2-\gamma)a-2x-(y-x)_+$. This follows by the envelope
+theorem since only the middle segment has $\partial_m p_m=-2$.
+The mean $x$ for this weight density is
+$\bar x=1-2B^2/(2B+\ell)$. The mean of $(y-x)_+$ is $0$ for a
+trial to the left and $y-\bar x$ for one to the right. Inside the
+segment it is $(B+\ell)^2(D-B)^2/[D\ell(2B+\ell)]$.
+These formulas give the degree bound by substitution and clearing
+positive denominators. Use endpoints for regions with constant value.
+If $y$ is unclipped and at or beyond the middle segment's end,
+then $V_{MM}=D^2-2B^3(B+\ell)^3/[\ell(2B+\ell)^3]$ on either
+right-hand piece. For $P\ge1$ and $\ell\ge1/2$ this is positive:
+$D\ge P$, and the subtracted term is at most $108/125$ by
+$B\le1$ and monotonicity of $2(1+\ell)^3/[\ell(2+\ell)^3]$.
+These regions therefore need no interior mass candidates.
+
+At an interior stationary breakpoint the strictly decreasing $W$
+is negative on the final descending segment. For fixed $m$,
+increasing $P$ increases the reciprocal at unit rate there and to
+the right of $a$. The contribution to $V_P$ from the final segment
+is therefore strictly positive, and that of the right exterior is
+nonnegative. The only additional endpoint term is
+$2\mu a(y-a)/P^3$. If $\mu(y-a)\ge0$ the endpoint derivative
+is positive, ruling out an unconstrained interior maximizer.
+\end{proof}
