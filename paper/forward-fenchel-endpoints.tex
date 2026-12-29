@@ -1,0 +1,88 @@
+\subsection{Mass endpoints for the forward leading profile}
+
+\begin{proposition}\label{prop:forward-fenchel-endpoints}
+In the scalar dual of Proposition~\ref{prop:profile-fenchel-elimination},
+suppose the first length $a\ge1$, its speed $p=sa<1$, and $\mu\ge0$.
+At fixed first mass $M$ the forward contribution is maximized by
+the two-piece reciprocal that first decreases and then increases,
+ending at the largest feasible reciprocal $P_+(M)$.
+Where its optimizing second displacement is strictly forward, the
+value is strictly convex in $M$. If $\gamma\le1-1/a$, only the
+two endpoints of any admissible mass interval need be tested for
+the forward contribution, allowing zero displacement.
+\end{proposition}
+
+\begin{proof}
+Put $R=1+a$, $D=a-1$, $M_0=a/R$, and $e=R(M-M_0)$. The feasible
+endpoint interval is $[P_-,P_+]$ with
+\[
+ P_- = \frac{2R}{2+e+\sqrt{e^2+8e}},\qquad
+ P_+ = \frac{v+3+\sqrt{(v+1)(v+9)}}{2(M+1)},\quad v=(M+1)D.
+\]
+They solve the minimum and maximum mass equations from the upper
+and lower reciprocal envelopes. The lower envelope at $P_+$ is
+positive. It is the largest feasible endpoint because increasing
+it reduces the maximum attainable mass. The clipped construction
+fills the intervening endpoints at the prescribed mass.
+
+The maximizing first cost over all such endpoints is at $P_+$.
+On its initial descending piece any other reciprocal is at least
+as large. On its ascending piece their difference is nonincreasing,
+so their curvatures have a single sign crossing with equal total
+mass. The prefix comparison gives the cost bound. On a forward
+increment $b\ge0$, both $-\mu ab/P^2$ and the least-curvature term
+$-\omega(b/P)$ increase with $P$, giving the same endpoint.
+With $B=(P_+-D)/2$, the maximizing first cost is
+$F(M)=(M+1)P_+-1-a-\log P_+$. Define
+$z=P_+(p-M)-\mu a/P_+$. The forward dual optimum is
+$F(M)-pa-\gamma a(M-p)+\omega_*(z_+)$. If $z>0$, it is less
+than one since $z\le R(p-M_0)<1$.
+
+Write $m=1-B$ and $P=P_+=2B+D$. Then
+$M_m=2(B^{-2}-P^{-2})$, $F_M=a-\bar x$, and
+\[
+ \bar x_M=\frac{B^3P^2(2P-B)}{(P+B)^3(P-B)}\le P^2/9,
+ \qquad \bar x=1-2B^2/(B+P).
+\]
+The inequality follows from $P/B\ge2$. Also $P_M<0$,
+$P_{MM}>0$, and $|P_M|/P\le2B/3$. When $z\ge0$ we have
+$z_M\le-P$ and $z_{MM}\ge0$, since
+$\mu a/P^2\le p-M<1$. Thus the value's second mass derivative
+is at least $-\bar x_M+P^2/(1-z)^2>0$ where $z>0$.
+This region is an initial interval or empty. On the complementary
+region $z\le0$ the derivative is $a-\bar x-\gamma a$.
+For $\gamma\le1-1/a$ it is nonnegative, so the switch cannot
+exceed the upper endpoint. This gives the two endpoint test.
+\end{proof}
+
+\begin{proposition}\label{prop:unconditional-dual-concentration}
+For arbitrary common multipliers in
+Proposition~\ref{prop:profile-fenchel-elimination}, the supremum of
+the scalar dual contribution per squared first length is
+nondecreasing in that length. Consequently, at fixed norm $A$ of
+the companion first lengths, their unconstrained dual supremum is
+the scalar supremum of a single term of length $A$. This permits
+scale-compatible restrictions such as a cap on $|y|/a$ or a common
+lower bound on the reciprocal curvature.
+\end{proposition}
+
+\begin{proof}
+For a length $a\le A$ take
+$\widetilde\phi(u)=(A/a)^2\phi(au/A)$ and $\widetilde y=(A/a)y$.
+The starting curvature remains one, the reciprocal slope bound
+scales by $a/A$, and the endpoint reciprocal is unchanged.
+The mass scales by $A/a$ and every dual term by $(A/a)^2$,
+including the mixed term. The resulting admissible profile can
+again be replaced by its three-piece comparison at the same
+mass and endpoint, increasing the first cost and improving the
+second trial. Thus each term is bounded by the supremum at $A$
+times $a^2/A^2$. Summing yields the bound, and a single term of
+length $A$ realizes its supremum interpretation. The two global
+stationarity constraints remain necessary in the primal problem.
+For compact scaling-compatible data the same argument at the raw
+moment level identifies the convex hull of all companion group
+data with the convex hull of length-$A$ single-profile data. The
+two-multiplier infimum is the optimum of this convexification with
+the two moment constraints, by compact-convex minimax. There is a
+three-moment optimizer by linear dependence of $(1,X,Y)$.
+\end{proof}
