@@ -1,0 +1,81 @@
+\subsection{A common-multiplier tail certificate at $0.956$}
+
+\begin{theorem}\label{thm:slice-dual-certificate}
+Under the assumptions of Theorem~\ref{thm:slice-stationarity}, the
+initial condition $\lambda_N\le0.956$ guarantees nonincreasing
+exact Newton decreases from comparison $N$ onwards, uniformly
+over all the affine-slice classes there.
+\end{theorem}
+
+\begin{proof}
+Reduce both rays to the three-piece scalar comparison. Put $p$ for
+the largest first speed, $q$ for the norm of the companions, and $t$
+for the exact first time. For the first comparison it suffices to
+use decrement exactly $0.956$. Multiplication of the objective by
+a factor at least one preserves the class and the trajectory and
+scales the decrement by the square root of that factor. The
+decrease comparison has the same sign. The short comparisons of the preceding
+proof hold with the new decrement bound by their scalar endpoint
+tests. The remaining cases have $p\ge0.75$ and use a trial $s_0$
+with $B(q,s_0)<2\log(1+p)-\log(1+2p)$ and $s_0q<1$.
+After the possible truncated comparison, any failure must have
+\[
+ 2[D(t)-D(s_0)]<A(p,s_0)+\max(0,B(q,s_0)).
+\]
+For $t\le s_0$ the left side is bounded below by
+$(t-s_0)^2[p^2/(1+s_0p)^2+q^2/(1+s_0q)^2]$. For $t\ge s_0$
+use the two inverse-square lower curvature integrals, bounded
+below by the positive Taylor terms of degree at most seven.
+The same tests exclude $t\ge4$ on a separate subdivision, and the
+standard upper curvature model gives $t>1/2$.
+
+On every remaining parameter box the certificate gives a common
+pair of rational multipliers $(\gamma,\mu)$ with $\mu\ge0$, and a
+rational cut $L$. It proves that the leading and companion dual
+supports are each strictly below $L$ and $-L$, respectively.
+Their sum therefore rules out a failure. To compute these supports,
+use first lengths $a=tp$, $A=tq<1$, and rate $s=1/t$. First
+stationarity bounds the leading term's mass between
+\[
+ \max\left(\frac{a}{1+a},p+\left(s-\frac1{1-A}\right)\frac{A^2}{a}\right)
+ \quad\hbox{and}\quad
+ p+\left(s-\frac1{1+A}\right)\frac{A^2}{a}.
+\]
+For $a<1$ also use the upper mass $a/(1-a)$. Use the mass endpoints
+of Proposition~\ref{prop:forward-fenchel-endpoints} for the forward
+comparison. The returning comparison uses the upper first cost
+$F(M)$ and the scalar residual bound with effective radius no
+larger than the maximum of $(M-p)P+\mu a/P$ at $P_-,P_+$.
+When $a<1$ the same upper bound also checks the forward radius.
+The remaining scalar mass interval is checked by subdivision.
+
+By Proposition~\ref{prop:unconditional-dual-concentration},
+check the companion support on a single full length-$A$
+profile set. Parameterize its middle length by $fA$ and its
+initial length by $r(1-f)A$, with $(r,f)\in[0,1]^2$. The forward
+conjugate is the scalar logarithmic expression. For the reverse
+conjugate, check successively the pieces with reciprocal slopes
+$+1,-1,+1$. On each piece of length $b$ and starting reciprocal
+$R$, maximize $v x-\omega(\sigma x/R)$ on $[0,b]$. This uses its
+endpoints or the stationary point $R^2v/(1-\sigma Rv)$.
+At the following piece the effective derivative decreases by
+$b/[R(R+\sigma b)]$. Shape boxes use these value bounds and,
+when available, envelope derivatives for face reduction or a
+mean-value test. The arithmetic checker and finite split trees
+are in \texttt{checks}. The accompanying proof notes give the
+explicit envelope derivatives and the complete coverage rules.
+
+The first-remainder trial now gives residual at most $0.8475$.
+For a later halving failure, $\delta<0.42375$ implies
+$\lambda<1.2224$. Apply the earlier low-residual argument with
+two short-case trials. If there is a speed above $0.828$ with
+minimizing time below $0.8125$, use trial $0.647$ when the largest
+speed is at most $1.16$. In the complementary short case the
+largest speed must be that short coordinate, and trial $0.63$
+has nonpositive scalar excess in every coordinate by the norm
+bound. In the long case use trial $0.8125$ and companion cutoff
+$0.8644$. The companion bounds and excess test of the preceding
+proof with these constants contradict $\delta<0.42375$ on the
+verified one-dimensional cover. Thus residual stays in the
+halving range, which completes the comparison tail.
+\end{proof}

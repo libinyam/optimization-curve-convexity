@@ -2,7 +2,7 @@
 
 Use the [coupled scalar dual](profile-fenchel-elimination.md), with
 first length $a\ge1$, first speed $p=sa<1$, mass $M$, and reciprocal
-endpoint $P$. Assume the mixed multiplier $\mu\ge0$; the first-mass
+endpoint $P$. Assume the mixed multiplier $\mu\ge0$. The first-mass
 multiplier $\gamma$ may have either sign. For a forward trial
 $y\ge a$, its best scalar contribution at fixed $M$ is attained by
 a two-piece reciprocal, descending and then ascending. Its endpoint
@@ -31,6 +31,19 @@ limits allow $M$ by the clipped interpolation, including a lower
 envelope that would vanish. The strictly positive clipped family
 then tends to infinite mass at its first zero. Both formulas give
 $R$ at $M=M_0$.
+The endpoint formulas themselves also hold for $0<a<1$ with
+$M\le a/(1-a)$. In that case $D=a-1$ is negative, but
+$(M+1)D\ge-1$ and the upper endpoint is the larger quadratic root
+in $[1-a,1+a]$. The same first-cost comparison by one crossing
+applies. Only the convex forward mass test below uses $a\ge1$.
+For clarity, if $k=1-a>0$, the mass at the two-piece endpoint is
+$4/(P+k)-1-1/P$. Its derivative is $1/P^2-4/(P+k)^2<0$ for
+$P>k$, so this is the unique feasible upper endpoint even at the
+derivative-zero boundary $P=k$. The first cost there is
+$-a+2(P-k)/(P+k)-\log P=(M+1)P-1-a-\log P$.
+In the one-crossing comparison, equal mass and the strictly
+decreasing weight $a-x$ give equality only when the two continuous
+curvatures coincide on the first interval.
 
 ## Optimizing the endpoint and the forward coordinate
 
@@ -44,8 +57,8 @@ $$
  \left.\partial_P\phi(a)\right|_M
  =2\int_r^a (x-\bar x)p_{\rm rec}(x)^{-3}\,dx\ge0.
 $$
-Indeed increasing $P$ raises the final reciprocal at unit rate;
-the compensating change in $m$ puts its removed mass back in the
+Increasing $P$ raises the final reciprocal at unit rate. The
+compensating change in $m$ puts its removed mass back in the
 middle segment. Equivalently the same global comparison follows
 by choosing $P_+$ and the reciprocal $\max(1-x,P_+-a+x)$:
 any other normalized reciprocal is above it on its first descending
@@ -152,8 +165,8 @@ first endpoint and trial location, so increases the dual objective.
 This makes the full scalar dual for a distinguished largest term
 and an arbitrary remaining group a two-profile upper problem for
 all multipliers, not just in the earlier returning region. Its
-unconstrained group maximum may be infinite; continuous reciprocal
-lower bounds and a trial cap can be retained for finite evaluation.
+unconstrained group maximum may be infinite. Continuous reciprocal
+lower bounds and a trial cap allow finite evaluation.
 The pure descending logarithm from the previous proposition gives
 the explicit group optimum in its special return regime. The
 concentration here is dual and does not assert that independently

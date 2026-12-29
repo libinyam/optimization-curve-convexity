@@ -1,0 +1,48 @@
+\subsection{Delayed affine-slice guarantees}
+
+\begin{theorem}\label{thm:affine-residual-bridge}
+Under the same affine-slice assumptions, $\lambda_N\le0.958$
+guarantees nonincreasing exact Newton decreases from iterate
+$N+1$ onward. One step gives residual at most $0.872$, and an
+iterate with $r\le0.872$ and $\lambda>0.956$ halves its residual.
+If $\lambda_N\le0.975$, the decreases are nonincreasing from $N+2$ onward.
+\end{theorem}
+
+\begin{proof}
+For the first remainder use the preceding $A_1+B_1$ comparison,
+allowing trial times up to five. Convexity of $A_1$ in squared
+largest speed on a box follows from
+$(1+s p_-)^2\ge s^3(1-p_-)^2$, which is checked on the cover.
+The same rational verifier gives the remainder caps $0.897$, $0.924$,
+and $1.15$ from decrements $0.960$, $0.962$, and $0.975$, respectively.
+
+If halving fails at $r\le0.872$, then $\delta<0.436$ and
+$\lambda<1.2445$. Subdivide the decrement above $0.956$ into three
+bands and use the short and long scalar-contributor arguments of
+Theorem~\ref{thm:slice-dual-certificate}, now retaining both norm
+endpoints of the companions. For a potential contributor $p$ and
+companion norm $q$, a trial $v$ also gives the independent lower
+bound $V_v(p)+V_v(q)$ with $V_v(x)=v x^2-\omega_*(v x)$ for
+$v\max(p,q)<1$. This is checked at the endpoints of the $p,q$
+intervals by concavity in squared speed. For the remaining boxes
+use the scalar excess lemma at target $0.436$ minus the lower
+companion decrease. In the short case the companions include a
+coordinate above the short-speed cutoff. In the long case any
+companion above the high cutoff is already on the decreasing
+part of its scalar objective at the trial time. These supply the
+lower companion bounds and the rational checker excludes every
+box in both cases. The particular trials and cutoff conditions
+are in \texttt{check\_affine\_residual\_bridge.py} and its proof notes.
+
+After the first step, residual stays in the halving range until
+a decrement at most $0.956$ occurs, when
+Theorem~\ref{thm:slice-dual-certificate} applies. Every halving step
+has its decrease at least the remaining residual, which also bounds
+the next decrease. This yields the stated delayed guarantee.
+More generally, if $r\le0.872+k\omega(0.956)$ for an integer $k\ge0$,
+either a decrement at most $0.956$ occurs before $k$ steps have been
+taken or those steps each reduce the residual by at least $\omega(0.956)$.
+Thus $k$ steps suffice to reach a nonincreasing tail. Apply this
+with $k=1$ after the first step from a $0.975$ start, using
+$1.15<0.872+\omega(0.956)$.
+\end{proof}

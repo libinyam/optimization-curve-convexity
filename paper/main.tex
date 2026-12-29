@@ -291,6 +291,8 @@ For $f(x)=\sum_{i=1}^3(a_ix_i-\log x_i)$ on $\R^3_{>0}$ with $a=(1600,\frac1{250
 \input{profile-fenchel-elimination}
 \input{returning-profile-concentration}
 \input{forward-fenchel-endpoints}
+\input{slice-dual-certificate}
+\input{affine-residual-bridge}
 \input{realization}
 \input{assign-jets}
 \input{isolated}
@@ -545,7 +547,7 @@ Theorem~\ref{thm:damped-tail} is unaffected: its quantifiers run only over traje
 Where in $[0.844,0.851311)$ is the supremal exact-search tail threshold
 on existing trajectories without requiring closedness? Where is the strictly
 larger closed-class threshold in $[0.87325,0.95656515)$? For affine sums,
-is the sharp threshold equal to the weighted two-log threshold of
+can the $0.956$ guarantee be raised all the way to the two-log threshold of
 Theorem~\ref{thm:weighted-two-log}? Can profiles outside the local
 neighborhood of Proposition~\ref{prop:log-profile-stability} lower it?
 \end{question}
@@ -578,7 +580,9 @@ The physical coalescence fixture in Theorem~\ref{thm:weak-profile-coalescence}
 is checked by \texttt{check\_profile\_coalescence.py}. The scalar identities
 and rational dual fixtures of Propositions~\ref{prop:profile-fenchel-elimination}
 and~\ref{prop:returning-profile-concentration} are checked by
-\texttt{check\_profile\_fenchel\_elimination.py}.
+\texttt{check\_profile\_fenchel\_elimination.py}. The finite cover in
+Theorem~\ref{thm:slice-dual-certificate} is replayed by\linebreak
+\texttt{check\_slice\_dual\_cover.py} from the rational split-tree files.
 
 For Theorem~\ref{thm:weighted-two-log},
 \texttt{check\_weighted\_two\_logs.py} checks domination of weighted states

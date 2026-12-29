@@ -34,7 +34,24 @@ def check():
     z=H*(p-M)-mu*a/H
     Dx=sp.diff(z,M,2).subs({sp.diff(H,M,2):v,sp.diff(H,M):u,H:P})
     equal(Dx,v*(p-M+mu*a/P**2)-2*u-2*mu*a*u**2/P**3)
+    ell=sp.symbols('ell',positive=True)
+    end=1-a+2*ell
+    X=2*ell/(B*(B+ell))
+    tent_charge= a-2*(1+a-end)/(1+a+end)
+    cost_without_log=tent_charge+(a-1)*(X-2*ell/(1+ell))
+    cost_without_log+=4*ell*(1/(B+ell)-1/(1+ell))
+    equal(cost_without_log,-a+(a-1+2*B)*X)
+    s,y,g,k=sp.symbols('s y gamma k')
+    first_mass=a*(M-s*a)
+    mixed=a*(y-a)/P**2
+    equal(first_mass.subs({a:k*a,M:k*M},simultaneous=True),k*k*first_mass)
+    equal(mixed.subs({a:k*a,y:k*y},simultaneous=True),k*k*mixed)
+    for sign in (-1,1):
+        v=sp.symbols('v')
+        length=P*P*v/(1-sign*P*v)
+        equal(length/(P*(P+sign*length)),v)
     print('Both endpoint equations, moment derivatives and forward dual derivatives verified.')
+    print('The first-cost identity, mass and mixed scaling, and scalar phase inverses verified.')
 
 
 if __name__=='__main__':
